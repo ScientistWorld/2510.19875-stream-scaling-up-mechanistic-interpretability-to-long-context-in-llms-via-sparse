@@ -41,18 +41,24 @@
           "attention_output_rel_error": 0.8242540813931182,
           "memory_reduction_x": 65793.00392156863,
           "pruning_fraction": 0.9691133720930233,
+          "sparsity_weighted_output_fidelity": 0.5312381548040422,
+          "sparsity_weighted_topk_recall": 0.17031771981270127,
           "topk_block_recall": 0.17574591860688185
         },
         "random_blocks": {
           "attention_output_rel_error": 0.9691133720930233,
           "memory_reduction_x": 65793.00392156863,
           "pruning_fraction": 0.9691133720930233,
+          "sparsity_weighted_output_fidelity": 0.4921572245801809,
+          "sparsity_weighted_topk_recall": 0.02975189603052636,
           "topk_block_recall": 0.030700119188604626
         },
         "stream": {
           "attention_output_rel_error": 6.705525932678331e-05,
           "memory_reduction_x": 65793.00392156863,
           "pruning_fraction": 0.9691133720930233,
+          "sparsity_weighted_output_fidelity": 0.9690483923017773,
+          "sparsity_weighted_topk_recall": 0.7075161179635934,
           "topk_block_recall": 0.7300653755664825
         }
       }
