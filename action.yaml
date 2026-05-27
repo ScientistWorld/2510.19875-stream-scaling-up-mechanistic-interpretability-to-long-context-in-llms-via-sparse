@@ -6,4 +6,4 @@ gpus: 1
 test: true
 milestone: core_claim
 milestone: method_runs
-notes: "Audit follow-up: run one-example STREAM sparse-attention generation test for the paper's two-token behavior preservation metric and refresh scores.json."
+notes: "Retry behavioral STREAM test after fixing Transformers 5.9 Qwen attention return signature."
