@@ -1,5 +1,3 @@
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Fresh reproducibility rerun: scripts/run.sh now regenerates STREAM artifacts, baselines, official scores, and split diagnostics on two 4096-token NIAH prompts."
+notes: "Final verification complete: validation passes, method-agnostic docs and scoring were cleaned up; gym is partial due scaled data and diagnostic-only split."

@@ -1,4 +1,4 @@
-"""Visible train-slice evaluator for STREAM-style output artifacts.
+"""Visible train-slice evaluator for compact attention-tracing artifacts.
 
 This evaluator is method-agnostic: it reads JSONL artifacts produced under
 outputs/ and never imports method code. The train slice is a deterministic

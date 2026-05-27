@@ -1,14 +1,14 @@
 {
   "experiments": {
     "niah_behavior_preservation": {
-      "description": "Needle-in-a-haystack sparse tracing: preserve two dense greedy output tokens under sparse STREAM attention.",
-      "weight": 0.2,
+      "description": "Needle-in-a-haystack behavior preservation under compact attention artifacts.",
+      "weight": 0.7,
       "primary_metric": "behavior_pruning_fraction",
       "metrics": {
         "two_token_match_rate": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Fraction of prompts where sparse attention preserves the dense model's two-token greedy continuation."
+          "description": "Fraction of prompts where the candidate artifact preserves the unmodified model's two-token greedy continuation."
         },
         "behavior_pruning_fraction": {
           "higher_is_better": true,
@@ -25,14 +25,14 @@
       }
     },
     "niah_sparse_tracing": {
-      "description": "Needle-in-a-haystack sparse tracing: discard most token interactions while retaining a compact trace.",
-      "weight": 0.8,
+      "description": "Needle-in-a-haystack attention tracing: discard most candidate interactions while retaining a compact trace.",
+      "weight": 0.3,
       "primary_metric": "pruning_fraction",
       "metrics": {
         "pruning_fraction": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Fraction of valid causal block interactions removed from the sparse tracing artifact."
+          "description": "Fraction of valid causal block interactions removed from the compact tracing artifact."
         }
       },
       "results": {

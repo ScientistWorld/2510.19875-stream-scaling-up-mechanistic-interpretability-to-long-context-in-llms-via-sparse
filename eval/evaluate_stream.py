@@ -1,4 +1,4 @@
-"""Evaluate STREAM reproduction artifacts without importing method code."""
+"""Evaluate compact attention-tracing artifacts without importing method code."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Baselines for STREAM sparse tracing artifacts."""
+"""Baselines for compact attention-tracing artifacts."""
 
 from __future__ import annotations
 

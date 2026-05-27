@@ -1,4 +1,4 @@
-"""Held-out test-slice evaluator for STREAM-style output artifacts.
+"""Held-out test-slice evaluator for compact attention-tracing artifacts.
 
 This evaluator is method-agnostic: it reads JSONL artifacts produced under
 outputs/ and never imports method code. The test slice is the complementary

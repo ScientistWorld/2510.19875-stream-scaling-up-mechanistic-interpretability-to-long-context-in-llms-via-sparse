@@ -1,4 +1,4 @@
-"""Deterministic needle-in-a-haystack prompts for STREAM reproduction."""
+"""Deterministic needle-in-a-haystack prompts for long-context attention tracing."""
 
 from __future__ import annotations
 
