@@ -37,6 +37,7 @@ This reaches `core_claim`: the paper's actual sparse tracing algorithm executes 
 ## Remaining
 
 - Higher milestones would require reproducing additional paper case studies such as thought anchors and other long-context tasks, or improving the behavior-preserving pruning fraction while keeping the same STREAM procedure.
+- Next submitted job tests one longer NIAH setting at a 4096-token cap with the same `b_q = b_k = 32`, dense prefix of 3 layers, and two-token preservation rule. This is intended to check whether longer context length closes the behavior-pruning gap without changing STREAM.
 - The current environment is packaged for future agents to improve the same NIAH sparse tracing target.
 - Future work can sweep layers, block sizes, and `k` budgets on more prompts to close the pruning gap without changing the method.
 

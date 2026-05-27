@@ -13,7 +13,7 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 sys.path.append("/home/user")
-from data.niah import default_examples
+from data.niah import default_examples, make_needle_example
 from method.sparse_qwen import patch_qwen_stream_attention
 from method.stream import exact_dense_block_topk, sparse_attention_relative_error, stream_mask_indices
 
@@ -70,7 +70,7 @@ def run(args: argparse.Namespace) -> None:
     records = []
     behavior_records = []
     with torch.no_grad():
-        for ex in default_examples()[: args.num_examples]:
+        for ex in build_examples(args):
             enc = tokenizer(ex.prompt, return_tensors="pt", truncation=True, max_length=args.max_tokens).to(device)
             outputs = model(**enc, output_hidden_states=True, use_cache=False)
             input_ids = enc["input_ids"]
@@ -231,12 +231,42 @@ def find_behavior_preserving_k(
     return best_k, best_tokens if best_k is not None else last_tokens
 
 
+def _parse_csv_ints(value: str) -> list[int]:
+    return [int(x.strip()) for x in value.split(",") if x.strip()]
+
+
+def _parse_csv_floats(value: str) -> list[float]:
+    return [float(x.strip()) for x in value.split(",") if x.strip()]
+
+
+def build_examples(args: argparse.Namespace):
+    if not args.context_repetitions:
+        return default_examples()[: args.num_examples]
+
+    repetitions = _parse_csv_ints(args.context_repetitions)
+    depths = _parse_csv_floats(args.depths)
+    seeds = _parse_csv_ints(args.seeds)
+    if not (len(repetitions) == len(depths) == len(seeds)):
+        raise ValueError("--context-repetitions, --depths, and --seeds must have the same number of entries")
+    return [
+        make_needle_example(context_repetitions=rep, depth=depth, seed=seed)
+        for rep, depth, seed in zip(repetitions, depths, seeds)
+    ][: args.num_examples]
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--model-path", default="/home/user/data/downloads/Qwen2.5-1.5B-Instruct")
     parser.add_argument("--output-dir", default="/home/user/outputs/stream")
     parser.add_argument("--max-tokens", type=int, default=1536)
     parser.add_argument("--num-examples", type=int, default=2)
+    parser.add_argument(
+        "--context-repetitions",
+        default="",
+        help="Comma-separated filler counts for generated NIAH examples. Empty uses data.niah.default_examples().",
+    )
+    parser.add_argument("--depths", default="0.50", help="Comma-separated needle depths for --context-repetitions.")
+    parser.add_argument("--seeds", default="13", help="Comma-separated seeds for --context-repetitions.")
     parser.add_argument("--layers", default="3,14,27")
     parser.add_argument("--b-q", type=int, default=32)
     parser.add_argument("--b-k", type=int, default=32)
