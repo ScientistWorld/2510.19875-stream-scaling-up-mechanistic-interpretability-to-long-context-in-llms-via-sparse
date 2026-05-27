@@ -1,0 +1,204 @@
+"""Visible train-slice evaluator for STREAM-style output artifacts.
+
+This evaluator is method-agnostic: it reads JSONL artifacts produced under
+outputs/ and never imports method code. The train slice is a deterministic
+half of available evaluation records, selected by stable hashes of record
+identity fields.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+from statistics import mean
+from typing import Iterable
+
+
+SLICE = "train"
+
+
+def read_jsonl(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+
+
+def stable_bucket(parts: Iterable[object]) -> int:
+    key = "|".join(str(part) for part in parts)
+    digest = hashlib.sha256(key.encode("utf-8")).hexdigest()
+    return int(digest[:16], 16) % 2
+
+
+def tracing_key(record: dict) -> tuple[object, ...]:
+    return (
+        record.get("method", ""),
+        record.get("example_id", ""),
+        record.get("layer", ""),
+        record.get("head", ""),
+        record.get("seq_len", ""),
+        record.get("b_q", ""),
+        record.get("b_k", ""),
+        record.get("k", ""),
+    )
+
+
+def behavior_key(record: dict) -> tuple[object, ...]:
+    return (
+        record.get("method", ""),
+        record.get("example_id", ""),
+        record.get("seq_len", ""),
+        record.get("b_q", ""),
+        record.get("b_k", ""),
+        record.get("dense_prefix_layers", ""),
+    )
+
+
+def select_train(records: list[dict], key_fn) -> list[dict]:
+    if len(records) <= 1:
+        return records
+    selected = [record for record in records if stable_bucket(key_fn(record)) == 0]
+    return selected or records[: max(1, len(records) // 2)]
+
+
+def parse_methods(value: str | None) -> set[str] | None:
+    if value is None:
+        return None
+    methods = {name.strip() for name in value.split(",") if name.strip()}
+    return methods or None
+
+
+def filter_methods(records: list[dict], allowed_methods: set[str] | None) -> list[dict]:
+    if allowed_methods is None:
+        return records
+    return [record for record in records if record.get("method") in allowed_methods]
+
+
+def group_by_method(records: list[dict]) -> dict[str, list[dict]]:
+    groups: dict[str, list[dict]] = {}
+    for record in records:
+        method = str(record.get("method", "")).strip()
+        if not method:
+            continue
+        groups.setdefault(method, []).append(record)
+    return groups
+
+
+def select_train_by_method(records: list[dict], key_fn) -> dict[str, list[dict]]:
+    return {
+        method: select_train(method_records, key_fn)
+        for method, method_records in sorted(group_by_method(records).items())
+    }
+
+
+def memory_reduction(record: dict) -> float:
+    if "dense_attention_entries" in record and "retained_blocks" in record:
+        return float(record["dense_attention_entries"]) / max(float(record["retained_blocks"]), 1.0)
+    return float(record["memory_reduction_x"])
+
+
+def summarize_tracing(records: list[dict]) -> dict:
+    if not records:
+        return {}
+    return {
+        "pruning_fraction": mean(float(record["pruning_fraction"]) for record in records),
+    }
+
+
+def summarize_diagnostics(records: list[dict]) -> dict:
+    if not records:
+        return {}
+    return {
+        "slice": SLICE,
+        "record_count": len(records),
+        "topk_block_recall": mean(float(record["topk_block_recall"]) for record in records),
+        "attention_output_rel_error": mean(float(record["attention_output_rel_error"]) for record in records),
+        "pruning_fraction": mean(float(record["pruning_fraction"]) for record in records),
+        "memory_reduction_x": mean(memory_reduction(record) for record in records),
+    }
+
+
+def summarize_behavior(records: list[dict]) -> dict:
+    if not records:
+        return {}
+    matched = [1.0 if record.get("two_token_match") else 0.0 for record in records]
+    return {
+        "two_token_match_rate": mean(matched),
+        "behavior_pruning_fraction": mean(float(record["behavior_pruning_fraction"]) for record in records),
+    }
+
+
+def summarize_behavior_diagnostics(records: list[dict]) -> dict:
+    if not records:
+        return {}
+    return {"slice": SLICE, "record_count": len(records)}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--stream-records", default="/home/user/outputs/stream/stream_records.jsonl")
+    parser.add_argument("--behavior-records", default="/home/user/outputs/stream/behavior_records.jsonl")
+    parser.add_argument("--baseline-records", default="/home/user/outputs/baseline/baseline_records.jsonl")
+    parser.add_argument("--output", default="/home/user/scoring/scores_train.json")
+    parser.add_argument(
+        "--methods",
+        default=None,
+        help="Optional comma-separated methods to score. By default all methods found in the artifacts are scored.",
+    )
+    args = parser.parse_args()
+
+    allowed_methods = parse_methods(args.methods)
+    tracing_records = filter_methods(
+        read_jsonl(Path(args.stream_records)) + read_jsonl(Path(args.baseline_records)),
+        allowed_methods,
+    )
+    behavior_records = filter_methods(read_jsonl(Path(args.behavior_records)), allowed_methods)
+
+    tracing_train = select_train_by_method(tracing_records, tracing_key)
+    behavior_train = select_train_by_method(behavior_records, behavior_key)
+
+    tracing_results = {
+        method: summarize_tracing(records)
+        for method, records in tracing_train.items()
+        if records
+    }
+    behavior_results = {
+        method: summarize_behavior(records)
+        for method, records in behavior_train.items()
+        if records
+    }
+
+    experiments: dict[str, dict] = {}
+    if tracing_results:
+        experiments["niah_sparse_tracing"] = {"results": tracing_results}
+    if behavior_results:
+        experiments["niah_behavior_preservation"] = {"results": behavior_results}
+
+    diagnostics = {
+        method: summarize_diagnostics(records)
+        for method, records in tracing_train.items()
+        if records
+    }
+    behavior_diagnostics = {
+        method: summarize_behavior_diagnostics(records)
+        for method, records in behavior_train.items()
+        if records
+    }
+    if diagnostics or behavior_diagnostics:
+        experiments["_split_diagnostics"] = {
+            "results": {
+                "tracing": diagnostics,
+                "behavior": behavior_diagnostics,
+            }
+        }
+
+    scores = {"experiments": experiments}
+    out_path = Path(args.output)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(scores, indent=2, sort_keys=True) + "\n")
+    print(json.dumps(scores, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()
