@@ -1,0 +1,26 @@
+{
+  "experiments": {
+    "niah_sparse_tracing": {
+      "results": {
+        "local_window_blocks": {
+          "topk_block_recall": 0.5340380280608694,
+          "attention_output_rel_error": 0.4659619719391306,
+          "pruning_fraction": 0.7146825396825397,
+          "memory_reduction_x": 6.686582929978222
+        },
+        "random_blocks": {
+          "topk_block_recall": 0.29566168857999797,
+          "attention_output_rel_error": 0.7146825396825397,
+          "pruning_fraction": 0.7146825396825397,
+          "memory_reduction_x": 6.686582929978222
+        },
+        "stream": {
+          "topk_block_recall": 0.7916666691501936,
+          "attention_output_rel_error": 0.0,
+          "pruning_fraction": 0.7146825396825397,
+          "memory_reduction_x": 6.686582929978222
+        }
+      }
+    }
+  }
+}
