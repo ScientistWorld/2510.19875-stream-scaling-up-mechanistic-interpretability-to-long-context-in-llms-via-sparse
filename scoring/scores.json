@@ -3,22 +3,22 @@
     "niah_sparse_tracing": {
       "results": {
         "local_window_blocks": {
-          "topk_block_recall": 0.5340380280608694,
-          "attention_output_rel_error": 0.4659619719391306,
-          "pruning_fraction": 0.7146825396825397,
-          "memory_reduction_x": 6847.060920297699
+          "topk_block_recall": 0.30662929396214156,
+          "attention_output_rel_error": 0.6933707060378584,
+          "pruning_fraction": 0.9053221288515406,
+          "memory_reduction_x": 21698.432173865014
         },
         "random_blocks": {
-          "topk_block_recall": 0.29566168857999797,
-          "attention_output_rel_error": 0.7146825396825397,
-          "pruning_fraction": 0.7146825396825397,
-          "memory_reduction_x": 6847.060920297699
+          "topk_block_recall": 0.09645966041989869,
+          "attention_output_rel_error": 0.9053221288515406,
+          "pruning_fraction": 0.9053221288515406,
+          "memory_reduction_x": 21698.432173865014
         },
         "stream": {
-          "topk_block_recall": 0.7916666691501936,
-          "attention_output_rel_error": 0.0,
-          "pruning_fraction": 0.7146825396825397,
-          "memory_reduction_x": 6847.060920297699
+          "topk_block_recall": 0.8219320037298732,
+          "attention_output_rel_error": 0.2438990995877401,
+          "pruning_fraction": 0.9053221288515406,
+          "memory_reduction_x": 21698.432173865014
         }
       }
     }
