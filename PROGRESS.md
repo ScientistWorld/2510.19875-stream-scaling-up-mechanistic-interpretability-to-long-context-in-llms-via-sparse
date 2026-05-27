@@ -29,6 +29,7 @@ This reaches `method_runs`: the paper's sparse tracing algorithm executes end to
 - First GPU test job failed before running the method because the CUDA container exposed `python3` but not `python`. Patched scripts to call `python3` and added a `python` symlink in `environment/container.def`.
 - Second GPU test job loaded Qwen successfully and reached Q/K/V projection. It failed on a Transformers version mismatch in `apply_rotary_pos_emb`; patched the call to support both old and new Qwen2 signatures.
 - Corrected `memory_reduction_x` to use retained sparse block-index entries, matching STREAM trace storage, while keeping `sparse_token_area` in artifacts for auditability.
+- Expanded sparse-regime job failed before STREAM scoring because HuggingFace `device_map="auto"` split the model across visible GPUs, putting rotary embeddings and projected Q/K tensors on different CUDA devices. Patched model loading to place the full 1.5B model on a single assigned device and made the rotary API dispatch signature-based.
 
 ## Deviations from Paper
 

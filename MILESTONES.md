@@ -34,5 +34,10 @@
 - Smoke-test STREAM recall was 0.792 versus 0.534 local-window and 0.296 random baselines at matched pruning.
 - Held back from `core_claim` because the smoke test pruned 71.5%, below the sparse-regime target.
 
+### [2026-05-27 14:38] - method_runs
+- Reviewed failed expanded job 70c971e7-885.
+- Diagnosed cross-device Qwen rotary tensors caused by automatic model sharding.
+- Patched the runner to keep the model on one CUDA device and retried the expanded sparse-regime experiment.
+
 ## Stop Justification
 - Not stopped.

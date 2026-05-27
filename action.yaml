@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Expanded STREAM sparse-regime test: 1536-token NIAH prompts, two examples, three layers, k=2, then baselines and evaluation."
+notes: "Retry expanded STREAM sparse-regime test after forcing single-device model placement and signature-based Qwen rotary handling."

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import inspect
 import json
 import math
 from pathlib import Path
@@ -39,10 +40,13 @@ def _project_qkv(model, layer_idx: int, hidden: torch.Tensor):
         cos, sin = attn.rotary_emb(v, seq_len=seq_len)
     from transformers.models.qwen2.modeling_qwen2 import apply_rotary_pos_emb
 
-    try:
+    cos = cos.to(q.device)
+    sin = sin.to(q.device)
+    signature = inspect.signature(apply_rotary_pos_emb)
+    if "position_ids" in signature.parameters:
         q, k = apply_rotary_pos_emb(q, k, cos, sin, position_ids)
-    except TypeError:
-        q, k = apply_rotary_pos_emb(q, k, cos, sin)
+    else:
+        q, k = apply_rotary_pos_emb(q, k, cos, sin, unsqueeze_dim=1)
     return q[0], k[0], v[0]
 
 
@@ -51,16 +55,15 @@ def run(args: argparse.Namespace) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     tokenizer = AutoTokenizer.from_pretrained(args.model_path, local_files_only=True, trust_remote_code=True)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model = AutoModelForCausalLM.from_pretrained(
         args.model_path,
         local_files_only=True,
         trust_remote_code=True,
         torch_dtype=torch.bfloat16 if torch.cuda.is_available() else torch.float32,
-        device_map="auto" if torch.cuda.is_available() else None,
         attn_implementation="eager",
-    )
+    ).to(device)
     model.eval()
-    device = next(model.parameters()).device
 
     selected_layers = sorted(set(int(x) for x in args.layers.split(",")))
     records = []
