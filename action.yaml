@@ -6,4 +6,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run train/test split evaluators over existing STREAM artifacts; populate scores_train.json and scores_test.json for inspection."
+notes: "Re-run train/test split evaluators after adding compression-adjusted sparse tracing metrics and downweighting raw matched-budget diagnostics."

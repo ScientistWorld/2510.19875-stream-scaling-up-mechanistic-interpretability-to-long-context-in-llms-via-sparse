@@ -99,11 +99,17 @@ def memory_reduction(record: dict) -> float:
 def summarize_tracing(records: list[dict]) -> dict:
     if not records:
         return {}
+    pruning_fraction = mean(float(record["pruning_fraction"]) for record in records)
+    topk_block_recall = mean(float(record["topk_block_recall"]) for record in records)
+    attention_output_rel_error = mean(float(record["attention_output_rel_error"]) for record in records)
+    memory_reduction_x = mean(memory_reduction(record) for record in records)
     return {
-        "pruning_fraction": mean(float(record["pruning_fraction"]) for record in records),
-        "topk_block_recall": mean(float(record["topk_block_recall"]) for record in records),
-        "attention_output_rel_error": mean(float(record["attention_output_rel_error"]) for record in records),
-        "memory_reduction_x": mean(memory_reduction(record) for record in records),
+        "pruning_fraction": pruning_fraction,
+        "topk_block_recall": topk_block_recall,
+        "attention_output_rel_error": attention_output_rel_error,
+        "memory_reduction_x": memory_reduction_x,
+        "sparsity_weighted_topk_recall": pruning_fraction * topk_block_recall,
+        "sparsity_weighted_output_fidelity": pruning_fraction / (1.0 + attention_output_rel_error),
     }
 
 

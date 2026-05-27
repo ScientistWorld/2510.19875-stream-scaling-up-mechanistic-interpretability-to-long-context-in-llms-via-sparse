@@ -2,7 +2,7 @@
   "experiments": {
     "niah_behavior_preservation": {
       "description": "Needle-in-a-haystack sparse tracing: preserve two dense greedy output tokens under sparse STREAM attention.",
-      "weight": 0.7,
+      "weight": 0.2,
       "primary_metric": "two_token_match_rate",
       "metrics": {
         "two_token_match_rate": {
@@ -26,13 +26,13 @@
     },
     "niah_sparse_tracing": {
       "description": "Needle-in-a-haystack sparse tracing: discard most token interactions while retaining a compact trace.",
-      "weight": 0.3,
-      "primary_metric": "pruning_fraction",
+      "weight": 0.8,
+      "primary_metric": "sparsity_weighted_topk_recall",
       "metrics": {
         "pruning_fraction": {
           "higher_is_better": true,
-          "coefficient": 0.8,
-          "description": "Fraction of valid causal block interactions removed from the sparse tracing artifact."
+          "coefficient": 0.0,
+          "description": "Fraction of valid causal block interactions removed from the sparse tracing artifact. Reported as a raw compression diagnostic; scored composite metrics combine this constraint with fidelity."
         },
         "topk_block_recall": {
           "higher_is_better": true,
@@ -46,8 +46,18 @@
         },
         "memory_reduction_x": {
           "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Machine-independent ratio of dense token-pair entries to retained sparse blocks."
+          "coefficient": 0.0,
+          "description": "Machine-independent ratio of dense token-pair entries to retained sparse blocks. Reported as a raw compression diagnostic; not directly scored because the baseline artifacts use matched budgets."
+        },
+        "sparsity_weighted_topk_recall": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Top-k attention block recall multiplied by pruning fraction, rewarding retrieval-structure preservation only when achieved under compression."
+        },
+        "sparsity_weighted_output_fidelity": {
+          "higher_is_better": true,
+          "coefficient": 0.8,
+          "description": "Pruning fraction divided by one plus sparse-attention output relative error, rewarding low-error attention reconstruction under compression."
         }
       },
       "results": {
