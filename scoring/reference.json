@@ -63,7 +63,14 @@
       "results": {
         "stream": {
           "type": "proposed",
-          "pruning_fraction": 0.96
+          "pruning_fraction": 0.96,
+          "sparsity_weighted_topk_recall": 0.7182840436783641
+        },
+        "local_window_blocks": {
+          "type": "baseline"
+        },
+        "random_blocks": {
+          "type": "baseline"
         }
       }
     }

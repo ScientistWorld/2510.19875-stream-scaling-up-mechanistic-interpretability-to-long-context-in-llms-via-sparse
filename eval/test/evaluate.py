@@ -18,6 +18,7 @@ from typing import Iterable
 
 
 SLICE = "test"
+MIN_BEHAVIOR_SPLIT_RECORDS = 2
 
 
 def read_jsonl(path: Path) -> list[dict]:
@@ -154,7 +155,11 @@ def summarize_behavior(records: list[dict]) -> dict:
 def summarize_behavior_diagnostics(records: list[dict]) -> dict:
     if not records:
         return {}
-    return {"slice": SLICE, "record_count": len(records)}
+    diagnostic = {"slice": SLICE, "record_count": len(records)}
+    if len(records) < MIN_BEHAVIOR_SPLIT_RECORDS:
+        diagnostic["ranked_score_omitted"] = True
+        diagnostic["omit_reason"] = "behavior split requires at least two records"
+    return diagnostic
 
 
 def requested_methods(args_methods: str | None, train_path: Path) -> dict[str, set[str]] | None:
@@ -186,7 +191,7 @@ def main() -> None:
 
     methods_by_experiment = requested_methods(args.methods, Path(args.train_scores))
     tracing_methods = None if methods_by_experiment is None else methods_by_experiment.get("niah_sparse_tracing", set())
-    behavior_methods = None if methods_by_experiment is None else methods_by_experiment.get("niah_behavior_preservation", set())
+    behavior_methods = None if methods_by_experiment is None else methods_by_experiment.get("niah_behavior_preservation")
 
     tracing_records = filter_methods(
         read_jsonl(Path(args.stream_records)) + read_jsonl(Path(args.baseline_records)),
@@ -195,7 +200,12 @@ def main() -> None:
     behavior_records = filter_methods(read_jsonl(Path(args.behavior_records)), behavior_methods)
 
     tracing_test = select_test_by_method(tracing_records, tracing_key)
-    behavior_test = select_test_by_method(behavior_records, behavior_key)
+    behavior_by_method = group_by_method(behavior_records)
+    behavior_test = {
+        method: select_test(method_records, behavior_key)
+        for method, method_records in sorted(behavior_by_method.items())
+        if len(method_records) >= MIN_BEHAVIOR_SPLIT_RECORDS
+    }
 
     tracing_results = {
         method: summarize_tracing(records)
@@ -221,7 +231,7 @@ def main() -> None:
     }
     behavior_diagnostics = {
         method: summarize_behavior_diagnostics(records)
-        for method, records in behavior_test.items()
+        for method, records in sorted(behavior_by_method.items())
         if records
     }
     if diagnostics or behavior_diagnostics:
