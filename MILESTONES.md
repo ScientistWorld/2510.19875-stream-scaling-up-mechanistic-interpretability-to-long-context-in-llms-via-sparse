@@ -27,3 +27,8 @@
 ### [2026-05-27 16:29] - core_claim_plus
 - Confirmed local validation still passes before submitting the corrected end-to-end rerun.
 - Submitting `scripts/run.sh` on one GPU to regenerate STREAM outputs, diagnostic baselines, official scores, and train/test split diagnostics from scratch on two 4096-token NIAH prompts.
+
+### [2026-05-27 16:33] - core_claim_plus
+- Final verification confirmed the milestone remains justified and `python3 validate.py --compare` passes.
+- Fixed a method-key portability bug in the behavior-preservation evaluator and removed generated job/trajectory artifacts from git tracking.
+- Marking the workspace done as a partial but usable research gym; the main limitation is the small current behavior split.

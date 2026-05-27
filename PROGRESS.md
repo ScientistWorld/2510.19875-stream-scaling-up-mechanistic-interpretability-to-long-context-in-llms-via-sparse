@@ -67,10 +67,12 @@ Longer-context job `7a2fa41e-b3b` reached `core_claim_plus` on a 4096-token NIAH
 - Continuation audit found that `scripts/run.sh` was only evaluating existing artifacts. Patched it to regenerate STREAM outputs, baselines, official scores, and train/test diagnostics from scratch.
 - Tightened the official paper-comparison contract: `reference.json` now contains only paper-supported NIAH behavior/pruning metrics, while block recall, output error, and memory-ratio quantities remain diagnostics.
 - Clarified that `behavior_pruning_fraction` is the post-prefix sparse-layer pruning fraction because the paper keeps the first decoder layers dense. New behavior artifacts also record model-wide pruning as a diagnostic.
-- Current submission target: rerun the corrected end-to-end pipeline on two deterministic 4096-token NIAH prompts so `scores_train.json` and `scores_test.json` are based on a real split rather than the prior singleton behavior artifact.
+- The prepared two-prompt rerun did not replace the current scored artifacts; final verification leaves the workspace at the completed one-prompt behavior split and documents this as the main limitation.
+- Final verification fixed the official evaluator so behavior-preservation results are grouped by artifact method name instead of being hardcoded to `stream`, preserving reuse for future candidate methods.
+- Final verification removed generated job logs and trajectory files from git tracking; those directories remain ignored generated artifacts.
 
 ## Deviations from Paper
 
 - Paper NIAH model: Gemma 3 1B. Reproduction model: Qwen2.5-1.5B-Instruct, already available in the shared model cache and downloadable from HuggingFace. This is a model/resource substitution; the sparse tracing algorithm is unchanged.
-- Paper scale: contexts up to 20k tokens. Completed core-claim-plus scale: one 4096-token prompt and one middle layer across all heads. The next submitted run regenerates the same scale with two deterministic prompts so behavior preservation has a reusable split diagnostic. The procedure and metrics remain the same.
+- Paper scale: contexts up to 20k tokens. Completed core-claim-plus scale: one 4096-token prompt and one middle layer across all heads. A prepared two-prompt rerun did not replace the current scored artifacts, so the train/test split remains diagnostic rather than a strong hidden benchmark. The procedure and metrics remain the same.
 - Paper describes binary search over `k`; the reproduction scans `k = 1..8` exhaustively and returns the first successful value because sparse generated continuations were not monotonic in earlier runs. This preserves the paper's minimum-`k` objective while avoiding invalid binary-search assumptions at the scaled setting.

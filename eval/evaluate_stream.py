@@ -50,6 +50,15 @@ def summarize_behavior(records: list[dict]) -> dict:
     }
 
 
+def group_by_method(records: list[dict]) -> dict[str, list[dict]]:
+    groups: dict[str, list[dict]] = {}
+    for rec in records:
+        method = str(rec.get("method", "")).strip()
+        if method:
+            groups.setdefault(method, []).append(rec)
+    return groups
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--stream-records", default="/home/user/outputs/stream/stream_records.jsonl")
@@ -76,9 +85,13 @@ def main() -> None:
     if diagnostics:
         experiments["_diagnostics_niah_sparse_tracing"] = {"results": diagnostics}
     behavior = [r for r in read_jsonl(Path(args.behavior_records)) if r["method"] in allowed_methods]
-    behavior_summary = summarize_behavior(behavior)
-    if behavior_summary:
-        experiments["niah_behavior_preservation"] = {"results": {"stream": behavior_summary}}
+    behavior_results = {
+        method: summarize_behavior(recs)
+        for method, recs in sorted(group_by_method(behavior).items())
+        if recs
+    }
+    if behavior_results:
+        experiments["niah_behavior_preservation"] = {"results": behavior_results}
     scores = {"experiments": experiments}
     out_path = Path(args.output)
     out_path.parent.mkdir(parents=True, exist_ok=True)
