@@ -23,3 +23,7 @@
 - Audited the continuation workspace and fixed reproducibility packaging so `scripts/run.sh` regenerates method artifacts instead of only evaluating cached outputs.
 - Tightened scoring to paper-supported NIAH behavior/pruning metrics and moved non-paper block-recall/output-error quantities to diagnostics.
 - Prepared a fresh two-prompt 4096-token rerun to verify the corrected end-to-end script and behavior split diagnostics.
+
+### [2026-05-27 16:29] - core_claim_plus
+- Confirmed local validation still passes before submitting the corrected end-to-end rerun.
+- Submitting `scripts/run.sh` on one GPU to regenerate STREAM outputs, diagnostic baselines, official scores, and train/test split diagnostics from scratch on two 4096-token NIAH prompts.

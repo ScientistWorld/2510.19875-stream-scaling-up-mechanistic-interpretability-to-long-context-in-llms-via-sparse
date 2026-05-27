@@ -1,3 +1,5 @@
-action: done
+action: submit
+gpus: 1
+test: false
 milestone: core_claim_plus
-notes: "Final verification complete: validation passes, method-agnostic docs and scoring were cleaned up; gym is partial due scaled data and diagnostic-only split."
+notes: "Run the corrected end-to-end STREAM reproduction from scratch on two 4096-token NIAH prompts, then regenerate official and train/test scores."

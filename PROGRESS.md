@@ -67,6 +67,7 @@ Longer-context job `7a2fa41e-b3b` reached `core_claim_plus` on a 4096-token NIAH
 - Continuation audit found that `scripts/run.sh` was only evaluating existing artifacts. Patched it to regenerate STREAM outputs, baselines, official scores, and train/test diagnostics from scratch.
 - Tightened the official paper-comparison contract: `reference.json` now contains only paper-supported NIAH behavior/pruning metrics, while block recall, output error, and memory-ratio quantities remain diagnostics.
 - Clarified that `behavior_pruning_fraction` is the post-prefix sparse-layer pruning fraction because the paper keeps the first decoder layers dense. New behavior artifacts also record model-wide pruning as a diagnostic.
+- Current submission target: rerun the corrected end-to-end pipeline on two deterministic 4096-token NIAH prompts so `scores_train.json` and `scores_test.json` are based on a real split rather than the prior singleton behavior artifact.
 
 ## Deviations from Paper
 
