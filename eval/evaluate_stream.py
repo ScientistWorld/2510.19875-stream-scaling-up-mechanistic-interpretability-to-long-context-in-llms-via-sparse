@@ -1,0 +1,54 @@
+"""Evaluate STREAM reproduction artifacts without importing method code."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+from statistics import mean
+
+
+def read_jsonl(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+
+
+def summarize(records: list[dict]) -> dict:
+    if not records:
+        return {}
+    return {
+        "topk_block_recall": mean(float(r["topk_block_recall"]) for r in records),
+        "attention_output_rel_error": mean(float(r["attention_output_rel_error"]) for r in records),
+        "pruning_fraction": mean(float(r["pruning_fraction"]) for r in records),
+        "memory_reduction_x": mean(float(r["memory_reduction_x"]) for r in records),
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--stream-records", default="/home/user/outputs/stream/stream_records.jsonl")
+    parser.add_argument("--baseline-records", default="/home/user/outputs/baseline/baseline_records.jsonl")
+    parser.add_argument("--output", default="/home/user/scoring/scores.json")
+    args = parser.parse_args()
+
+    groups: dict[str, list[dict]] = {}
+    for rec in read_jsonl(Path(args.stream_records)) + read_jsonl(Path(args.baseline_records)):
+        groups.setdefault(rec["method"], []).append(rec)
+
+    results = {name: summarize(recs) for name, recs in sorted(groups.items())}
+    scores = {
+        "experiments": {
+            "niah_sparse_tracing": {
+                "results": results,
+            }
+        }
+    }
+    out_path = Path(args.output)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(scores, indent=2) + "\n")
+    print(json.dumps(scores, indent=2))
+
+
+if __name__ == "__main__":
+    main()

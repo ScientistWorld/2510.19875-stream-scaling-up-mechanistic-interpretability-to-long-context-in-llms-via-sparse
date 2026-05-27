@@ -1,0 +1,141 @@
+"""Run STREAM tracing on small needle-in-a-haystack prompts."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+from pathlib import Path
+import sys
+
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+sys.path.append("/home/user")
+from data.niah import default_examples
+from method.stream import exact_dense_block_topk, sparse_attention_relative_error, stream_mask_indices
+
+
+def _project_qkv(model, layer_idx: int, hidden: torch.Tensor):
+    layer = model.model.layers[layer_idx]
+    attn = layer.self_attn
+    bsz, seq_len, _ = hidden.shape
+    num_heads = attn.config.num_attention_heads
+    num_kv_heads = attn.config.num_key_value_heads
+    head_dim = attn.head_dim
+
+    q = attn.q_proj(hidden).view(bsz, seq_len, num_heads, head_dim).transpose(1, 2)
+    k = attn.k_proj(hidden).view(bsz, seq_len, num_kv_heads, head_dim).transpose(1, 2)
+    v = attn.v_proj(hidden).view(bsz, seq_len, num_kv_heads, head_dim).transpose(1, 2)
+    if hasattr(attn, "q_norm"):
+        q = attn.q_norm(q)
+    if hasattr(attn, "k_norm"):
+        k = attn.k_norm(k)
+
+    position_ids = torch.arange(seq_len, device=hidden.device).unsqueeze(0)
+    try:
+        cos, sin = model.model.rotary_emb(v, position_ids)
+    except TypeError:
+        cos, sin = attn.rotary_emb(v, seq_len=seq_len)
+    from transformers.models.qwen2.modeling_qwen2 import apply_rotary_pos_emb
+
+    q, k = apply_rotary_pos_emb(q, k, cos, sin, position_ids)
+    return q[0], k[0], v[0]
+
+
+def run(args: argparse.Namespace) -> None:
+    out_dir = Path(args.output_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    tokenizer = AutoTokenizer.from_pretrained(args.model_path, local_files_only=True, trust_remote_code=True)
+    model = AutoModelForCausalLM.from_pretrained(
+        args.model_path,
+        local_files_only=True,
+        trust_remote_code=True,
+        torch_dtype=torch.bfloat16 if torch.cuda.is_available() else torch.float32,
+        device_map="auto" if torch.cuda.is_available() else None,
+        attn_implementation="eager",
+    )
+    model.eval()
+    device = next(model.parameters()).device
+
+    selected_layers = sorted(set(int(x) for x in args.layers.split(",")))
+    records = []
+    with torch.no_grad():
+        for ex in default_examples()[: args.num_examples]:
+            enc = tokenizer(ex.prompt, return_tensors="pt", truncation=True, max_length=args.max_tokens).to(device)
+            outputs = model(**enc, output_hidden_states=True, use_cache=False)
+            input_ids = enc["input_ids"]
+            dense_next = int(outputs.logits[0, -1].argmax().item())
+            dense_next_text = tokenizer.decode([dense_next])
+            seq_len = int(input_ids.shape[1])
+
+            for layer_idx in selected_layers:
+                hidden = outputs.hidden_states[layer_idx].to(device)
+                q_all, k_all, v_all = _project_qkv(model, layer_idx, hidden)
+                kv_groups = model.config.num_attention_heads // model.config.num_key_value_heads
+                for head_idx in range(model.config.num_attention_heads):
+                    kv_idx = head_idx // kv_groups
+                    q = q_all[head_idx].float()
+                    k = k_all[kv_idx].float()
+                    v = v_all[kv_idx].float()
+                    stream = stream_mask_indices(q, k, b_q=args.b_q, b_k=args.b_k, top_k=args.k)
+                    dense = exact_dense_block_topk(q, k, b_q=args.b_q, b_k=args.b_k, top_k=args.k)
+                    overlap = (stream.block_mask & dense).sum().float()
+                    denom = dense.sum().float().clamp_min(1)
+                    recall = float((overlap / denom).item())
+                    valid_blocks = torch.tril(torch.ones_like(stream.block_mask, dtype=torch.bool)).sum().item()
+                    retained = int(stream.block_mask.sum().item())
+                    pruning = 1.0 - retained / max(valid_blocks, 1)
+                    rel_error = sparse_attention_relative_error(q, k, v, stream.block_mask, b_q=args.b_q, b_k=args.b_k)
+                    records.append(
+                        {
+                            "method": "stream",
+                            "example_id": ex.example_id,
+                            "seq_len": seq_len,
+                            "layer": layer_idx,
+                            "head": head_idx,
+                            "b_q": args.b_q,
+                            "b_k": args.b_k,
+                            "k": args.k,
+                            "dense_next_token": dense_next_text,
+                            "topk_block_recall": recall,
+                            "attention_output_rel_error": rel_error,
+                            "retained_blocks": retained,
+                            "valid_blocks": valid_blocks,
+                            "pruning_fraction": pruning,
+                            "dense_attention_entries": seq_len * seq_len,
+                            "sparse_block_entries": retained * args.b_q * args.b_k,
+                            "memory_reduction_x": (seq_len * seq_len) / max(retained * args.b_q * args.b_k, 1),
+                        }
+                    )
+
+    output_path = out_dir / "stream_records.jsonl"
+    with output_path.open("w") as f:
+        for rec in records:
+            f.write(json.dumps(rec) + "\n")
+    summary = {
+        "records": len(records),
+        "mean_topk_block_recall": sum(r["topk_block_recall"] for r in records) / len(records),
+        "mean_attention_output_rel_error": sum(r["attention_output_rel_error"] for r in records) / len(records),
+        "mean_pruning_fraction": sum(r["pruning_fraction"] for r in records) / len(records),
+        "mean_memory_reduction_x": sum(r["memory_reduction_x"] for r in records) / len(records),
+    }
+    (out_dir / "stream_summary.json").write_text(json.dumps(summary, indent=2))
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--model-path", default="/home/user/data/downloads/Qwen2.5-1.5B-Instruct")
+    parser.add_argument("--output-dir", default="/home/user/outputs/stream")
+    parser.add_argument("--max-tokens", type=int, default=768)
+    parser.add_argument("--num-examples", type=int, default=1)
+    parser.add_argument("--layers", default="3,14,27")
+    parser.add_argument("--b-q", type=int, default=32)
+    parser.add_argument("--b-k", type=int, default=32)
+    parser.add_argument("--k", type=int, default=4)
+    return parser.parse_args()
+
+
+if __name__ == "__main__":
+    run(parse_args())

@@ -15,7 +15,10 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-05-27 13:05] - none
+- Read the paper and extracted STREAM's hierarchical sparse attention mask algorithm.
+- Implemented initial method, data, baseline, evaluation, scripts, and environment packaging.
+- Validated workspace structure with `python validate.py`.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped.

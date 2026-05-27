@@ -1,15 +1,18 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+The benchmark compares a sparse set of retained attention blocks against a dense block-level reference on needle-in-a-haystack prompts.
+
+- `topk_block_recall`: fraction of dense top-k key blocks recovered by the sparse artifact. Higher is better.
+- `attention_output_rel_error`: relative norm error between dense attention output and sparse attention output for the same head. Lower is better.
+- `pruning_fraction`: fraction of valid causal block interactions removed. Higher is better if recall and output error remain acceptable.
+- `memory_reduction_x`: dense token-pair count divided by the retained sparse token-pair proxy. Higher is better.
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+Reference targets come from the paper's needle and thought-anchor case studies: sparse tracing should discard roughly 90-96% of interactions on needle retrieval, with much larger reductions in dense attention storage, while preserving behaviorally relevant paths. Simple random or local-window retention baselines provide a sanity check that high pruning alone is not enough.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Run the method on the deterministic needle-in-a-haystack prompts, write JSONL artifacts under `outputs/stream/`, then run `scripts/evaluate.sh`. The evaluator reads only saved artifacts and writes `scoring/scores.json`; it does not call method code or regenerate masks.

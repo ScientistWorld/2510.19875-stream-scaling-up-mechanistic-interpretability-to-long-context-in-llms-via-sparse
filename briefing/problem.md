@@ -1,17 +1,13 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+How can we analyze which parts of a long-context language model attention pattern matter for retrieval or reasoning without materializing the full quadratic attention tensor?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Long-context models can process thousands to millions of tokens, but storing every attention interaction across layers and heads quickly becomes infeasible. A useful interpretability tool must expose salient long-range interactions while remaining small enough to run on ordinary research GPUs.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system should identify attention connections that agree with a dense attention reference, preserve the model's relevant attention outputs or retrieval behavior, and discard most possible token interactions. The evaluation should measure both usefulness of the retained structure and the pruning/memory constraint.

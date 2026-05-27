@@ -2,36 +2,26 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Read the paper and identified STREAM as a HiP-style hierarchical sparse attention mask estimator.
+- Added a PyTorch implementation of the paper's STREAM block refinement algorithm in `method/stream.py`.
+- Added deterministic needle-in-a-haystack prompts, a method runner, baseline artifact generation, and an evaluator that reads saved artifacts only.
+- `python validate.py` passes before the first job submission.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No compute-node results yet. The next submitted GPU test job will run STREAM on one small Qwen2.5-1.5B-Instruct needle prompt and write `scoring/scores.json`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the GPU smoke job and fix any container/model integration issues.
+- If the smoke job succeeds, expand to more prompts, layers, and context lengths.
+- Compare reproduced pruning and recall against the paper's reported sparse-tracing behavior.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The upstream repository's Gemma scripts hardcode author-local checkpoint paths, so the portable reproduction uses HuggingFace Qwen2.5-1.5B-Instruct while preserving the STREAM algorithm.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- Paper NIAH model: Gemma 3 1B. Reproduction model: Qwen2.5-1.5B-Instruct, already available in the shared model cache and downloadable from HuggingFace. This is a model/resource substitution; the sparse tracing algorithm is unchanged.
+- Paper scale: contexts up to 20k tokens. Initial job scale: 640-token smoke test to validate the environment before spending more GPU budget. The procedure and metrics remain the same.

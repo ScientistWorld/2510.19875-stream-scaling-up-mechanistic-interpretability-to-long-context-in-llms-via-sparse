@@ -13,8 +13,18 @@ set -e
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
+python method/run_stream.py \
+  --model-path /home/user/data/downloads/Qwen2.5-1.5B-Instruct \
+  --output-dir /home/user/outputs/stream \
+  --max-tokens 640 \
+  --num-examples 1 \
+  --layers 3,14 \
+  --b-q 32 \
+  --b-k 32 \
+  --k 4
 
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+python baseline/run_baselines.py \
+  --stream-records /home/user/outputs/stream/stream_records.jsonl \
+  --output-dir /home/user/outputs/baseline
+
+bash scripts/evaluate.sh

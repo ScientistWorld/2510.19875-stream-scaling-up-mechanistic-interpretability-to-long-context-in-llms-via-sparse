@@ -18,7 +18,8 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+python method/run_stream.py --output-dir /home/user/outputs/stream
+python baseline/run_baselines.py \
+  --stream-records /home/user/outputs/stream/stream_records.jsonl \
+  --output-dir /home/user/outputs/baseline
+bash scripts/evaluate.sh
