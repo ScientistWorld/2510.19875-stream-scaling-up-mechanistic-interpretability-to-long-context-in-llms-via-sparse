@@ -1,9 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 1
 test: true
 milestone: core_claim
-milestone: method_runs
-notes: "Retry behavioral STREAM test after fixing sparse-token search bookkeeping and evaluator metric schema."
+notes: "Reached core_claim: STREAM sparse tracing pruned 90.5% of causal block interactions and sparse Qwen generation preserved both dense greedy tokens on both NIAH prompts. Behavior-preserving pruning averaged 74.7%, so higher milestones remain open."

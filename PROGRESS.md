@@ -8,6 +8,7 @@
 - `python validate.py` passes before the first job submission.
 - GPU smoke test completed successfully: Qwen2.5-1.5B-Instruct loads locally, STREAM runs across selected layers/heads, baselines run, and `scripts/evaluate.sh` writes `scoring/scores.json`.
 - Added a sparse Qwen attention patch that applies STREAM masks inside generation so the paper's `n_match = 2` behavioral preservation criterion can be measured directly.
+- GPU behavioral test completed successfully: STREAM masks were applied inside Qwen generation and matched the dense model's first two greedy tokens on both reproduced prompts.
 
 ## Results
 
@@ -25,13 +26,19 @@ The expanded sparse-regime run on two 1536-token prompts, layers 3/14/27, all 12
 
 This reaches `core_claim`: the paper's sparse tracing algorithm preserves useful dense-attention structure much better than simple baselines while discarding more than 90% of causal block interactions and maintaining an explicit trace-storage constraint.
 
-Next submitted run will add `niah_behavior_preservation`, measuring the smallest STREAM `k` that preserves two dense greedy output tokens under sparse attention.
+Behavior-preservation run on two prompts using exhaustive `k = 1..8` search:
+
+- STREAM: two-token match rate 1.000.
+- Minimum behavior-preserving branch counts: `k=6` for the 1087-token prompt and `k=4` for the 1536-token prompt.
+- Behavior-preserving pruning fraction: 0.747 average over the two prompts.
+
+This reaches `core_claim`: the paper's actual sparse tracing algorithm executes end-to-end, preserves useful dense-attention structure under a strict trace-storage constraint, and satisfies the paper's two-token behavioral preservation criterion on the minimum reproduced NIAH setting. It does not reach `core_claim_plus` because the behavior-preserving pruning fraction is below the paper-style 90% target and no additional paper case study has been reproduced.
 
 ## Remaining
 
-- Higher milestones would require reproducing additional paper case studies such as thought anchors and other long-context tasks.
+- Higher milestones would require reproducing additional paper case studies such as thought anchors and other long-context tasks, or improving the behavior-preserving pruning fraction while keeping the same STREAM procedure.
 - The current environment is packaged for future agents to improve the same NIAH sparse tracing target.
-- Run and validate the newly added two-token behavioral preservation metric.
+- Future work can sweep layers, block sizes, and `k` budgets on more prompts to close the pruning gap without changing the method.
 
 ## Issues
 
@@ -47,6 +54,7 @@ Next submitted run will add `niah_behavior_preservation`, measuring the smallest
 - Behavioral test job `0dbbe8ac-659` failed inside the sparse Qwen attention patch because Transformers 5.9 Qwen2 decoder layers now unpack two attention return values, not three. Patched `method/sparse_qwen.py` to return `(attn_output, attn_weights)`.
 - Behavioral retry job `11112874-479` completed, but validation failed because the evaluator emitted an unregistered diagnostic metric. It also revealed a search bookkeeping bug: a later failed sparse token sequence could overwrite the successful `k` found by binary search. Patched the evaluator and replaced binary search with an exhaustive small-`k` scan because sparse generated tokens are not guaranteed monotonic in `k`.
 - Since the one-example behavior run completed in roughly four minutes, restored `scripts/run.sh` to two examples for the next test job.
+- Behavioral job `36c91882-a45` completed successfully and `validate.py --compare` passed. The remaining quantitative gap is pruning under the behavioral sparse-generation criterion: 74.7% reproduced versus the 90% target encoded from the paper's claimed sparse regime.
 
 ## Deviations from Paper
 
