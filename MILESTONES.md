@@ -24,5 +24,9 @@
 - Reviewed failed smoke-test logs; method did not start because `python` was missing in the CUDA container.
 - Patched job scripts to use `python3` and updated the container to expose `python`.
 
+### [2026-05-27 14:08] - none
+- Reviewed second smoke-test logs; model loading succeeded and execution reached Q/K/V extraction.
+- Patched Qwen rotary embedding application for the installed Transformers API.
+
 ## Stop Justification
 - Not stopped.

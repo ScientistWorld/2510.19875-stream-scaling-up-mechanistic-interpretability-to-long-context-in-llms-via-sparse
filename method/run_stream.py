@@ -39,7 +39,10 @@ def _project_qkv(model, layer_idx: int, hidden: torch.Tensor):
         cos, sin = attn.rotary_emb(v, seq_len=seq_len)
     from transformers.models.qwen2.modeling_qwen2 import apply_rotary_pos_emb
 
-    q, k = apply_rotary_pos_emb(q, k, cos, sin, position_ids)
+    try:
+        q, k = apply_rotary_pos_emb(q, k, cos, sin, position_ids)
+    except TypeError:
+        q, k = apply_rotary_pos_emb(q, k, cos, sin)
     return q[0], k[0], v[0]
 
 
