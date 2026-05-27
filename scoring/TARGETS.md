@@ -3,7 +3,7 @@
 ## Primary: niah_behavior_preservation
 Tests whether sparse attention preserves the original model's next-token behavior under the paper's two-token matching rule.
 - **Metrics**: `two_token_match_rate` (higher is better), `behavior_pruning_fraction` (higher is better)
-- **Current target**: sparse STREAM generation should match two dense greedy tokens while pruning at least 90% of valid block interactions.
+- **Current target**: sparse STREAM generation should match two dense greedy tokens while pruning at least 90% of valid post-prefix sparse-layer block interactions. The method keeps the first decoder layers dense following the paper's `l_d = 3` setting; model-wide pruning is tracked as a diagnostic in split score files when available.
 - **Run**: `bash scripts/reproduce.sh`, then inspect `scoring/scores.json`
 
 ## Diagnostic: niah_sparse_tracing

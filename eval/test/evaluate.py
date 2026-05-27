@@ -118,27 +118,26 @@ def memory_reduction(record: dict) -> float:
 def summarize_tracing(records: list[dict]) -> dict:
     if not records:
         return {}
-    pruning_fraction = mean(float(record["pruning_fraction"]) for record in records)
-    topk_block_recall = mean(float(record["topk_block_recall"]) for record in records)
-    attention_output_rel_error = mean(float(record["attention_output_rel_error"]) for record in records)
-    memory_reduction_x = mean(memory_reduction(record) for record in records)
     return {
-        "pruning_fraction": pruning_fraction,
-        "topk_block_recall": topk_block_recall,
-        "attention_output_rel_error": attention_output_rel_error,
-        "memory_reduction_x": memory_reduction_x,
-        "sparsity_weighted_topk_recall": pruning_fraction * topk_block_recall,
-        "sparsity_weighted_output_fidelity": pruning_fraction / (1.0 + attention_output_rel_error),
+        "pruning_fraction": mean(float(record["pruning_fraction"]) for record in records),
     }
 
 
 def summarize_diagnostics(records: list[dict]) -> dict:
     if not records:
         return {}
+    pruning_fraction = mean(float(record["pruning_fraction"]) for record in records)
+    topk_block_recall = mean(float(record["topk_block_recall"]) for record in records)
+    attention_output_rel_error = mean(float(record["attention_output_rel_error"]) for record in records)
     return {
         "slice": SLICE,
         "record_count": len(records),
         "split_note": "method-independent stable hash of example/configuration fields",
+        "topk_block_recall": topk_block_recall,
+        "attention_output_rel_error": attention_output_rel_error,
+        "memory_reduction_x": mean(memory_reduction(record) for record in records),
+        "sparsity_weighted_topk_recall": pruning_fraction * topk_block_recall,
+        "sparsity_weighted_output_fidelity": pruning_fraction / (1.0 + attention_output_rel_error),
     }
 
 
@@ -156,6 +155,11 @@ def summarize_behavior_diagnostics(records: list[dict]) -> dict:
     if not records:
         return {}
     diagnostic = {"slice": SLICE, "record_count": len(records)}
+    modelwide = [record for record in records if "modelwide_behavior_pruning_fraction" in record]
+    if modelwide:
+        diagnostic["modelwide_behavior_pruning_fraction"] = mean(
+            float(record["modelwide_behavior_pruning_fraction"]) for record in modelwide
+        )
     if len(records) < MIN_BEHAVIOR_SPLIT_RECORDS:
         diagnostic["ranked_score_omitted"] = True
         diagnostic["omit_reason"] = "behavior split requires at least two records"
@@ -210,7 +214,7 @@ def main() -> None:
     tracing_results = {
         method: summarize_tracing(records)
         for method, records in tracing_test.items()
-        if records
+        if records and method == "stream"
     }
     behavior_results = {
         method: summarize_behavior(records)
@@ -219,8 +223,9 @@ def main() -> None:
     }
 
     experiments: dict[str, dict] = {}
-    if tracing_results:
-        experiments["niah_sparse_tracing"] = {"results": tracing_results}
+    # The sparse tracing pruning budget is matched across heads and baselines, so
+    # it is useful as a paper-comparison metric in scores.json but not as a
+    # train/test ranking signal. Keep it in split diagnostics only.
     if behavior_results:
         experiments["niah_behavior_preservation"] = {"results": behavior_results}
 

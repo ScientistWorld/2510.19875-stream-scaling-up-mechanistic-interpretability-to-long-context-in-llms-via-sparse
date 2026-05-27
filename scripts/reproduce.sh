@@ -22,10 +22,10 @@ python3 method/run_stream.py \
   --model-path /home/user/data/downloads/Qwen2.5-1.5B-Instruct \
   --output-dir /home/user/outputs/stream \
   --max-tokens 4096 \
-  --num-examples 1 \
-  --context-repetitions 320 \
-  --depths 0.50 \
-  --seeds 23 \
+  --num-examples 2 \
+  --context-repetitions 320,280 \
+  --depths 0.50,0.75 \
+  --seeds 23,29 \
   --layers 14 \
   --b-q 32 \
   --b-k 32 \

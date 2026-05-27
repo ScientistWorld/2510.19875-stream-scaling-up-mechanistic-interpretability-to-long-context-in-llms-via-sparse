@@ -64,8 +64,12 @@ Longer-context job `7a2fa41e-b3b` reached `core_claim_plus` on a 4096-token NIAH
 - Behavioral job `36c91882-a45` completed successfully and `validate.py --compare` passed. The remaining quantitative gap is pruning under the behavioral sparse-generation criterion: 74.7% reproduced versus the 90% target encoded from the paper's claimed sparse regime.
 - Continuation audit found that `reference.json` included diagnostic block-recall, output-error, and memory-ratio values that are not directly reported in the paper. Fixed the official score contract to paper-supported NIAH behavior/pruning metrics and moved those quantities under `_diagnostics_niah_sparse_tracing` in `scoring/scores.json`.
 - Longer-context job `7a2fa41e-b3b` completed successfully in about 28 minutes and closed the behavior-pruning gap without changing the STREAM procedure.
+- Continuation audit found that `scripts/run.sh` was only evaluating existing artifacts. Patched it to regenerate STREAM outputs, baselines, official scores, and train/test diagnostics from scratch.
+- Tightened the official paper-comparison contract: `reference.json` now contains only paper-supported NIAH behavior/pruning metrics, while block recall, output error, and memory-ratio quantities remain diagnostics.
+- Clarified that `behavior_pruning_fraction` is the post-prefix sparse-layer pruning fraction because the paper keeps the first decoder layers dense. New behavior artifacts also record model-wide pruning as a diagnostic.
 
 ## Deviations from Paper
 
 - Paper NIAH model: Gemma 3 1B. Reproduction model: Qwen2.5-1.5B-Instruct, already available in the shared model cache and downloadable from HuggingFace. This is a model/resource substitution; the sparse tracing algorithm is unchanged.
-- Paper scale: contexts up to 20k tokens. Completed core-claim scale: two 1536-token prompts, three layers, all heads, and a stricter retained-block budget. The procedure and metrics remain the same.
+- Paper scale: contexts up to 20k tokens. Completed core-claim-plus scale: one 4096-token prompt and one middle layer across all heads. The next submitted run regenerates the same scale with two deterministic prompts so behavior preservation has a reusable split diagnostic. The procedure and metrics remain the same.
+- Paper describes binary search over `k`; the reproduction scans `k = 1..8` exhaustively and returns the first successful value because sparse generated continuations were not monotonic in earlier runs. This preserves the paper's minimum-`k` objective while avoiding invalid binary-search assumptions at the scaled setting.

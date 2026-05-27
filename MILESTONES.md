@@ -18,3 +18,8 @@
 - Completed the longer 4096-token NIAH run from job `7a2fa41e-b3b`.
 - STREAM preserved the dense model's first two greedy output tokens and reached 93.8% behavior-preserving pruning on the longer prompt.
 - Sparse tracing pruning reached 96.9%, within the paper's reported 90-96% NIAH pruning range, with diagnostic memory reduction around 65,793x.
+
+### [2026-05-27 16:01] - core_claim_plus
+- Audited the continuation workspace and fixed reproducibility packaging so `scripts/run.sh` regenerates method artifacts instead of only evaluating cached outputs.
+- Tightened scoring to paper-supported NIAH behavior/pruning metrics and moved non-paper block-recall/output-error quantities to diagnostics.
+- Prepared a fresh two-prompt 4096-token rerun to verify the corrected end-to-end script and behavior split diagnostics.

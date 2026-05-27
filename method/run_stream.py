@@ -91,6 +91,13 @@ def run(args: argparse.Namespace) -> None:
                 num_blocks = math.ceil(seq_len / args.b_k)
                 valid_blocks = num_blocks * (num_blocks + 1) // 2
                 retained_blocks = num_blocks * best_k if best_k is not None else valid_blocks
+                total_layers = int(model.config.num_hidden_layers)
+                sparse_layers = max(total_layers - args.dense_prefix_layers, 0)
+                modelwide_valid_blocks = total_layers * valid_blocks
+                modelwide_retained_blocks = (
+                    min(args.dense_prefix_layers, total_layers) * valid_blocks
+                    + sparse_layers * retained_blocks
+                )
                 behavior_records.append(
                     {
                         "method": "stream",
@@ -105,7 +112,13 @@ def run(args: argparse.Namespace) -> None:
                         "min_k_for_2match": best_k,
                         "behavior_valid_blocks_per_head": valid_blocks,
                         "behavior_retained_blocks_per_head": retained_blocks,
+                        "model_layers": total_layers,
+                        "sparse_layers": sparse_layers,
+                        "modelwide_behavior_valid_blocks_per_head": modelwide_valid_blocks,
+                        "modelwide_behavior_retained_blocks_per_head": modelwide_retained_blocks,
                         "behavior_pruning_fraction": 1.0 - retained_blocks / max(valid_blocks, 1),
+                        "modelwide_behavior_pruning_fraction": 1.0
+                        - modelwide_retained_blocks / max(modelwide_valid_blocks, 1),
                     }
                 )
 
