@@ -3,6 +3,13 @@
     "niah_sparse_tracing": {
       "results": {
         "stream": {
+          "pruning_fraction": 0.9053221288515406
+        }
+      }
+    },
+    "_diagnostics_niah_sparse_tracing": {
+      "results": {
+        "stream": {
           "topk_block_recall": 0.8219320037298732,
           "attention_output_rel_error": 0.2438990995877401,
           "pruning_fraction": 0.9053221288515406,

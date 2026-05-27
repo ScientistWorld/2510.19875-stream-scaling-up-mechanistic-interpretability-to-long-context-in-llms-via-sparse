@@ -20,7 +20,8 @@ Smoke test on one 640-token prompt, layers 3 and 14, all 12 query heads:
 
 The expanded sparse-regime run on two 1536-token prompts, layers 3/14/27, all 12 query heads, and `k=2` reached the core claim:
 
-- STREAM: top-k block recall 0.822, attention output relative error 0.244, pruning fraction 0.905, memory reduction 21698x.
+- STREAM official score: pruning fraction 0.905 versus the paper's 0.96 NIAH pruning reference.
+- STREAM diagnostics: top-k block recall 0.822, attention output relative error 0.244, memory reduction 21698x.
 - Local-window baseline: top-k block recall 0.307 and output relative error 0.693 at the same pruning level.
 - Random-block baseline: top-k block recall 0.096 and output relative error 0.905 at the same pruning level.
 
@@ -56,6 +57,7 @@ This reaches `core_claim`: the paper's actual sparse tracing algorithm executes 
 - Behavioral retry job `11112874-479` completed, but validation failed because the evaluator emitted an unregistered diagnostic metric. It also revealed a search bookkeeping bug: a later failed sparse token sequence could overwrite the successful `k` found by binary search. Patched the evaluator and replaced binary search with an exhaustive small-`k` scan because sparse generated tokens are not guaranteed monotonic in `k`.
 - Since the one-example behavior run completed in roughly four minutes, restored `scripts/run.sh` to two examples for the next test job.
 - Behavioral job `36c91882-a45` completed successfully and `validate.py --compare` passed. The remaining quantitative gap is pruning under the behavioral sparse-generation criterion: 74.7% reproduced versus the 90% target encoded from the paper's claimed sparse regime.
+- Continuation audit found that `reference.json` included diagnostic block-recall, output-error, and memory-ratio values that are not directly reported in the paper. Fixed the official score contract to paper-supported NIAH behavior/pruning metrics and moved those quantities under `_diagnostics_niah_sparse_tracing` in `scoring/scores.json`.
 
 ## Deviations from Paper
 

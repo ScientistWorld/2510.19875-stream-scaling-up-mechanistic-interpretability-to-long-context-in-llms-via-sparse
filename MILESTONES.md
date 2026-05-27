@@ -8,3 +8,8 @@
 - Existing GPU results show the implemented STREAM hierarchical sparse attention algorithm runs end-to-end on deterministic NIAH prompts.
 - Sparse tracing preserves the dense model's first two greedy output tokens on both prompts and beats matched-pruning random/local-window diagnostics on dense block recall.
 - Current limitation: behavior-preserving pruning is 74.7% on the completed 1536-token setting versus the paper's 90-96% long-context pruning target, so the next job tests a longer context without changing the algorithm.
+
+### [2026-05-27 15:00] - core_claim
+- Audited the continuation workspace and confirmed the method code implements STREAM's hierarchical sparse attention search rather than a surrogate.
+- Corrected the official scoring contract so `reference.json` only contains paper-supported NIAH behavior and pruning quantities; non-paper diagnostics now live under `_diagnostics_niah_sparse_tracing`.
+- Re-ran `scripts/evaluate.sh` and `python3 validate.py --compare`; validation passes with STREAM at 1.000 two-token match rate, 0.747 behavior-pruning fraction, and 0.905 sparse-tracing pruning fraction.

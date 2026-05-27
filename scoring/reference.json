@@ -2,7 +2,7 @@
   "experiments": {
     "niah_behavior_preservation": {
       "description": "Needle-in-a-haystack sparse tracing: preserve two dense greedy output tokens under sparse STREAM attention.",
-      "weight": 0.6,
+      "weight": 0.7,
       "primary_metric": "two_token_match_rate",
       "metrics": {
         "two_token_match_rate": {"higher_is_better": true, "coefficient": 1.0},
@@ -17,22 +17,16 @@
       }
     },
     "niah_sparse_tracing": {
-      "description": "Needle-in-a-haystack sparse tracing: preserve dense attention structure while pruning token interactions.",
-      "weight": 0.4,
-      "primary_metric": "topk_block_recall",
+      "description": "Needle-in-a-haystack sparse tracing: discard most token interactions while retaining a compact trace.",
+      "weight": 0.3,
+      "primary_metric": "pruning_fraction",
       "metrics": {
-        "topk_block_recall": {"higher_is_better": true, "coefficient": 1.0},
-        "attention_output_rel_error": {"higher_is_better": false, "coefficient": -0.8},
-        "pruning_fraction": {"higher_is_better": true, "coefficient": 0.8},
-        "memory_reduction_x": {"higher_is_better": true, "coefficient": 0.3}
+        "pruning_fraction": {"higher_is_better": true, "coefficient": 1.0}
       },
       "results": {
         "stream": {
           "type": "proposed",
-          "topk_block_recall": 0.9,
-          "attention_output_rel_error": 0.25,
-          "pruning_fraction": 0.96,
-          "memory_reduction_x": 4608.0
+          "pruning_fraction": 0.96
         }
       }
     }

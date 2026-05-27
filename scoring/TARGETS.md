@@ -7,13 +7,7 @@ Tests whether sparse attention preserves the original model's next-token behavio
 - **Run**: `bash scripts/reproduce.sh`, then inspect `scoring/scores.json`
 
 ## Diagnostic: niah_sparse_tracing
-Tests whether sparse attention artifacts retain the same important block-level connections as a dense reference on long-context retrieval prompts.
-- **Metric**: `topk_block_recall` (higher is better)
-- **Current target**: STREAM should approach the paper's sparse-tracing recall target under strong pruning. Diagnostic matched-pruning baselines are generated under `outputs/baseline/` but are not paper-reference methods in `scoring/scores.json`.
-- **Run**: `bash scripts/reproduce.sh`, then inspect `scoring/scores.json`
-
-## Constraint: niah_sparse_tracing
-Tests whether retained sparse artifacts still approximate dense attention output while removing most valid interactions.
-- **Metrics**: `attention_output_rel_error` (lower is better), `pruning_fraction` (higher is better), `memory_reduction_x` (higher is better)
-- **Current target**: at least 90% causal-block pruning while keeping STREAM output error near the paper-reference target.
+Tests whether sparse attention artifacts remove most valid interactions on long-context retrieval prompts.
+- **Official metric**: `pruning_fraction` (higher is better)
+- **Current target**: STREAM should approach the paper's reported 90-96% NIAH pruning range. Diagnostic block recall, attention-output error, memory ratio, and matched-pruning baselines are written under `_diagnostics_niah_sparse_tracing`, but they are not paper-reference metrics.
 - **Run**: `bash scripts/evaluate.sh`

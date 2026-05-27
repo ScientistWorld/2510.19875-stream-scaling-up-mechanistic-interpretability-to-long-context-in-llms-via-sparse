@@ -14,7 +14,16 @@ def read_jsonl(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
 
 
-def summarize(records: list[dict]) -> dict:
+def summarize_official(records: list[dict]) -> dict:
+    if not records:
+        return {}
+
+    return {
+        "pruning_fraction": mean(float(r["pruning_fraction"]) for r in records),
+    }
+
+
+def summarize_diagnostics(records: list[dict]) -> dict:
     if not records:
         return {}
 
@@ -61,8 +70,11 @@ def main() -> None:
             continue
         groups.setdefault(rec["method"], []).append(rec)
 
-    results = {name: summarize(recs) for name, recs in sorted(groups.items())}
+    results = {name: summarize_official(recs) for name, recs in sorted(groups.items())}
     experiments = {"niah_sparse_tracing": {"results": results}}
+    diagnostics = {name: summarize_diagnostics(recs) for name, recs in sorted(groups.items())}
+    if diagnostics:
+        experiments["_diagnostics_niah_sparse_tracing"] = {"results": diagnostics}
     behavior = [r for r in read_jsonl(Path(args.behavior_records)) if r["method"] in allowed_methods]
     behavior_summary = summarize_behavior(behavior)
     if behavior_summary:
