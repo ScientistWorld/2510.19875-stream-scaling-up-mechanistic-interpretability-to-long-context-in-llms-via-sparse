@@ -36,10 +36,18 @@ def main() -> None:
     parser.add_argument("--stream-records", default="/home/user/outputs/stream/stream_records.jsonl")
     parser.add_argument("--baseline-records", default="/home/user/outputs/baseline/baseline_records.jsonl")
     parser.add_argument("--output", default="/home/user/scoring/scores.json")
+    parser.add_argument(
+        "--methods",
+        default="stream",
+        help="Comma-separated methods to include in scoring/scores.json. Defaults to the paper method only.",
+    )
     args = parser.parse_args()
 
+    allowed_methods = {name.strip() for name in args.methods.split(",") if name.strip()}
     groups: dict[str, list[dict]] = {}
     for rec in read_jsonl(Path(args.stream_records)) + read_jsonl(Path(args.baseline_records)):
+        if rec["method"] not in allowed_methods:
+            continue
         groups.setdefault(rec["method"], []).append(rec)
 
     results = {name: summarize(recs) for name, recs in sorted(groups.items())}

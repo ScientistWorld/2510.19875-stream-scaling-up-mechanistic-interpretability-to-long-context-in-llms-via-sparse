@@ -37,6 +37,8 @@ This reaches `core_claim`: the paper's sparse tracing algorithm preserves useful
 - Corrected `memory_reduction_x` to use retained sparse block-index entries, matching STREAM trace storage, while keeping `sparse_token_area` in artifacts for auditability.
 - Expanded sparse-regime job failed before STREAM scoring because HuggingFace `device_map="auto"` split the model across visible GPUs, putting rotary embeddings and projected Q/K tensors on different CUDA devices. Patched model loading to place the full 1.5B model on a single assigned device and made the rotary API dispatch signature-based.
 - Retried the expanded sparse-regime job successfully after the single-device fix.
+- Fixed validation after final packaging: `reference.json` now only contains paper-reference STREAM targets. The random and local-window baselines remain in `scores.json` as reproduction sanity checks, but they are not paper-reported numbers.
+- Updated the official evaluator to write only paper-reference methods to `scoring/scores.json` by default. Random and local-window baselines remain generated artifacts for diagnostics.
 
 ## Deviations from Paper
 

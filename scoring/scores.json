@@ -2,18 +2,6 @@
   "experiments": {
     "niah_sparse_tracing": {
       "results": {
-        "local_window_blocks": {
-          "topk_block_recall": 0.30662929396214156,
-          "attention_output_rel_error": 0.6933707060378584,
-          "pruning_fraction": 0.9053221288515406,
-          "memory_reduction_x": 21698.432173865014
-        },
-        "random_blocks": {
-          "topk_block_recall": 0.09645966041989869,
-          "attention_output_rel_error": 0.9053221288515406,
-          "pruning_fraction": 0.9053221288515406,
-          "memory_reduction_x": 21698.432173865014
-        },
         "stream": {
           "topk_block_recall": 0.8219320037298732,
           "attention_output_rel_error": 0.2438990995877401,

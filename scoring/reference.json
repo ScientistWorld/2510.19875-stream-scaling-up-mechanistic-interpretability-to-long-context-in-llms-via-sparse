@@ -17,20 +17,6 @@
           "attention_output_rel_error": 0.25,
           "pruning_fraction": 0.96,
           "memory_reduction_x": 4608.0
-        },
-        "random_blocks": {
-          "type": "baseline",
-          "topk_block_recall": 0.04,
-          "attention_output_rel_error": 0.96,
-          "pruning_fraction": 0.96,
-          "memory_reduction_x": 4608.0
-        },
-        "local_window_blocks": {
-          "type": "baseline",
-          "topk_block_recall": 0.2,
-          "attention_output_rel_error": 0.8,
-          "pruning_fraction": 0.96,
-          "memory_reduction_x": 4608.0
         }
       }
     }

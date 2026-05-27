@@ -45,5 +45,9 @@
 - Matched-pruning baselines were much weaker: local-window recall 0.307 and random-block recall 0.096.
 - The result supports the central claim that hierarchical sparse tracing can preserve important dense attention structure under a strong memory/pruning constraint.
 
+### [2026-05-27 15:02] - core_claim
+- Fixed validation by removing non-paper sanity baselines from `reference.json`.
+- Kept the sanity baselines as generated artifacts while restricting official `scores.json` output to paper-reference methods by default.
+
 ## Stop Justification
 - Not stopped.
