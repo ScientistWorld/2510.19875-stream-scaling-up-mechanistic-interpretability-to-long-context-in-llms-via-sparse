@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Hash split over tracing heads/configs; 18 train metric values and 18 test metric values for sparse tracing; primary gap is small (stream weighted recall 0.708 train vs 0.729 test); singleton behavior preservation is diagnostic-only because it cannot form a meaningful train/test holdout."
+notes: "Packaging audit complete: download.sh uses a public executable Hugging Face fetch for the required Qwen model; paths and shared references validate cleanly."
