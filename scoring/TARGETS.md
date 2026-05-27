@@ -1,6 +1,12 @@
 # Evaluation Targets
 
-## Primary: niah_sparse_tracing
+## Primary: niah_behavior_preservation
+Tests whether sparse attention preserves the original model's next-token behavior under the paper's two-token matching rule.
+- **Metrics**: `two_token_match_rate` (higher is better), `mean_min_k_for_2match` (lower is better), `behavior_pruning_fraction` (higher is better)
+- **Current target**: sparse STREAM generation should match two dense greedy tokens while pruning at least 90% of valid block interactions.
+- **Run**: `bash scripts/reproduce.sh`, then inspect `scoring/scores.json`
+
+## Diagnostic: niah_sparse_tracing
 Tests whether sparse attention artifacts retain the same important block-level connections as a dense reference on long-context retrieval prompts.
 - **Metric**: `topk_block_recall` (higher is better)
 - **Current target**: STREAM should approach the paper's sparse-tracing recall target under strong pruning. Diagnostic matched-pruning baselines are generated under `outputs/baseline/` but are not paper-reference methods in `scoring/scores.json`.

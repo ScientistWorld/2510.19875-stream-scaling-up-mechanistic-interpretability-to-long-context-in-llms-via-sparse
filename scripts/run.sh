@@ -21,7 +21,11 @@ python3 method/run_stream.py \
   --layers 3,14,27 \
   --b-q 32 \
   --b-k 32 \
-  --k 2
+  --k 2 \
+  --behavior-check \
+  --behavior-tokens 2 \
+  --behavior-max-k 8 \
+  --dense-prefix-layers 3
 
 python3 baseline/run_baselines.py \
   --stream-records /home/user/outputs/stream/stream_records.jsonl \

@@ -1,8 +1,26 @@
 {
   "experiments": {
+    "niah_behavior_preservation": {
+      "description": "Needle-in-a-haystack sparse tracing: preserve two dense greedy output tokens under sparse STREAM attention.",
+      "weight": 0.6,
+      "primary_metric": "two_token_match_rate",
+      "metrics": {
+        "two_token_match_rate": {"higher_is_better": true, "coefficient": 1.0},
+        "mean_min_k_for_2match": {"higher_is_better": false, "coefficient": -0.4},
+        "behavior_pruning_fraction": {"higher_is_better": true, "coefficient": 0.8}
+      },
+      "results": {
+        "stream": {
+          "type": "proposed",
+          "two_token_match_rate": 1.0,
+          "mean_min_k_for_2match": 8.0,
+          "behavior_pruning_fraction": 0.90
+        }
+      }
+    },
     "niah_sparse_tracing": {
       "description": "Needle-in-a-haystack sparse tracing: preserve dense attention structure while pruning token interactions.",
-      "weight": 1.0,
+      "weight": 0.4,
       "primary_metric": "topk_block_recall",
       "metrics": {
         "topk_block_recall": {"higher_is_better": true, "coefficient": 1.0},

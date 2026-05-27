@@ -14,6 +14,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 sys.path.append("/home/user")
 from data.niah import default_examples
+from method.sparse_qwen import patch_qwen_stream_attention
 from method.stream import exact_dense_block_topk, sparse_attention_relative_error, stream_mask_indices
 
 
@@ -67,14 +68,46 @@ def run(args: argparse.Namespace) -> None:
 
     selected_layers = sorted(set(int(x) for x in args.layers.split(",")))
     records = []
+    behavior_records = []
     with torch.no_grad():
         for ex in default_examples()[: args.num_examples]:
             enc = tokenizer(ex.prompt, return_tensors="pt", truncation=True, max_length=args.max_tokens).to(device)
             outputs = model(**enc, output_hidden_states=True, use_cache=False)
             input_ids = enc["input_ids"]
-            dense_next = int(outputs.logits[0, -1].argmax().item())
-            dense_next_text = tokenizer.decode([dense_next])
+            dense_tokens = greedy_tokens(model, input_ids, max_new_tokens=args.behavior_tokens)
+            dense_next_text = tokenizer.decode(dense_tokens)
             seq_len = int(input_ids.shape[1])
+
+            if args.behavior_check:
+                best_k, sparse_tokens = find_behavior_preserving_k(
+                    model,
+                    input_ids,
+                    dense_tokens,
+                    b_q=args.b_q,
+                    b_k=args.b_k,
+                    max_k=args.behavior_max_k,
+                    dense_prefix_layers=args.dense_prefix_layers,
+                )
+                num_blocks = math.ceil(seq_len / args.b_k)
+                valid_blocks = num_blocks * (num_blocks + 1) // 2
+                retained_blocks = num_blocks * best_k if best_k is not None else valid_blocks
+                behavior_records.append(
+                    {
+                        "method": "stream",
+                        "example_id": ex.example_id,
+                        "seq_len": seq_len,
+                        "b_q": args.b_q,
+                        "b_k": args.b_k,
+                        "dense_prefix_layers": args.dense_prefix_layers,
+                        "dense_tokens": dense_tokens,
+                        "sparse_tokens": sparse_tokens,
+                        "two_token_match": sparse_tokens == dense_tokens,
+                        "min_k_for_2match": best_k,
+                        "behavior_valid_blocks_per_head": valid_blocks,
+                        "behavior_retained_blocks_per_head": retained_blocks,
+                        "behavior_pruning_fraction": 1.0 - retained_blocks / max(valid_blocks, 1),
+                    }
+                )
 
             for layer_idx in selected_layers:
                 hidden = outputs.hidden_states[layer_idx].to(device)
@@ -129,6 +162,75 @@ def run(args: argparse.Namespace) -> None:
         "mean_memory_reduction_x": sum(r["memory_reduction_x"] for r in records) / len(records),
     }
     (out_dir / "stream_summary.json").write_text(json.dumps(summary, indent=2))
+    if behavior_records:
+        with (out_dir / "behavior_records.jsonl").open("w") as f:
+            for rec in behavior_records:
+                f.write(json.dumps(rec) + "\n")
+
+
+def greedy_tokens(model, input_ids: torch.Tensor, *, max_new_tokens: int) -> list[int]:
+    current = input_ids
+    out: list[int] = []
+    for _ in range(max_new_tokens):
+        logits = model(input_ids=current, use_cache=False).logits
+        token = int(logits[0, -1].argmax().item())
+        out.append(token)
+        current = torch.cat([current, torch.tensor([[token]], device=current.device, dtype=current.dtype)], dim=1)
+    return out
+
+
+def sparse_greedy_tokens(
+    model,
+    input_ids: torch.Tensor,
+    *,
+    max_new_tokens: int,
+    b_q: int,
+    b_k: int,
+    top_k: int,
+    dense_prefix_layers: int,
+) -> list[int]:
+    with patch_qwen_stream_attention(
+        model,
+        b_q=b_q,
+        b_k=b_k,
+        top_k=top_k,
+        dense_prefix_layers=dense_prefix_layers,
+    ):
+        return greedy_tokens(model, input_ids, max_new_tokens=max_new_tokens)
+
+
+def find_behavior_preserving_k(
+    model,
+    input_ids: torch.Tensor,
+    dense_tokens: list[int],
+    *,
+    b_q: int,
+    b_k: int,
+    max_k: int,
+    dense_prefix_layers: int,
+) -> tuple[int | None, list[int]]:
+    lo, hi = 1, max(1, int(max_k))
+    best_k: int | None = None
+    best_tokens: list[int] = []
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        sparse_tokens = sparse_greedy_tokens(
+            model,
+            input_ids,
+            max_new_tokens=len(dense_tokens),
+            b_q=b_q,
+            b_k=b_k,
+            top_k=mid,
+            dense_prefix_layers=dense_prefix_layers,
+        )
+        if sparse_tokens == dense_tokens:
+            best_k = mid
+            best_tokens = sparse_tokens
+            hi = mid - 1
+        else:
+            best_tokens = sparse_tokens
+            lo = mid + 1
+    return best_k, best_tokens
 
 
 def parse_args() -> argparse.Namespace:
@@ -141,6 +243,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--b-q", type=int, default=32)
     parser.add_argument("--b-k", type=int, default=32)
     parser.add_argument("--k", type=int, default=2)
+    parser.add_argument("--behavior-check", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--behavior-tokens", type=int, default=2)
+    parser.add_argument("--behavior-max-k", type=int, default=8)
+    parser.add_argument("--dense-prefix-layers", type=int, default=3)
     return parser.parse_args()
 
 

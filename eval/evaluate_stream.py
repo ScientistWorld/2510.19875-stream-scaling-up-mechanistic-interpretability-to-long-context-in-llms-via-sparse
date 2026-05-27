@@ -31,9 +31,22 @@ def summarize(records: list[dict]) -> dict:
     }
 
 
+def summarize_behavior(records: list[dict]) -> dict:
+    if not records:
+        return {}
+    matched = [1.0 if r.get("two_token_match") else 0.0 for r in records]
+    valid_ks = [float(r["min_k_for_2match"]) for r in records if r.get("min_k_for_2match") is not None]
+    return {
+        "two_token_match_rate": mean(matched),
+        "mean_min_k_for_2match": mean(valid_ks) if valid_ks else 0.0,
+        "behavior_pruning_fraction": mean(float(r["behavior_pruning_fraction"]) for r in records),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--stream-records", default="/home/user/outputs/stream/stream_records.jsonl")
+    parser.add_argument("--behavior-records", default="/home/user/outputs/stream/behavior_records.jsonl")
     parser.add_argument("--baseline-records", default="/home/user/outputs/baseline/baseline_records.jsonl")
     parser.add_argument("--output", default="/home/user/scoring/scores.json")
     parser.add_argument(
@@ -51,13 +64,12 @@ def main() -> None:
         groups.setdefault(rec["method"], []).append(rec)
 
     results = {name: summarize(recs) for name, recs in sorted(groups.items())}
-    scores = {
-        "experiments": {
-            "niah_sparse_tracing": {
-                "results": results,
-            }
-        }
-    }
+    experiments = {"niah_sparse_tracing": {"results": results}}
+    behavior = [r for r in read_jsonl(Path(args.behavior_records)) if r["method"] in allowed_methods]
+    behavior_summary = summarize_behavior(behavior)
+    if behavior_summary:
+        experiments["niah_behavior_preservation"] = {"results": {"stream": behavior_summary}}
+    scores = {"experiments": experiments}
     out_path = Path(args.output)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(scores, indent=2) + "\n")

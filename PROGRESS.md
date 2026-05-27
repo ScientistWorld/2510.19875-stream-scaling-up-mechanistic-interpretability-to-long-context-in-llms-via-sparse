@@ -7,6 +7,7 @@
 - Added deterministic needle-in-a-haystack prompts, a method runner, baseline artifact generation, and an evaluator that reads saved artifacts only.
 - `python validate.py` passes before the first job submission.
 - GPU smoke test completed successfully: Qwen2.5-1.5B-Instruct loads locally, STREAM runs across selected layers/heads, baselines run, and `scripts/evaluate.sh` writes `scoring/scores.json`.
+- Added a sparse Qwen attention patch that applies STREAM masks inside generation so the paper's `n_match = 2` behavioral preservation criterion can be measured directly.
 
 ## Results
 
@@ -24,10 +25,13 @@ The expanded sparse-regime run on two 1536-token prompts, layers 3/14/27, all 12
 
 This reaches `core_claim`: the paper's sparse tracing algorithm preserves useful dense-attention structure much better than simple baselines while discarding more than 90% of causal block interactions and maintaining an explicit trace-storage constraint.
 
+Next submitted run will add `niah_behavior_preservation`, measuring the smallest STREAM `k` that preserves two dense greedy output tokens under sparse attention.
+
 ## Remaining
 
 - Higher milestones would require reproducing additional paper case studies such as thought anchors and other long-context tasks.
 - The current environment is packaged for future agents to improve the same NIAH sparse tracing target.
+- Run and validate the newly added two-token behavioral preservation metric.
 
 ## Issues
 
@@ -39,6 +43,7 @@ This reaches `core_claim`: the paper's sparse tracing algorithm preserves useful
 - Retried the expanded sparse-regime job successfully after the single-device fix.
 - Fixed validation after final packaging: `reference.json` now only contains paper-reference STREAM targets. The random and local-window baselines remain in `scores.json` as reproduction sanity checks, but they are not paper-reported numbers.
 - Updated the official evaluator to write only paper-reference methods to `scoring/scores.json` by default. Random and local-window baselines remain generated artifacts for diagnostics.
+- Sub-agent review identified that dense block recall alone was weaker than the paper's behavioral preservation rule. Patched method-side sparse attention generation and added a behavior-preservation experiment to `reference.json`.
 
 ## Deviations from Paper
 
