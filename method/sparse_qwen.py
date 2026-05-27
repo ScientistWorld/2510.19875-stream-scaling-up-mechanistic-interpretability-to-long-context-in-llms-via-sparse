@@ -121,7 +121,7 @@ def make_sparse_attention_forward(attn, layer_idx: int, *, b_q: int, b_k: int, t
         attn_output = torch.matmul(attn_weights, value_for_scores)
         attn_output = attn_output.transpose(1, 2).contiguous().reshape(bsz, q_len, num_heads * head_dim)
         attn_output = self.o_proj(attn_output)
-        return attn_output, (attn_weights if output_attentions else None), None
+        return attn_output, (attn_weights if output_attentions else None)
 
     return MethodType(forward, attn)
 

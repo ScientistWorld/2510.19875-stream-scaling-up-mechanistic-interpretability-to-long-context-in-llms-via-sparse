@@ -44,6 +44,7 @@ Next submitted run will add `niah_behavior_preservation`, measuring the smallest
 - Fixed validation after final packaging: `reference.json` now only contains paper-reference STREAM targets. The random and local-window baselines remain in `scores.json` as reproduction sanity checks, but they are not paper-reported numbers.
 - Updated the official evaluator to write only paper-reference methods to `scoring/scores.json` by default. Random and local-window baselines remain generated artifacts for diagnostics.
 - Sub-agent review identified that dense block recall alone was weaker than the paper's behavioral preservation rule. Patched method-side sparse attention generation and added a behavior-preservation experiment to `reference.json`.
+- Behavioral test job `0dbbe8ac-659` failed inside the sparse Qwen attention patch because Transformers 5.9 Qwen2 decoder layers now unpack two attention return values, not three. Patched `method/sparse_qwen.py` to return `(attn_output, attn_weights)`.
 
 ## Deviations from Paper
 
