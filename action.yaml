@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Improvements: method-independent split keys; promoted sparse fidelity/error/memory metrics into train/test scores; completed metric descriptions; documented singleton behavior-split risk. Notes: no evaluator execution or compute jobs run."
+notes: "Run train/test split evaluators over existing STREAM artifacts; populate scores_train.json and scores_test.json for inspection."
