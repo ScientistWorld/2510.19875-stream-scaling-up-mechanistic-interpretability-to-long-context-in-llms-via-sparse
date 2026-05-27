@@ -6,15 +6,21 @@
 - Added a PyTorch implementation of the paper's STREAM block refinement algorithm in `method/stream.py`.
 - Added deterministic needle-in-a-haystack prompts, a method runner, baseline artifact generation, and an evaluator that reads saved artifacts only.
 - `python validate.py` passes before the first job submission.
+- GPU smoke test completed successfully: Qwen2.5-1.5B-Instruct loads locally, STREAM runs across selected layers/heads, baselines run, and `scripts/evaluate.sh` writes `scoring/scores.json`.
 
 ## Results
 
-No compute-node results yet. The next submitted GPU test job will run STREAM on one small Qwen2.5-1.5B-Instruct needle prompt and write `scoring/scores.json`.
+Smoke test on one 640-token prompt, layers 3 and 14, all 12 query heads:
+
+- STREAM: top-k block recall 0.792, attention output relative error 0.000, pruning fraction 0.715, memory reduction 6847x.
+- Local-window baseline: top-k block recall 0.534 at the same pruning level.
+- Random-block baseline: top-k block recall 0.296 at the same pruning level.
+
+This reaches `method_runs`: the paper's sparse tracing algorithm executes end to end and produces nontrivial artifacts. It is not yet `core_claim` because the smoke-test context is short and pruning is below the paper's target regime.
 
 ## Remaining
 
-- Run the GPU smoke job and fix any container/model integration issues.
-- If the smoke job succeeds, expand to more prompts, layers, and context lengths.
+- Run the expanded sparse-regime GPU job: 1536-token prompts, two examples, layers 3/14/27, and `k=2`.
 - Compare reproduced pruning and recall against the paper's reported sparse-tracing behavior.
 
 ## Issues
@@ -22,8 +28,9 @@ No compute-node results yet. The next submitted GPU test job will run STREAM on 
 - The upstream repository's Gemma scripts hardcode author-local checkpoint paths, so the portable reproduction uses HuggingFace Qwen2.5-1.5B-Instruct while preserving the STREAM algorithm.
 - First GPU test job failed before running the method because the CUDA container exposed `python3` but not `python`. Patched scripts to call `python3` and added a `python` symlink in `environment/container.def`.
 - Second GPU test job loaded Qwen successfully and reached Q/K/V projection. It failed on a Transformers version mismatch in `apply_rotary_pos_emb`; patched the call to support both old and new Qwen2 signatures.
+- Corrected `memory_reduction_x` to use retained sparse block-index entries, matching STREAM trace storage, while keeping `sparse_token_area` in artifacts for auditability.
 
 ## Deviations from Paper
 
 - Paper NIAH model: Gemma 3 1B. Reproduction model: Qwen2.5-1.5B-Instruct, already available in the shared model cache and downloadable from HuggingFace. This is a model/resource substitution; the sparse tracing algorithm is unchanged.
-- Paper scale: contexts up to 20k tokens. Initial job scale: 640-token smoke test to validate the environment before spending more GPU budget. The procedure and metrics remain the same.
+- Paper scale: contexts up to 20k tokens. Initial completed job scale: 640-token smoke test to validate the environment before spending more GPU budget. The next job increases to 1536 tokens and a stricter retained-block budget. The procedure and metrics remain the same.

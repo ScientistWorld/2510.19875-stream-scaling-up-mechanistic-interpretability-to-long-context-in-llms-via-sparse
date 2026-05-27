@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -27,6 +27,12 @@
 ### [2026-05-27 14:08] - none
 - Reviewed second smoke-test logs; model loading succeeded and execution reached Q/K/V extraction.
 - Patched Qwen rotary embedding application for the installed Transformers API.
+
+### [2026-05-27 14:28] - method_runs
+- Reviewed successful GPU smoke-test artifacts from job 07385372-687.
+- STREAM ran end to end on Qwen2.5-1.5B-Instruct needle prompts, wrote method artifacts, ran baselines, and produced `scoring/scores.json`.
+- Smoke-test STREAM recall was 0.792 versus 0.534 local-window and 0.296 random baselines at matched pruning.
+- Held back from `core_claim` because the smoke test pruned 71.5%, below the sparse-regime target.
 
 ## Stop Justification
 - Not stopped.

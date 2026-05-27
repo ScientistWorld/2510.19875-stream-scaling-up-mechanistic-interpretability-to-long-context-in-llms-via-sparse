@@ -7,7 +7,7 @@ The benchmark compares a sparse set of retained attention blocks against a dense
 - `topk_block_recall`: fraction of dense top-k key blocks recovered by the sparse artifact. Higher is better.
 - `attention_output_rel_error`: relative norm error between dense attention output and sparse attention output for the same head. Lower is better.
 - `pruning_fraction`: fraction of valid causal block interactions removed. Higher is better if recall and output error remain acceptable.
-- `memory_reduction_x`: dense token-pair count divided by the retained sparse token-pair proxy. Higher is better.
+- `memory_reduction_x`: dense token-pair count divided by the retained sparse block-index entries. Higher is better.
 
 ## Baselines and Targets
 

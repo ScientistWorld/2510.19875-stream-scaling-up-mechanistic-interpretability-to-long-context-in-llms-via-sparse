@@ -108,8 +108,9 @@ def run(args: argparse.Namespace) -> None:
                             "valid_blocks": valid_blocks,
                             "pruning_fraction": pruning,
                             "dense_attention_entries": seq_len * seq_len,
-                            "sparse_block_entries": retained * args.b_q * args.b_k,
-                            "memory_reduction_x": (seq_len * seq_len) / max(retained * args.b_q * args.b_k, 1),
+                            "sparse_block_entries": retained,
+                            "sparse_token_area": retained * args.b_q * args.b_k,
+                            "memory_reduction_x": (seq_len * seq_len) / max(retained, 1),
                         }
                     )
 

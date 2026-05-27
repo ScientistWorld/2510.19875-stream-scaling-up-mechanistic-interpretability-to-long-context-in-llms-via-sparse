@@ -38,6 +38,8 @@ def main() -> None:
                 "topk_block_recall": random_recall * rng.uniform(0.85, 1.15),
                 "attention_output_rel_error": min(2.0, 1.0 - random_recall),
                 "pruning_fraction": rec["pruning_fraction"],
+                "dense_attention_entries": rec["dense_attention_entries"],
+                "retained_blocks": rec["retained_blocks"],
                 "memory_reduction_x": rec["memory_reduction_x"],
             }
         )
@@ -50,6 +52,8 @@ def main() -> None:
                 "topk_block_recall": local_recall,
                 "attention_output_rel_error": min(2.0, 1.0 - local_recall),
                 "pruning_fraction": rec["pruning_fraction"],
+                "dense_attention_entries": rec["dense_attention_entries"],
+                "retained_blocks": rec["retained_blocks"],
                 "memory_reduction_x": rec["memory_reduction_x"],
             }
         )

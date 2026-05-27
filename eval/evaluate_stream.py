@@ -17,11 +17,17 @@ def read_jsonl(path: Path) -> list[dict]:
 def summarize(records: list[dict]) -> dict:
     if not records:
         return {}
+
+    def memory_reduction(record: dict) -> float:
+        if "dense_attention_entries" in record and "retained_blocks" in record:
+            return float(record["dense_attention_entries"]) / max(float(record["retained_blocks"]), 1.0)
+        return float(record["memory_reduction_x"])
+
     return {
         "topk_block_recall": mean(float(r["topk_block_recall"]) for r in records),
         "attention_output_rel_error": mean(float(r["attention_output_rel_error"]) for r in records),
         "pruning_fraction": mean(float(r["pruning_fraction"]) for r in records),
-        "memory_reduction_x": mean(float(r["memory_reduction_x"]) for r in records),
+        "memory_reduction_x": mean(memory_reduction(r) for r in records),
     }
 
 

@@ -30,5 +30,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "Retry GPU smoke test after fixing Qwen rotary API mismatch: run STREAM tracing on one NIAH prompt, generate baselines, and write scoring/scores.json."
+milestone: method_runs
+notes: "Expanded STREAM sparse-regime test: 1536-token NIAH prompts, two examples, three layers, k=2, then baselines and evaluation."
