@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: false
-milestone: core_claim
-notes: "After audit/scoring fix, run STREAM on one longer 4096-token NIAH setting to test whether two-token behavior preservation reaches stronger pruning at longer context."
+action: done
+milestone: core_claim_plus
+notes: "Reproduced the STREAM NIAH core claim on the minimum setting and a longer 4096-token setting. The longer run preserves two dense greedy tokens and reaches 93.8% behavior-pruning plus 96.9% sparse-tracing pruning; higher milestones would require separate thought-anchor or scaling experiments."
