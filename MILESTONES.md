@@ -50,4 +50,4 @@
 - Kept the sanity baselines as generated artifacts while restricting official `scores.json` output to paper-reference methods by default.
 
 ## Stop Justification
-- Not stopped.
+- Completed at milestone `core_claim`.
