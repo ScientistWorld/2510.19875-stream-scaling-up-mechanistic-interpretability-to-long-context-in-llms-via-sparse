@@ -17,7 +17,8 @@
 
 ## Remaining runtime concerns for the next iteration
 
-- The current reproduced behavior artifact appears to contain only one behavior-preservation record. With a singleton, both split evaluators must score that same behavior record, so `niah_behavior_preservation` is not a strong train/test holdout until the runner produces multiple prompts/configurations.
-- The sparse tracing split is stronger because it has many per-head records, but it is still one prompt in the current run. A future runner pass should prefer multiple needle depths, context lengths, or seeds so the held-out slice can test configuration-level generalization rather than only head-level variation.
-- `scripts/evaluate.sh` and `eval/evaluate_stream.py` were left untouched per this iteration's scope. They may not emit the newly promoted sparse fidelity metrics; the split evaluators do emit them.
-- I did not execute either evaluator or generate numbers in this pass.
+- The split evaluators were executed by compute jobs `6b93a63e-ea4` and `17bb4b86-f62`. The final run completed with exit code 0 and wrote `scoring/scores_train.json` and `scoring/scores_test.json`.
+- The behavior-preservation artifact contains one record. Both split evaluators therefore score that same behavior record, so `niah_behavior_preservation` is a real behavior check but not a strong train/test holdout until the runner produces multiple prompts/configurations. Its experiment weight was reduced after seeing this runtime signal.
+- The sparse tracing split is the useful held-out signal in this artifact. It has six train and six test records for each sparse-tracing method. The proposed method scores similarly on train/test while clearly separating from the matched-budget baselines on recall and output-fidelity metrics.
+- Raw pruning fraction and raw memory reduction are reported but no longer directly scored because the current diagnostic baselines use matched retained-block budgets. The scored sparse-tracing metrics now combine compression with fidelity so a method cannot win by either keeping all blocks or pruning arbitrary blocks.
+- `scripts/evaluate.sh` and `eval/evaluate_stream.py` were left untouched per this iteration's scope. They may not emit the split-specific compression-adjusted sparse metrics; `eval/train/evaluate.py` and `eval/test/evaluate.py` do emit them.

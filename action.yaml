@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Re-run train/test split evaluators after adding compression-adjusted sparse tracing metrics and downweighting raw matched-budget diagnostics."
+notes: "Hash split over tracing heads/configs; 20 train metric values and 20 test metric values across behavior and sparse tracing; sparse train/test primary gap is small (stream weighted recall 0.708 train vs 0.729 test); caveat: behavior preservation is a singleton check, so it is not a meaningful train/test holdout."
