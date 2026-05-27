@@ -34,7 +34,6 @@ def stable_bucket(parts: Iterable[object]) -> int:
 
 def tracing_key(record: dict) -> tuple[object, ...]:
     return (
-        record.get("method", ""),
         record.get("example_id", ""),
         record.get("layer", ""),
         record.get("head", ""),
@@ -47,7 +46,6 @@ def tracing_key(record: dict) -> tuple[object, ...]:
 
 def behavior_key(record: dict) -> tuple[object, ...]:
     return (
-        record.get("method", ""),
         record.get("example_id", ""),
         record.get("seq_len", ""),
         record.get("b_q", ""),
@@ -77,6 +75,8 @@ def train_methods(path: Path) -> dict[str, set[str]]:
     experiments = payload.get("experiments", {})
     methods_by_experiment: dict[str, set[str]] = {}
     for experiment, body in experiments.items():
+        if experiment.startswith("_"):
+            continue
         results = body.get("results", {})
         if isinstance(results, dict):
             methods_by_experiment[experiment] = {
@@ -119,6 +119,9 @@ def summarize_tracing(records: list[dict]) -> dict:
         return {}
     return {
         "pruning_fraction": mean(float(record["pruning_fraction"]) for record in records),
+        "topk_block_recall": mean(float(record["topk_block_recall"]) for record in records),
+        "attention_output_rel_error": mean(float(record["attention_output_rel_error"]) for record in records),
+        "memory_reduction_x": mean(memory_reduction(record) for record in records),
     }
 
 
@@ -128,10 +131,7 @@ def summarize_diagnostics(records: list[dict]) -> dict:
     return {
         "slice": SLICE,
         "record_count": len(records),
-        "topk_block_recall": mean(float(record["topk_block_recall"]) for record in records),
-        "attention_output_rel_error": mean(float(record["attention_output_rel_error"]) for record in records),
-        "pruning_fraction": mean(float(record["pruning_fraction"]) for record in records),
-        "memory_reduction_x": mean(memory_reduction(record) for record in records),
+        "split_note": "method-independent stable hash of example/configuration fields",
     }
 
 

@@ -5,8 +5,16 @@
       "weight": 0.7,
       "primary_metric": "two_token_match_rate",
       "metrics": {
-        "two_token_match_rate": {"higher_is_better": true, "coefficient": 1.0},
-        "behavior_pruning_fraction": {"higher_is_better": true, "coefficient": 0.8}
+        "two_token_match_rate": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Fraction of prompts where sparse attention preserves the dense model's two-token greedy continuation."
+        },
+        "behavior_pruning_fraction": {
+          "higher_is_better": true,
+          "coefficient": 0.8,
+          "description": "Fraction of valid causal block interactions removed while still satisfying the behavior-preservation check."
+        }
       },
       "results": {
         "stream": {
@@ -21,7 +29,26 @@
       "weight": 0.3,
       "primary_metric": "pruning_fraction",
       "metrics": {
-        "pruning_fraction": {"higher_is_better": true, "coefficient": 1.0}
+        "pruning_fraction": {
+          "higher_is_better": true,
+          "coefficient": 0.8,
+          "description": "Fraction of valid causal block interactions removed from the sparse tracing artifact."
+        },
+        "topk_block_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Recall of dense top-k attention blocks retained by the sparse tracing artifact."
+        },
+        "attention_output_rel_error": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Relative error between dense attention output and sparse-mask attention output."
+        },
+        "memory_reduction_x": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Machine-independent ratio of dense token-pair entries to retained sparse blocks."
+        }
       },
       "results": {
         "stream": {
