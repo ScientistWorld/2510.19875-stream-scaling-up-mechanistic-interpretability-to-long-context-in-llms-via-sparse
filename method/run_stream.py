@@ -209,28 +209,26 @@ def find_behavior_preserving_k(
     max_k: int,
     dense_prefix_layers: int,
 ) -> tuple[int | None, list[int]]:
-    lo, hi = 1, max(1, int(max_k))
+    max_k = max(1, int(max_k))
     best_k: int | None = None
     best_tokens: list[int] = []
-    while lo <= hi:
-        mid = (lo + hi) // 2
+    last_tokens: list[int] = []
+    for candidate_k in range(1, max_k + 1):
         sparse_tokens = sparse_greedy_tokens(
             model,
             input_ids,
             max_new_tokens=len(dense_tokens),
             b_q=b_q,
             b_k=b_k,
-            top_k=mid,
+            top_k=candidate_k,
             dense_prefix_layers=dense_prefix_layers,
         )
+        last_tokens = sparse_tokens
         if sparse_tokens == dense_tokens:
-            best_k = mid
+            best_k = candidate_k
             best_tokens = sparse_tokens
-            hi = mid - 1
-        else:
-            best_tokens = sparse_tokens
-            lo = mid + 1
-    return best_k, best_tokens
+            break
+    return best_k, best_tokens if best_k is not None else last_tokens
 
 
 def parse_args() -> argparse.Namespace:

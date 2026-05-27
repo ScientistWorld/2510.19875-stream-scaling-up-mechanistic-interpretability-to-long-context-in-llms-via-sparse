@@ -45,6 +45,8 @@ Next submitted run will add `niah_behavior_preservation`, measuring the smallest
 - Updated the official evaluator to write only paper-reference methods to `scoring/scores.json` by default. Random and local-window baselines remain generated artifacts for diagnostics.
 - Sub-agent review identified that dense block recall alone was weaker than the paper's behavioral preservation rule. Patched method-side sparse attention generation and added a behavior-preservation experiment to `reference.json`.
 - Behavioral test job `0dbbe8ac-659` failed inside the sparse Qwen attention patch because Transformers 5.9 Qwen2 decoder layers now unpack two attention return values, not three. Patched `method/sparse_qwen.py` to return `(attn_output, attn_weights)`.
+- Behavioral retry job `11112874-479` completed, but validation failed because the evaluator emitted an unregistered diagnostic metric. It also revealed a search bookkeeping bug: a later failed sparse token sequence could overwrite the successful `k` found by binary search. Patched the evaluator and replaced binary search with an exhaustive small-`k` scan because sparse generated tokens are not guaranteed monotonic in `k`.
+- Since the one-example behavior run completed in roughly four minutes, restored `scripts/run.sh` to two examples for the next test job.
 
 ## Deviations from Paper
 

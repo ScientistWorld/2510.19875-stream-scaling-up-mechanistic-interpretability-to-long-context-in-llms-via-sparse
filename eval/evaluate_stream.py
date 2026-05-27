@@ -35,10 +35,8 @@ def summarize_behavior(records: list[dict]) -> dict:
     if not records:
         return {}
     matched = [1.0 if r.get("two_token_match") else 0.0 for r in records]
-    valid_ks = [float(r["min_k_for_2match"]) for r in records if r.get("min_k_for_2match") is not None]
     return {
         "two_token_match_rate": mean(matched),
-        "mean_min_k_for_2match": mean(valid_ks) if valid_ks else 0.0,
         "behavior_pruning_fraction": mean(float(r["behavior_pruning_fraction"]) for r in records),
     }
 

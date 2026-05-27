@@ -14,7 +14,6 @@
       "results": {
         "stream": {
           "two_token_match_rate": 0.0,
-          "mean_min_k_for_2match": 6.0,
           "behavior_pruning_fraction": 0.6571428571428571
         }
       }
