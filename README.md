@@ -58,6 +58,9 @@ The primary claim is that long-context attention interpretability can be made pr
 The benchmark compares a sparse set of retained attention blocks against a dense block-level reference on needle-in-a-haystack prompts.
 
 - `topk_block_recall`: fraction of dense top-k key blocks recovered by the sparse artifact. Higher is better.
+- `two_token_match_rate`: fraction of prompts where sparse STREAM attention preserves two dense greedy output tokens. Higher is better.
+- `mean_min_k_for_2match`: smallest retained key-block count that preserves the two-token behavior. Lower is better when match rate and pruning remain high.
+- `behavior_pruning_fraction`: fraction of valid causal block interactions removed at the behavior-preserving `k`. Higher is better.
 - `attention_output_rel_error`: relative norm error between dense attention output and sparse attention output for the same head. Lower is better.
 - `pruning_fraction`: fraction of valid causal block interactions removed. Higher is better if recall and output error remain acceptable.
 - `memory_reduction_x`: dense token-pair count divided by the retained sparse block-index entries. Higher is better.
@@ -68,7 +71,7 @@ Reference targets come from the paper's needle and thought-anchor case studies: 
 
 ## Evaluation Protocol
 
-Run the method on the deterministic needle-in-a-haystack prompts, write JSONL artifacts under `outputs/stream/`, then run `scripts/evaluate.sh`. The evaluator reads only saved artifacts and writes `scoring/scores.json`; it does not call method code or regenerate masks.
+Run the method on the deterministic needle-in-a-haystack prompts, write JSONL artifacts under `outputs/stream/`, then run `scripts/evaluate.sh`. The evaluator reads only saved artifacts and writes `scoring/scores.json`; it does not call method code or regenerate masks. The primary behavioral artifact is `outputs/stream/behavior_records.jsonl`.
 
 ---
 
@@ -114,12 +117,37 @@ Run the method on the deterministic needle-in-a-haystack prompts, write JSONL ar
 
 </details>
 
+### Iteration 2: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 9m | **GPU**: 0.3h
+- **Jobs**: 8 total (4 completed, 4 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-27 14:20] - core_claim
+- Existing GPU run completed the paper's STREAM hierarchical sparse attention mask estimator on deterministic needle-in-a-haystack prompts.
+- STREAM recovered dense top-k block structure substantially better than diagnostic matched-pruning masks while removing more than 90% of causal block interactions.
+- Added the paper's two-token behavioral preservation check for the next run; this will search for the smallest STREAM `k` that preserves dense greedy output tokens under sparse attention.
+
+### [2026-05-27 14:35] - method_runs
+- Continuation audit reset the claimed milestone while behavioral preservation remains unverified by a completed job.
+- Kept the real STREAM implementation and prepared a smaller GPU test to validate sparse generation against the paper's two-token rule.
+
+### [2026-05-27 14:49] - core_claim
+- GPU job `36c91882-a45` completed the real STREAM sparse-tracing run and sparse-attention behavioral check successfully.
+- STREAM preserved both dense greedy output tokens on both NIAH prompts (`two_token_match_rate = 1.0`).
+- The sparse tracing artifact retained the paper's core compression behavior, pruning 90.5% of causal block interactions while reaching 0.822 dense top-k block recall and 0.244 attention-output relative error.
+- Behavior-preserving sparse generation pruned 74.7% of valid blocks on average, below the paper-style 90% target, so this restores `core_claim` but does not justify a higher milestone.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `core_claim`.

@@ -20,4 +20,4 @@
 - Behavior-preserving sparse generation pruned 74.7% of valid blocks on average, below the paper-style 90% target, so this restores `core_claim` but does not justify a higher milestone.
 
 ## Stop Justification
-- Reached `core_claim`: the paper's actual STREAM/HiP-style hierarchical sparse attention algorithm runs end-to-end and preserves the paper's two-token behavioral criterion on the minimum reproduced setting. Higher milestones would require broader task coverage or stronger behavior-preserving pruning.
+- Completed at milestone `core_claim`.
