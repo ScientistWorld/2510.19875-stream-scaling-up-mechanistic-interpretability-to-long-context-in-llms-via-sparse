@@ -16,12 +16,18 @@ Smoke test on one 640-token prompt, layers 3 and 14, all 12 query heads:
 - Local-window baseline: top-k block recall 0.534 at the same pruning level.
 - Random-block baseline: top-k block recall 0.296 at the same pruning level.
 
-This reaches `method_runs`: the paper's sparse tracing algorithm executes end to end and produces nontrivial artifacts. It is not yet `core_claim` because the smoke-test context is short and pruning is below the paper's target regime.
+The expanded sparse-regime run on two 1536-token prompts, layers 3/14/27, all 12 query heads, and `k=2` reached the core claim:
+
+- STREAM: top-k block recall 0.822, attention output relative error 0.244, pruning fraction 0.905, memory reduction 21698x.
+- Local-window baseline: top-k block recall 0.307 and output relative error 0.693 at the same pruning level.
+- Random-block baseline: top-k block recall 0.096 and output relative error 0.905 at the same pruning level.
+
+This reaches `core_claim`: the paper's sparse tracing algorithm preserves useful dense-attention structure much better than simple baselines while discarding more than 90% of causal block interactions and maintaining an explicit trace-storage constraint.
 
 ## Remaining
 
-- Run the expanded sparse-regime GPU job: 1536-token prompts, two examples, layers 3/14/27, and `k=2`.
-- Compare reproduced pruning and recall against the paper's reported sparse-tracing behavior.
+- Higher milestones would require reproducing additional paper case studies such as thought anchors and other long-context tasks.
+- The current environment is packaged for future agents to improve the same NIAH sparse tracing target.
 
 ## Issues
 
@@ -30,8 +36,9 @@ This reaches `method_runs`: the paper's sparse tracing algorithm executes end to
 - Second GPU test job loaded Qwen successfully and reached Q/K/V projection. It failed on a Transformers version mismatch in `apply_rotary_pos_emb`; patched the call to support both old and new Qwen2 signatures.
 - Corrected `memory_reduction_x` to use retained sparse block-index entries, matching STREAM trace storage, while keeping `sparse_token_area` in artifacts for auditability.
 - Expanded sparse-regime job failed before STREAM scoring because HuggingFace `device_map="auto"` split the model across visible GPUs, putting rotary embeddings and projected Q/K tensors on different CUDA devices. Patched model loading to place the full 1.5B model on a single assigned device and made the rotary API dispatch signature-based.
+- Retried the expanded sparse-regime job successfully after the single-device fix.
 
 ## Deviations from Paper
 
 - Paper NIAH model: Gemma 3 1B. Reproduction model: Qwen2.5-1.5B-Instruct, already available in the shared model cache and downloadable from HuggingFace. This is a model/resource substitution; the sparse tracing algorithm is unchanged.
-- Paper scale: contexts up to 20k tokens. Initial completed job scale: 640-token smoke test to validate the environment before spending more GPU budget. The next job increases to 1536 tokens and a stricter retained-block budget. The procedure and metrics remain the same.
+- Paper scale: contexts up to 20k tokens. Completed core-claim scale: two 1536-token prompts, three layers, all heads, and a stricter retained-block budget. The procedure and metrics remain the same.

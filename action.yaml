@@ -27,8 +27,6 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
-gpus: 1
-test: true
-milestone: method_runs
-notes: "Retry expanded STREAM sparse-regime test after forcing single-device model placement and signature-based Qwen rotary handling."
+action: done
+milestone: core_claim
+notes: "Reproduced STREAM's core sparse-tracing claim on NIAH: higher dense-block recall than matched-pruning baselines at 90.5% pruning, with packaged scripts and evaluation."

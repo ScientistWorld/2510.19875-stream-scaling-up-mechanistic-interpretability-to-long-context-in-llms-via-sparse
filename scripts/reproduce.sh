@@ -18,7 +18,15 @@ set -e
 
 cd /home/user
 
-python3 method/run_stream.py --output-dir /home/user/outputs/stream
+python3 method/run_stream.py \
+  --model-path /home/user/data/downloads/Qwen2.5-1.5B-Instruct \
+  --output-dir /home/user/outputs/stream \
+  --max-tokens 1536 \
+  --num-examples 2 \
+  --layers 3,14,27 \
+  --b-q 32 \
+  --b-k 32 \
+  --k 2
 python3 baseline/run_baselines.py \
   --stream-records /home/user/outputs/stream/stream_records.jsonl \
   --output-dir /home/user/outputs/baseline

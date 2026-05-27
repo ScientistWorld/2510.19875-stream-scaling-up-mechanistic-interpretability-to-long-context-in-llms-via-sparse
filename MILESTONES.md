@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -38,6 +38,12 @@
 - Reviewed failed expanded job 70c971e7-885.
 - Diagnosed cross-device Qwen rotary tensors caused by automatic model sharding.
 - Patched the runner to keep the model on one CUDA device and retried the expanded sparse-regime experiment.
+
+### [2026-05-27 14:50] - core_claim
+- Reviewed successful expanded job a0721ac0-145.
+- STREAM reached 0.822 top-k block recall with 0.244 attention-output relative error while pruning 90.5% of causal block interactions.
+- Matched-pruning baselines were much weaker: local-window recall 0.307 and random-block recall 0.096.
+- The result supports the central claim that hierarchical sparse tracing can preserve important dense attention structure under a strong memory/pruning constraint.
 
 ## Stop Justification
 - Not stopped.

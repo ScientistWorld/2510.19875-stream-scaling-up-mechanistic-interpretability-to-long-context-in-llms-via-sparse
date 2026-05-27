@@ -135,12 +135,12 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--model-path", default="/home/user/data/downloads/Qwen2.5-1.5B-Instruct")
     parser.add_argument("--output-dir", default="/home/user/outputs/stream")
-    parser.add_argument("--max-tokens", type=int, default=768)
-    parser.add_argument("--num-examples", type=int, default=1)
+    parser.add_argument("--max-tokens", type=int, default=1536)
+    parser.add_argument("--num-examples", type=int, default=2)
     parser.add_argument("--layers", default="3,14,27")
     parser.add_argument("--b-q", type=int, default=32)
     parser.add_argument("--b-k", type=int, default=32)
-    parser.add_argument("--k", type=int, default=4)
+    parser.add_argument("--k", type=int, default=2)
     return parser.parse_args()
 
 
