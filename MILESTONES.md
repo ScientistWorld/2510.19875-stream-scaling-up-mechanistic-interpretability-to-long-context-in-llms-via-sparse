@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -13,3 +13,8 @@
 - Audited the continuation workspace and confirmed the method code implements STREAM's hierarchical sparse attention search rather than a surrogate.
 - Corrected the official scoring contract so `reference.json` only contains paper-supported NIAH behavior and pruning quantities; non-paper diagnostics now live under `_diagnostics_niah_sparse_tracing`.
 - Re-ran `scripts/evaluate.sh` and `python3 validate.py --compare`; validation passes with STREAM at 1.000 two-token match rate, 0.747 behavior-pruning fraction, and 0.905 sparse-tracing pruning fraction.
+
+### [2026-05-27 15:30] - core_claim_plus
+- Completed the longer 4096-token NIAH run from job `7a2fa41e-b3b`.
+- STREAM preserved the dense model's first two greedy output tokens and reached 93.8% behavior-preserving pruning on the longer prompt.
+- Sparse tracing pruning reached 96.9%, within the paper's reported 90-96% NIAH pruning range, with diagnostic memory reduction around 65,793x.

@@ -14,3 +14,7 @@ The paper targets the memory bottleneck of attention-based interpretability for 
 - Reasoning traces at thousands of tokens prune about 97-99% of links while preserving two output tokens.
 - Needle-in-a-haystack experiments prune about 90-96% of interactions and retain critical retrieval paths.
 - Complexity measurements support linear memory scaling and approximately `T log T` runtime scaling.
+
+## Reproduction Status
+
+This workspace reproduces the NIAH core claim on Qwen2.5-1.5B-Instruct. The packaged 4096-token run preserves two dense greedy output tokens, prunes 93.8% of behavior-preserving block interactions, and prunes 96.9% of sparse-tracing interactions.
