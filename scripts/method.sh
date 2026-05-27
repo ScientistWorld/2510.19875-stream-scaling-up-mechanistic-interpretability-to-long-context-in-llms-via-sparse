@@ -10,5 +10,5 @@ set -e
 
 cd /home/user
 
-python method/run_stream.py "$@"
+python3 method/run_stream.py "$@"
 bash scripts/evaluate.sh

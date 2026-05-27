@@ -20,5 +20,9 @@
 - Implemented initial method, data, baseline, evaluation, scripts, and environment packaging.
 - Validated workspace structure with `python validate.py`.
 
+### [2026-05-27 14:00] - none
+- Reviewed failed smoke-test logs; method did not start because `python` was missing in the CUDA container.
+- Patched job scripts to use `python3` and updated the container to expose `python`.
+
 ## Stop Justification
 - Not stopped.

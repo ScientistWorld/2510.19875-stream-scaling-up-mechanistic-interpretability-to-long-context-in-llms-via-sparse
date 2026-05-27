@@ -17,5 +17,5 @@ set -e
 
 cd /home/user
 
-python baseline/run_baselines.py "$@"
+python3 baseline/run_baselines.py "$@"
 bash scripts/evaluate.sh

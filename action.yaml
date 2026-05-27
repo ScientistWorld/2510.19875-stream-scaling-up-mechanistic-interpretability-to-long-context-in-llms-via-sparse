@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "GPU smoke test: build environment, run Qwen2.5 STREAM sparse tracing on one NIAH prompt, generate baseline artifacts, and write scoring/scores.json."
+notes: "Retry GPU smoke test after fixing missing python executable: run Qwen2.5 STREAM tracing on one NIAH prompt, generate baselines, and write scoring/scores.json."

@@ -20,6 +20,7 @@ No compute-node results yet. The next submitted GPU test job will run STREAM on 
 ## Issues
 
 - The upstream repository's Gemma scripts hardcode author-local checkpoint paths, so the portable reproduction uses HuggingFace Qwen2.5-1.5B-Instruct while preserving the STREAM algorithm.
+- First GPU test job failed before running the method because the CUDA container exposed `python3` but not `python`. Patched scripts to call `python3` and added a `python` symlink in `environment/container.def`.
 
 ## Deviations from Paper
 

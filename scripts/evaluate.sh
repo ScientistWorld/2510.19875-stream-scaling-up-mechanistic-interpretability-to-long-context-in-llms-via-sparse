@@ -26,4 +26,4 @@ cd /home/user
 
 mkdir -p scoring
 
-python eval/evaluate_stream.py "$@"
+python3 eval/evaluate_stream.py "$@"

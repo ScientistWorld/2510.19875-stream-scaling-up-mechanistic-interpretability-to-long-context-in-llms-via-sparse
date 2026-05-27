@@ -18,8 +18,8 @@ set -e
 
 cd /home/user
 
-python method/run_stream.py --output-dir /home/user/outputs/stream
-python baseline/run_baselines.py \
+python3 method/run_stream.py --output-dir /home/user/outputs/stream
+python3 baseline/run_baselines.py \
   --stream-records /home/user/outputs/stream/stream_records.jsonl \
   --output-dir /home/user/outputs/baseline
 bash scripts/evaluate.sh
