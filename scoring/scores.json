@@ -3,18 +3,18 @@
     "niah_sparse_tracing": {
       "results": {
         "stream": {
-          "topk_block_recall": 0.8383084519041909,
-          "attention_output_rel_error": 0.24303057894919927,
-          "pruning_fraction": 0.8900093370681605,
-          "memory_reduction_x": 18079.272909913954
+          "topk_block_recall": 0.8219320037298732,
+          "attention_output_rel_error": 0.2438990995877401,
+          "pruning_fraction": 0.9053221288515406,
+          "memory_reduction_x": 21698.432173865014
         }
       }
     },
     "niah_behavior_preservation": {
       "results": {
         "stream": {
-          "two_token_match_rate": 0.0,
-          "behavior_pruning_fraction": 0.6571428571428571
+          "two_token_match_rate": 1.0,
+          "behavior_pruning_fraction": 0.7469387755102042
         }
       }
     }

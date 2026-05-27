@@ -6,4 +6,4 @@ gpus: 1
 test: true
 milestone: core_claim
 milestone: method_runs
-notes: "Retry behavioral STREAM test after fixing Transformers 5.9 Qwen attention return signature."
+notes: "Retry behavioral STREAM test after fixing sparse-token search bookkeeping and evaluator metric schema."
