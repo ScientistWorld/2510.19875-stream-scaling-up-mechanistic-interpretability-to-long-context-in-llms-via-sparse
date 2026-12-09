@@ -5,4 +5,4 @@ action: submit
 gpus: 2
 test: false
 milestone: core_claim_plus
-notes: "Hardening job 2: budget-respecting STREAM improvement candidates (causal-range partition, wide first round, pooled selection) on test+train, STREAM calibration at n/4, no-budget exact top-k headroom diagnostic, bootstrap summary"
+notes: "Hardening job 3: all scored comparisons on one GPU type - reference set alone (scores_train/test), cross-head/cross-layer STREAM improvement candidates + screened candidates on test/train, weaker variants and shortcut probes on test, paired bootstrap summaries"

@@ -15,6 +15,12 @@ All share one generalised hierarchical search:
   of every selected block, then pool.
 * ``final_stat``: statistic used for the pooled final ranking (``lse`` is
   free for blocks already scored).
+* ``share``: after STREAM's own search (which uses at most ``k (1 + M)`` of the
+  ``k (2 + M)`` row budget), each (head, row) scores up to ``k`` unseen blocks
+  ranked by soft votes ``sum exp(score - row max)`` from the other heads of the
+  same row, the same head's previous row and (``cross_layer``) all heads of
+  the previous layer, then pools. The estimator process lives for one forward
+  pass, so the previous layer's votes are kept in a module-level dict.
 
 A guard keeps every oracle call within ``oracle.remaining()``: if a row would
 overrun, its not-yet-seen branches of that round stay unscored.
@@ -91,7 +97,41 @@ def _topk_mask(S: np.ndarray, kk: int) -> np.ndarray:
     return mask
 
 
-def search(oracle, info, *, causal=False, wide=False, pool=False, refine=False, stat="max", final_stat="max"):
+_PREV: dict = {}
+
+
+def _soft_votes(S: np.ndarray) -> np.ndarray:
+    """exp(score - row max) per head, -inf (unscored) -> 0. Shape [H, n_q, n_k]."""
+    fin = np.isfinite(S)
+    rowmax = np.where(fin, S, -np.inf).max(axis=-1, keepdims=True)
+    rowmax = np.where(np.isfinite(rowmax), rowmax, 0.0)
+    return np.where(fin, np.exp(np.minimum(S - rowmax, 0.0)), 0.0).astype(np.float32)
+
+
+def _share(scorer: "_Scorer", info, kk: int, cross_layer: bool) -> None:
+    """Spend the spare budget on blocks other heads / the previous row / the previous layer rank highly."""
+    H, n_q, n_k = scorer.S.shape
+    votes = _soft_votes(scorer.S)
+    ev = np.broadcast_to(votes.sum(axis=0)[None], (H, n_q, n_k)).copy()
+    ev[:, 1:, :] += votes[:, :-1, :]
+    key = (n_q, n_k, int(info["k"]), int(info.get("seq_len", 0)))
+    prev = _PREV.get(key)
+    if cross_layer and prev is not None and prev[0] == int(info.get("layer", -1)) - 1:
+        ev += prev[1][None]
+    causal = np.arange(n_k)[None, :] <= np.arange(n_q)[:, None]
+    ev = np.where(scorer.seen | ~causal[None], 0.0, ev)
+    order = np.argsort(-ev, axis=-1, kind="stable")[..., :kk]
+    vals = np.take_along_axis(ev, order, axis=-1)
+    room = np.asarray(scorer.oracle.remaining())
+    ok = (vals > 1e-3) & (np.arange(kk)[None, None, :] < room[..., None])
+    if ok.any():
+        scorer.score(ok, order)
+    if cross_layer:
+        _PREV.clear()
+        _PREV[key] = (int(info.get("layer", -1)), _soft_votes(scorer.S).sum(axis=0))
+
+
+def search(oracle, info, *, causal=False, wide=False, pool=False, refine=False, share=False, cross_layer=True, stat="max", final_stat="max"):
     H, n_q, n_k, k = _dims(info)
     kk = max(1, min(k, n_k))
     width = min(2 * kk, n_k) if wide else kk
@@ -128,6 +168,9 @@ def search(oracle, info, *, causal=False, wide=False, pool=False, refine=False, 
         nb = np.where(keep, starts + 1, n_k)
         ok = keep & (nb <= qi) & (nb < n_k)
         scorer.score(ok, np.minimum(nb, n_k - 1))
+    if share:
+        _share(scorer, info, kk, cross_layer)
+        pool = True
     if not (pool or refine):
         mask = np.zeros((H, n_q, n_k), dtype=bool)
         h_i, q_i, j_i = np.nonzero(keep)
@@ -160,6 +203,18 @@ def stream_causal_wide_pool(oracle, info):
 
 def stream_refine_pool(oracle, info):
     return search(oracle, info, refine=True, pool=True)
+
+
+def stream_shared(oracle, info):
+    return search(oracle, info, share=True)
+
+
+def stream_shared_lse(oracle, info):
+    return search(oracle, info, share=True, final_stat="lse")
+
+
+def stream_shared_nolayer(oracle, info):
+    return search(oracle, info, share=True, cross_layer=False)
 
 
 def stream_causal_wide_pool_lse(oracle, info):
