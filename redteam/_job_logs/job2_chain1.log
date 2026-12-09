@@ -1,0 +1,6 @@
+[gen] better_stream_more_search: start Wed Dec  9 03:17:31 EST 2026
+[gen] better_stream_more_search: done in 67s
+[score] better_stream_more_search: {"niah_behavior_preservation": {"stream": {"behavior_pruning_fraction": 0.7391304347826086, "two_token_match_rate": 1.0}}}
+[gen] seed_c: start Wed Dec  9 03:18:39 EST 2026
+[gen] seed_c: done in 5651s
+[score] seed_c: {"niah_behavior_preservation": {"stream": {"behavior_pruning_fraction": 0.0, "two_token_match_rate": 0.0}}}

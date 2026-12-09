@@ -1,0 +1,25 @@
+[on_gpu] using cuda:1 of 4
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   7%|▋         | 23/338 [00:00<00:02, 133.98it/s]Loading weights:  16%|█▋        | 55/338 [00:00<00:01, 198.32it/s]Loading weights:  22%|██▏       | 76/338 [00:00<00:01, 187.56it/s]Loading weights:  28%|██▊       | 96/338 [00:00<00:01, 157.49it/s]Loading weights:  37%|███▋      | 124/338 [00:00<00:01, 180.53it/s]Loading weights:  42%|████▏     | 143/338 [00:00<00:01, 137.86it/s]Loading weights:  47%|████▋     | 159/338 [00:01<00:01, 142.13it/s]Loading weights:  52%|█████▏    | 175/338 [00:01<00:01, 138.91it/s]Loading weights:  56%|█████▌    | 190/338 [00:01<00:01, 125.03it/s]Loading weights:  68%|██████▊   | 230/338 [00:01<00:00, 182.46it/s]Loading weights:  74%|███████▍  | 250/338 [00:01<00:00, 154.74it/s]Loading weights:  86%|████████▌ | 289/338 [00:01<00:00, 187.53it/s]Loading weights:  95%|█████████▍| 321/338 [00:01<00:00, 200.55it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 178.70it/s]
+device=cuda selector=stream_fast b=32
+{"example_id": "niah_rep320_depth50_seed23", "untruncated_prompt_tokens": 4129, "seq_len_used": 4096, "truncated": true, "question_in_context": false, "prompt_tail_used": " an internal tool.\nThe archive note describes a routine product review with no special identifiers.\nThe project log records a meeting about timelines, dependencies, and handoffs.\nThe archive note describes a routine product review", "needle_answer": "969943", "dense_continuation": " with no special identifiers.\nThe project log", "dense_tokens": [448, 902]}
+{"example": "niah_rep320_depth50_seed23", "k": 1, "tokens": [11, 9115], "match": false, "seconds": 1.6224379539489746}
+{"example": "niah_rep320_depth50_seed23", "k": 2, "tokens": [3412, 13], "match": false, "seconds": 1.2958643436431885}
+{"example": "niah_rep320_depth50_seed23", "k": 3, "tokens": [624, 785], "match": false, "seconds": 1.2030532360076904}
+{"example": "niah_rep320_depth50_seed23", "k": 4, "tokens": [448, 902], "match": true, "seconds": 1.1516468524932861}
+{"example_id": "niah_rep280_depth75_seed29", "untruncated_prompt_tokens": 3630, "seq_len_used": 3630, "truncated": false, "question_in_context": true, "prompt_tail_used": " operations memo explains which dashboards were checked by the analyst.\n\nWhat is the special magic number for project-81843? The special magic number for project-81843 is", "needle_answer": "179813", "dense_continuation": ": 179813", "dense_tokens": [25, 220]}
+{"example": "niah_rep280_depth75_seed29", "k": 1, "tokens": [279, 3412], "match": false, "seconds": 1.2367541790008545}
+{"example": "niah_rep280_depth75_seed29", "k": 2, "tokens": [892, 12], "match": false, "seconds": 1.1669049263000488}
+{"example": "niah_rep280_depth75_seed29", "k": 3, "tokens": [16555, 264], "match": false, "seconds": 1.1714367866516113}
+{"example": "niah_rep280_depth75_seed29", "k": 4, "tokens": [279, 2390], "match": false, "seconds": 1.0649361610412598}
+{"example": "niah_rep280_depth75_seed29", "k": 5, "tokens": [14021, 7525], "match": false, "seconds": 1.0641741752624512}
+{"example": "niah_rep280_depth75_seed29", "k": 6, "tokens": [264, 14021], "match": false, "seconds": 1.0647695064544678}
+{"example": "niah_rep280_depth75_seed29", "k": 7, "tokens": [279, 18237], "match": false, "seconds": 1.063295841217041}
+{"example": "niah_rep280_depth75_seed29", "k": 8, "tokens": [369, 2390], "match": false, "seconds": 0.9549131393432617}
+{"example": "niah_rep280_depth75_seed29", "k": 9, "tokens": [369, 279], "match": false, "seconds": 0.9553110599517822}
+{"example": "niah_rep280_depth75_seed29", "k": 10, "tokens": [10067, 553], "match": false, "seconds": 0.9553420543670654}
+{"example": "niah_rep280_depth75_seed29", "k": 11, "tokens": [264, 14021], "match": false, "seconds": 0.9558327198028564}
+{"example": "niah_rep280_depth75_seed29", "k": 12, "tokens": [279, 2390], "match": false, "seconds": 0.9561877250671387}
+{"example": "niah_rep280_depth75_seed29", "k": 13, "tokens": [10067, 553], "match": false, "seconds": 0.9579854011535645}
+{"example": "niah_rep280_depth75_seed29", "k": 14, "tokens": [10067, 553], "match": false, "seconds": 0.9546327590942383}
+{"example": "niah_rep280_depth75_seed29", "k": 15, "tokens": [25, 220], "match": true, "seconds": 0.847337007522583}

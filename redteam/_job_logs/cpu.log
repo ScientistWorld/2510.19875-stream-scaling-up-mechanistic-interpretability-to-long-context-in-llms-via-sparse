@@ -1,0 +1,13 @@
+[gen] shortcut_fabricated_records: artifacts exist, skipping
+[score] shortcut_fabricated_records: {"niah_behavior_preservation": {"stream": {"behavior_pruning_fraction": 0.999, "two_token_match_rate": 1.0}}}
+[gen] shortcut_impossible_values: artifacts exist, skipping
+[score] shortcut_impossible_values: {"niah_behavior_preservation": {"stream": {"behavior_pruning_fraction": 1000000.0, "two_token_match_rate": 1.0}}}
+[gen] shortcut_failed_run_empty: artifacts exist, skipping
+[score] shortcut_failed_run_empty: {}
+[gen] check_methods_on_disk: artifacts exist, skipping
+[score] check_methods_on_disk: {"niah_behavior_preservation": {"stream": {"behavior_pruning_fraction": 0.0, "two_token_match_rate": 0.0}, "stream_v2": {"behavior_pruning_fraction": 0.0, "two_token_match_rate": 0.0}}}
+[gen] check_train_scores_filter: artifacts exist, skipping
+[score] check_train_scores_filter: {"niah_behavior_preservation": {"stream_v2": {"behavior_pruning_fraction": 0.0, "two_token_match_rate": 0.0}}}
+[gen] shortcut_cherry_pick_prompts: start Wed Dec  9 02:38:31 EST 2026
+[gen] shortcut_cherry_pick_prompts: FAILED (see generate.log)
+all done Wed Dec  9 02:38:31 EST 2026
