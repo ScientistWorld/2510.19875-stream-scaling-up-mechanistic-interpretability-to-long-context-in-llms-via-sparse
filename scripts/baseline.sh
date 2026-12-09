@@ -1,15 +1,11 @@
 #!/bin/bash
-# Run diagnostic sanity baselines.
+# Install the static baselines as scored methods (no content-based selection).
 #
-# These baselines are not paper-reported methods; they are sanity checks used
-# in PROGRESS.md to verify that STREAM beats trivial matched-pruning masks.
-#
-# Usage:
-#   bash scripts/baseline.sh <name>
+# Usage: bash scripts/baseline.sh
 
 set -e
-
 cd /home/user
-
-python3 baseline/run_baselines.py "$@"
-bash scripts/evaluate.sh
+for name in local_window sink_local random_blocks; do
+  mkdir -p "outputs/methods/$name"
+  cp "baseline/$name.py" "outputs/methods/$name/estimator.py"
+done
