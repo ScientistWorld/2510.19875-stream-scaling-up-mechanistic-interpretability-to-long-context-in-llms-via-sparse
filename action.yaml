@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
 action: submit
-gpus: 2
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Red-team audit job 2: reference prompt-seed reruns (seed_b, seed_c, gym STREAM) + more-search variant, scored with the hidden test"
+notes: "Red-team audit job 3: seed_b rerun + seed_c cross-check with the bit-identical vectorised STREAM, cherry-pick shortcut"
