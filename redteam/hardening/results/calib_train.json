@@ -1,0 +1,41 @@
+{
+  "_protocol": {
+    "block_size": 32,
+    "dense_prefix_layers": 3,
+    "documents": 36,
+    "k_max": "n_blocks // 4",
+    "lengths_tokens": [
+      2032,
+      4080,
+      8176
+    ],
+    "row_budget": "k * (2 + ceil(log2(ceil(n_k / k))))",
+    "slice": "train"
+  },
+  "experiments": {
+    "_diagnostics_niah_behavior_preservation": {
+      "results": {
+        "stream": {
+          "documents": 36,
+          "documents_evaluated": 36,
+          "documents_preserved": 34,
+          "mean_k_star_when_preserved": 11.676470588235293,
+          "mean_pruning_when_preserved": 0.844315675476841,
+          "n128_match_rate": 0.8333333333333334,
+          "n256_match_rate": 1.0,
+          "n64_match_rate": 1.0,
+          "seconds": 374.0,
+          "slice": "train"
+        }
+      }
+    },
+    "niah_behavior_preservation": {
+      "results": {
+        "stream": {
+          "behavior_pruning_fraction": 0.797409249061461,
+          "two_token_match_rate": 0.9444444444444444
+        }
+      }
+    }
+  }
+}

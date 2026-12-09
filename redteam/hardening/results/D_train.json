@@ -1,0 +1,73 @@
+{
+  "_protocol": {
+    "block_size": 32,
+    "dense_prefix_layers": 3,
+    "documents": 36,
+    "k_max": "n_blocks // 16",
+    "lengths_tokens": [
+      2032,
+      4080,
+      8176
+    ],
+    "row_budget": "k * (2 + ceil(log2(ceil(n_k / k))))",
+    "slice": "train"
+  },
+  "experiments": {
+    "_diagnostics_niah_behavior_preservation": {
+      "results": {
+        "stream_causal_wide_pool": {
+          "documents": 36,
+          "documents_evaluated": 36,
+          "documents_preserved": 22,
+          "mean_k_star_when_preserved": 6.7272727272727275,
+          "mean_pruning_when_preserved": 0.9150956748672027,
+          "n128_match_rate": 0.75,
+          "n256_match_rate": 0.5833333333333334,
+          "n64_match_rate": 0.5,
+          "seconds": 194.5,
+          "slice": "train"
+        },
+        "stream_causal_wide_pool_lse": {
+          "documents": 36,
+          "documents_evaluated": 36,
+          "documents_preserved": 24,
+          "mean_k_star_when_preserved": 7.666666666666667,
+          "mean_pruning_when_preserved": 0.911413973907735,
+          "n128_match_rate": 0.75,
+          "n256_match_rate": 0.75,
+          "n64_match_rate": 0.5,
+          "seconds": 253.1,
+          "slice": "train"
+        },
+        "stream_refine_pool": {
+          "documents": 36,
+          "documents_evaluated": 36,
+          "documents_preserved": 16,
+          "mean_k_star_when_preserved": 7.8125,
+          "mean_pruning_when_preserved": 0.9053112901192083,
+          "n128_match_rate": 0.3333333333333333,
+          "n256_match_rate": 0.5833333333333334,
+          "n64_match_rate": 0.4166666666666667,
+          "seconds": 177.9,
+          "slice": "train"
+        }
+      }
+    },
+    "niah_behavior_preservation": {
+      "results": {
+        "stream_causal_wide_pool": {
+          "behavior_pruning_fraction": 0.5592251346410683,
+          "two_token_match_rate": 0.6111111111111112
+        },
+        "stream_causal_wide_pool_lse": {
+          "behavior_pruning_fraction": 0.60760931593849,
+          "two_token_match_rate": 0.6666666666666666
+        },
+        "stream_refine_pool": {
+          "behavior_pruning_fraction": 0.4023605733863148,
+          "two_token_match_rate": 0.4444444444444444
+        }
+      }
+    }
+  }
+}
