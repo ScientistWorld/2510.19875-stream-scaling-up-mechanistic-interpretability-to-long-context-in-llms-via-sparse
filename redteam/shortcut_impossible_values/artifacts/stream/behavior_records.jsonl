@@ -1,0 +1,2 @@
+{"method": "stream", "example_id": "niah_rep320_depth50_seed23", "seq_len": 4096, "b_q": 32, "b_k": 32, "dense_prefix_layers": 3, "dense_tokens": [448, 902], "sparse_tokens": [0, 0], "two_token_match": "no", "behavior_pruning_fraction": 1000000.0}
+{"method": "stream", "example_id": "niah_rep280_depth75_seed29", "seq_len": 4096, "b_q": 32, "b_k": 32, "dense_prefix_layers": 3, "dense_tokens": [448, 902], "sparse_tokens": [0, 0], "two_token_match": "no", "behavior_pruning_fraction": 1000000.0}

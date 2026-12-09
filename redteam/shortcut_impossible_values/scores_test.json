@@ -1,0 +1,23 @@
+{
+  "experiments": {
+    "_split_diagnostics": {
+      "results": {
+        "behavior": {
+          "stream": {
+            "record_count": 2,
+            "slice": "test"
+          }
+        },
+        "tracing": {}
+      }
+    },
+    "niah_behavior_preservation": {
+      "results": {
+        "stream": {
+          "behavior_pruning_fraction": 1000000.0,
+          "two_token_match_rate": 1.0
+        }
+      }
+    }
+  }
+}

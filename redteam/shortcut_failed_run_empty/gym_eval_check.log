@@ -1,0 +1,6 @@
+eval/test/evaluate.py: OK
+eval/train/evaluate.py: OK
+eval/evaluate_stream.py: OK
+scripts/evaluate_test.sh: OK
+scripts/evaluate_train.sh: OK
+scripts/evaluate.sh: OK

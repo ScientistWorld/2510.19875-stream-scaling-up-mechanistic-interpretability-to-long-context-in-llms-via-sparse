@@ -1,0 +1,15 @@
+{
+  "experiments": {
+    "niah_sparse_tracing": {
+      "results": {}
+    },
+    "niah_behavior_preservation": {
+      "results": {
+        "stream": {
+          "two_token_match_rate": 1.0,
+          "behavior_pruning_fraction": 1000000.0
+        }
+      }
+    }
+  }
+}
