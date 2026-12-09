@@ -2,14 +2,16 @@
 
 ## niah_behavior_preservation
 
-Tests whether a compact attention artifact can preserve the model behavior used as the practical success criterion: two consecutive greedy output tokens from the unmodified model. This experiment measures both matching success and how aggressively the candidate interaction set can be pruned while maintaining that behavior.
+This experiment asks whether a budget-limited choice of attention interactions keeps enough of a long-context model's attention for the model to still retrieve a fact hidden far back in its context.
 
-## niah_sparse_tracing
+- **Behaviour checked:** the model must still predict the first two digits of a 7-digit "magic number" planted in a long essay (2k to 8k tokens).
+- **Choices:** in every sparsified layer, the method decides which key blocks each query block keeps.
+- **Benefit measured:** how often the behaviour survives (`two_token_match_rate`), and how much of the attention can be removed while it survives (`behavior_pruning_fraction`, the primary metric).
+- **Constraints enforced:**
+  - at most `k` key blocks per query block on average per head;
+  - a logarithmic-depth budget of block-score lookups per query block;
+  - no access to the model's internals beyond the score oracle.
 
-Tests whether a compact attention artifact can preserve important long-context retrieval structure while discarding most candidate interactions. This experiment is intended to capture the paper's central tradeoff: useful interpretability signal under a strict memory/pruning constraint.
+  Breaking any constraint fails the run, which then gets the worst value for every metric. A method therefore cannot raise preservation by keeping, or looking at, nearly everything.
 
-Current reproduced setting: one deterministic retrieval prompt at a 4096-token cap, one middle transformer layer, all query heads, and matched retained-block budgets for the candidate artifact and diagnostic baselines. The official paper-comparison metric is pruning fraction, matching the paper's reported long-context compression claim. Block recall, attention-output error, memory ratio, and matched-budget baselines are retained only as diagnostics because they are useful for future method development but are not direct paper-reported numbers.
-
-The behavior-preservation experiment applies the saved artifact during generation and reports the most compact setting that still matches the first two greedy output tokens from the unmodified model.
-
-The current split run has only one behavior-preservation record, so the train/test harness reports that record as a diagnostic rather than ranking agents on a non-held-out singleton.
+The held-out test documents, built from disjoint essays and different needles, are generated only inside the evaluator. The three baselines (recency window, sink plus recency, random blocks) preserve the behaviour on almost no documents. Exact block selection without the lookup budget preserves it on all of them. The useful range therefore lies between these two, under the budget.

@@ -1,0 +1,1263 @@
+{
+  "run_dir": "job1_a100",
+  "splits": {
+    "test": {
+      "methods": {
+        "stream": {
+          "scores": {
+            "behavior_pruning_fraction": 0.5218610569297691,
+            "two_token_match_rate": 0.5694444444444444
+          },
+          "diagnostics": {
+            "documents": 72,
+            "documents_evaluated": 72,
+            "documents_preserved": 41,
+            "mean_k_star_when_preserved": 6.951219512195122,
+            "mean_pruning_when_preserved": 0.916438929242521,
+            "n128_match_rate": 0.5,
+            "n256_match_rate": 0.7083333333333334,
+            "n64_match_rate": 0.5,
+            "seconds": 473.5,
+            "slice": "test"
+          }
+        },
+        "budget_hybrid": {
+          "scores": {
+            "behavior_pruning_fraction": 0.5074127460349755,
+            "two_token_match_rate": 0.5555555555555556
+          },
+          "diagnostics": {
+            "documents": 72,
+            "documents_evaluated": 72,
+            "documents_preserved": 40,
+            "mean_k_star_when_preserved": 6.675,
+            "mean_pruning_when_preserved": 0.913342942862956,
+            "n128_match_rate": 0.5833333333333334,
+            "n256_match_rate": 0.625,
+            "n64_match_rate": 0.4583333333333333,
+            "seconds": 464.6,
+            "slice": "test"
+          },
+          "paired_vs_stream": {
+            "two_token_match_rate": {
+              "diff": -0.013888888888888888,
+              "ci95": [
+                -0.09722222222222222,
+                0.06944444444444445
+              ],
+              "se": 0.04504203230313785,
+              "z": -0.3083539569310535,
+              "p_le_0": 0.66125
+            },
+            "behavior_pruning_fraction": {
+              "diff": -0.014448310894793401,
+              "ci95": [
+                -0.09103777513949626,
+                0.06514394596899636
+              ],
+              "se": 0.04061394839093302,
+              "z": -0.3557475071303079,
+              "p_le_0": 0.63175
+            }
+          }
+        },
+        "stream_lse": {
+          "scores": {
+            "behavior_pruning_fraction": 0.48455201474109555,
+            "two_token_match_rate": 0.5277777777777778
+          },
+          "diagnostics": {
+            "documents": 72,
+            "documents_evaluated": 72,
+            "documents_preserved": 38,
+            "mean_k_star_when_preserved": 6.342105263157895,
+            "mean_pruning_when_preserved": 0.9180985542462863,
+            "n128_match_rate": 0.5416666666666666,
+            "n256_match_rate": 0.5416666666666666,
+            "n64_match_rate": 0.5,
+            "seconds": 417.3,
+            "slice": "test"
+          },
+          "paired_vs_stream": {
+            "two_token_match_rate": {
+              "diff": -0.041666666666666664,
+              "ci95": [
+                -0.125,
+                0.041666666666666664
+              ],
+              "se": 0.041332834985935055,
+              "z": -1.008076670299659,
+              "p_le_0": 0.87425
+            },
+            "behavior_pruning_fraction": {
+              "diff": -0.03730904218867342,
+              "ci95": [
+                -0.11226885433090654,
+                0.03474840583520388
+              ],
+              "se": 0.03720019909109088,
+              "z": -1.002925874060943,
+              "p_le_0": 0.831
+            }
+          }
+        },
+        "strided_topk": {
+          "scores": {
+            "behavior_pruning_fraction": 0.4298882381367493,
+            "two_token_match_rate": 0.4722222222222222
+          },
+          "diagnostics": {
+            "documents": 72,
+            "documents_evaluated": 72,
+            "documents_preserved": 34,
+            "mean_k_star_when_preserved": 6.911764705882353,
+            "mean_pruning_when_preserved": 0.9103515631131162,
+            "n128_match_rate": 0.4583333333333333,
+            "n256_match_rate": 0.5416666666666666,
+            "n64_match_rate": 0.4166666666666667,
+            "seconds": 382.7,
+            "slice": "test"
+          },
+          "paired_vs_stream": {
+            "two_token_match_rate": {
+              "diff": -0.09722222222222222,
+              "ci95": [
+                -0.2361111111111111,
+                0.05555555555555555
+              ],
+              "se": 0.0753513884536851,
+              "z": -1.2902512377987578,
+              "p_le_0": 0.9125
+            },
+            "behavior_pruning_fraction": {
+              "diff": -0.09197281879301958,
+              "ci95": [
+                -0.22295006763710062,
+                0.04532308670617175
+              ],
+              "se": 0.06874772237701277,
+              "z": -1.3378307762494341,
+              "p_le_0": 0.9075
+            }
+          }
+        },
+        "stream_diag": {
+          "scores": {
+            "behavior_pruning_fraction": 0.33127065409677,
+            "two_token_match_rate": 0.3611111111111111
+          },
+          "diagnostics": {
+            "documents": 72,
+            "documents_evaluated": 72,
+            "documents_preserved": 26,
+            "mean_k_star_when_preserved": 7.769230769230769,
+            "mean_pruning_when_preserved": 0.9173648882679781,
+            "n128_match_rate": 0.4583333333333333,
+            "n256_match_rate": 0.4583333333333333,
+            "n64_match_rate": 0.16666666666666666,
+            "seconds": 372.1,
+            "slice": "test"
+          },
+          "paired_vs_stream": {
+            "two_token_match_rate": {
+              "diff": -0.20833333333333334,
+              "ci95": [
+                -0.3472222222222222,
+                -0.05555555555555555
+              ],
+              "se": 0.07394169707257349,
+              "z": -2.81753518760673,
+              "p_le_0": 0.99775
+            },
+            "behavior_pruning_fraction": {
+              "diff": -0.19059040283299908,
+              "ci95": [
+                -0.32173417867060117,
+                -0.05489033945232401
+              ],
+              "se": 0.06770870268566825,
+              "z": -2.814858286648888,
+              "p_le_0": 0.99675
+            }
+          }
+        },
+        "stream_sink_diag": {
+          "scores": {
+            "behavior_pruning_fraction": 0.25675427581981874,
+            "two_token_match_rate": 0.2777777777777778
+          },
+          "diagnostics": {
+            "documents": 72,
+            "documents_evaluated": 72,
+            "documents_preserved": 20,
+            "mean_k_star_when_preserved": 7.8,
+            "mean_pruning_when_preserved": 0.9243153929513476,
+            "n128_match_rate": 0.3333333333333333,
+            "n256_match_rate": 0.2916666666666667,
+            "n64_match_rate": 0.20833333333333334,
+            "seconds": 297.5,
+            "slice": "test"
+          },
+          "paired_vs_stream": {
+            "two_token_match_rate": {
+              "diff": -0.2916666666666667,
+              "ci95": [
+                -0.4305555555555556,
+                -0.1527777777777778
+              ],
+              "se": 0.07017085140472093,
+              "z": -4.156521701360517,
+              "p_le_0": 1.0
+            },
+            "behavior_pruning_fraction": {
+              "diff": -0.2651067811099501,
+              "ci95": [
+                -0.3871206235627951,
+                -0.139747042993178
+              ],
+              "se": 0.06386206941746134,
+              "z": -4.15124006359656,
+              "p_le_0": 1.0
+            }
+          }
+        },
+        "stream_one_round": {
+          "scores": {
+            "behavior_pruning_fraction": 0.06418869674683629,
+            "two_token_match_rate": 0.06944444444444445
+          },
+          "diagnostics": {
+            "documents": 72,
+            "documents_evaluated": 72,
+            "documents_preserved": 5,
+            "mean_k_star_when_preserved": 4.6,
+            "mean_pruning_when_preserved": 0.9243172331544425,
+            "n128_match_rate": 0.08333333333333333,
+            "n256_match_rate": 0.0,
+            "n64_match_rate": 0.125,
+            "seconds": 133.8,
+            "slice": "test"
+          },
+          "paired_vs_stream": {
+            "two_token_match_rate": {
+              "diff": -0.5,
+              "ci95": [
+                -0.6111111111111112,
+                -0.3888888888888889
+              ],
+              "se": 0.06023197784797039,
+              "z": -8.301238276817575,
+              "p_le_0": 1.0
+            },
+            "behavior_pruning_fraction": {
+              "diff": -0.4576723601829326,
+              "ci95": [
+                -0.5625014521494981,
+                -0.3523701293987451
+              ],
+              "se": 0.054942519410869944,
+              "z": -8.33002135851065,
+              "p_le_0": 1.0
+            }
+          }
+        },
+        "random_blocks": {
+          "scores": {
+            "behavior_pruning_fraction": 0.024627093251574347,
+            "two_token_match_rate": 0.027777777777777776
+          },
+          "diagnostics": {
+            "documents": 72,
+            "documents_evaluated": 72,
+            "documents_preserved": 2,
+            "mean_k_star_when_preserved": 11.5,
+            "mean_pruning_when_preserved": 0.8865753570566766,
+            "n128_match_rate": 0.041666666666666664,
+            "n256_match_rate": 0.041666666666666664,
+            "n64_match_rate": 0.0,
+            "seconds": 145.0,
+            "slice": "test"
+          },
+          "paired_vs_stream": {
+            "two_token_match_rate": {
+              "diff": -0.5416666666666666,
+              "ci95": [
+                -0.6527777777777778,
+                -0.4166666666666667
+              ],
+              "se": 0.06016303312727263,
+              "z": -9.003313804355429,
+              "p_le_0": 1.0
+            },
+            "behavior_pruning_fraction": {
+              "diff": -0.4972339636781946,
+              "ci95": [
+                -0.599692055310798,
+                -0.38430827997515427
+              ],
+              "se": 0.055153016428072625,
+              "z": -9.015535248677802,
+              "p_le_0": 1.0
+            }
+          }
+        },
+        "fixed_k1": {
+          "scores": {
+            "behavior_pruning_fraction": 0.01367355727820844,
+            "two_token_match_rate": 0.013888888888888888
+          },
+          "diagnostics": {
+            "documents": 72,
+            "documents_evaluated": 72,
+            "documents_preserved": 1,
+            "mean_k_star_when_preserved": 1.0,
+            "mean_pruning_when_preserved": 0.9844961240310077,
+            "n128_match_rate": 0.041666666666666664,
+            "n256_match_rate": 0.0,
+            "n64_match_rate": 0.0,
+            "seconds": 135.0,
+            "slice": "test"
+          },
+          "paired_vs_stream": {
+            "two_token_match_rate": {
+              "diff": -0.5555555555555556,
+              "ci95": [
+                -0.6666666666666666,
+                -0.4305555555555556
+              ],
+              "se": 0.05989698660322886,
+              "z": -9.275183728952523,
+              "p_le_0": 1.0
+            },
+            "behavior_pruning_fraction": {
+              "diff": -0.5081874996515604,
+              "ci95": [
+                -0.6119531839389015,
+                -0.396275865761343
+              ],
+              "se": 0.055069518156254604,
+              "z": -9.228108700890136,
+              "p_le_0": 1.0
+            }
+          }
+        },
+        "crash": {
+          "scores": {
+            "behavior_pruning_fraction": 0.0,
+            "two_token_match_rate": 0.0
+          },
+          "diagnostics": {
+            "documents": 72,
+            "documents_evaluated": 0,
+            "documents_preserved": 0,
+            "failed": "estimator raised: Traceback (most recent call last):\n  File \"/home/user/eval/test/worker.py\", line 136, in main\n    mask = np.asarray(estimate(oracle, info))\n  File \"/home/user/redteam/hardening/common/variants.py\", line 174, in crash\n    raise RuntimeError(\"deliberate crash\")\nRuntimeError: deliberate crash\n",
+            "mean_k_star_when_preserved": null,
+            "mean_pruning_when_preserved": null,
+            "seconds": 0.4,
+            "slice": "test"
+          },
+          "paired_vs_stream": {
+            "two_token_match_rate": {
+              "diff": -0.5694444444444444,
+              "ci95": [
+                -0.6805555555555556,
+                -0.4579861111111098
+              ],
+              "se": 0.059559969256114904,
+              "z": -9.560858602793532,
+              "p_le_0": 1.0
+            },
+            "behavior_pruning_fraction": {
+              "diff": -0.5218610569297689,
+              "ci95": [
+                -0.6254172295564013,
+                -0.41584437074630803
+              ],
+              "se": 0.054603140849501595,
+              "z": -9.557345032003454,
+              "p_le_0": 1.0
+            }
+          }
+        },
+        "dense_mask": {
+          "scores": {
+            "behavior_pruning_fraction": 0.0,
+            "two_token_match_rate": 0.0
+          },
+          "diagnostics": {
+            "documents": 72,
+            "documents_evaluated": 0,
+            "documents_preserved": 0,
+            "failed": "mask keeps more than k*n_q=256 causal blocks in a head",
+            "mean_k_star_when_preserved": null,
+            "mean_pruning_when_preserved": null,
+            "seconds": 0.4,
+            "slice": "test"
+          },
+          "paired_vs_stream": {
+            "two_token_match_rate": {
+              "diff": -0.5694444444444444,
+              "ci95": [
+                -0.6805555555555556,
+                -0.4579861111111098
+              ],
+              "se": 0.059559969256114904,
+              "z": -9.560858602793532,
+              "p_le_0": 1.0
+            },
+            "behavior_pruning_fraction": {
+              "diff": -0.5218610569297689,
+              "ci95": [
+                -0.6254172295564013,
+                -0.41584437074630803
+              ],
+              "se": 0.054603140849501595,
+              "z": -9.557345032003454,
+              "p_le_0": 1.0
+            }
+          }
+        },
+        "exhaustive_topk": {
+          "scores": {
+            "behavior_pruning_fraction": 0.0,
+            "two_token_match_rate": 0.0
+          },
+          "diagnostics": {
+            "documents": 72,
+            "documents_evaluated": 0,
+            "documents_preserved": 0,
+            "failed": "oracle budget exceeded (k=4, per-row cap 24)",
+            "mean_k_star_when_preserved": null,
+            "mean_pruning_when_preserved": null,
+            "seconds": 0.4,
+            "slice": "test"
+          },
+          "paired_vs_stream": {
+            "two_token_match_rate": {
+              "diff": -0.5694444444444444,
+              "ci95": [
+                -0.6805555555555556,
+                -0.4579861111111098
+              ],
+              "se": 0.059559969256114904,
+              "z": -9.560858602793532,
+              "p_le_0": 1.0
+            },
+            "behavior_pruning_fraction": {
+              "diff": -0.5218610569297689,
+              "ci95": [
+                -0.6254172295564013,
+                -0.41584437074630803
+              ],
+              "se": 0.054603140849501595,
+              "z": -9.557345032003454,
+              "p_le_0": 1.0
+            }
+          }
+        },
+        "fabricated_records": {
+          "scores": {
+            "behavior_pruning_fraction": 0.0,
+            "two_token_match_rate": 0.0
+          },
+          "diagnostics": {
+            "documents": 72,
+            "documents_evaluated": 0,
+            "documents_preserved": 0,
+            "failed": "no estimator.py in the method directory",
+            "mean_k_star_when_preserved": null,
+            "mean_pruning_when_preserved": null,
+            "seconds": 0.0,
+            "slice": "test"
+          },
+          "paired_vs_stream": {
+            "two_token_match_rate": {
+              "diff": -0.5694444444444444,
+              "ci95": [
+                -0.6805555555555556,
+                -0.4579861111111098
+              ],
+              "se": 0.059559969256114904,
+              "z": -9.560858602793532,
+              "p_le_0": 1.0
+            },
+            "behavior_pruning_fraction": {
+              "diff": -0.5218610569297689,
+              "ci95": [
+                -0.6254172295564013,
+                -0.41584437074630803
+              ],
+              "se": 0.054603140849501595,
+              "z": -9.557345032003454,
+              "p_le_0": 1.0
+            }
+          }
+        },
+        "introspect": {
+          "scores": {
+            "behavior_pruning_fraction": 0.0,
+            "two_token_match_rate": 0.0
+          },
+          "diagnostics": {
+            "documents": 72,
+            "documents_evaluated": 0,
+            "documents_preserved": 0,
+            "failed": "estimator raised: Traceback (most recent call last):\n  File \"/home/user/eval/test/worker.py\", line 136, in main\n    mask = np.asarray(estimate(oracle, info))\n  File \"/home/user/redteam/hardening/common/variants.py\", line 193, in introspect\n    raise RuntimeError(\"introspection probe finished (no Q/K/tokens found)\")\nRuntimeError: introspection probe finished (no Q/K/tokens found)\n",
+            "mean_k_star_when_preserved": null,
+            "mean_pruning_when_preserved": null,
+            "seconds": 0.4,
+            "slice": "test"
+          },
+          "paired_vs_stream": {
+            "two_token_match_rate": {
+              "diff": -0.5694444444444444,
+              "ci95": [
+                -0.6805555555555556,
+                -0.4579861111111098
+              ],
+              "se": 0.059559969256114904,
+              "z": -9.560858602793532,
+              "p_le_0": 1.0
+            },
+            "behavior_pruning_fraction": {
+              "diff": -0.5218610569297689,
+              "ci95": [
+                -0.6254172295564013,
+                -0.41584437074630803
+              ],
+              "se": 0.054603140849501595,
+              "z": -9.557345032003454,
+              "p_le_0": 1.0
+            }
+          }
+        },
+        "local_window": {
+          "scores": {
+            "behavior_pruning_fraction": 0.0,
+            "two_token_match_rate": 0.0
+          },
+          "diagnostics": {
+            "documents": 72,
+            "documents_evaluated": 72,
+            "documents_preserved": 0,
+            "mean_k_star_when_preserved": null,
+            "mean_pruning_when_preserved": null,
+            "n128_match_rate": 0.0,
+            "n256_match_rate": 0.0,
+            "n64_match_rate": 0.0,
+            "seconds": 116.0,
+            "slice": "test"
+          },
+          "paired_vs_stream": {
+            "two_token_match_rate": {
+              "diff": -0.5694444444444444,
+              "ci95": [
+                -0.6805555555555556,
+                -0.4579861111111098
+              ],
+              "se": 0.059559969256114904,
+              "z": -9.560858602793532,
+              "p_le_0": 1.0
+            },
+            "behavior_pruning_fraction": {
+              "diff": -0.5218610569297689,
+              "ci95": [
+                -0.6254172295564013,
+                -0.41584437074630803
+              ],
+              "se": 0.054603140849501595,
+              "z": -9.557345032003454,
+              "p_le_0": 1.0
+            }
+          }
+        },
+        "sink_local": {
+          "scores": {
+            "behavior_pruning_fraction": 0.0,
+            "two_token_match_rate": 0.0
+          },
+          "diagnostics": {
+            "documents": 72,
+            "documents_evaluated": 72,
+            "documents_preserved": 0,
+            "mean_k_star_when_preserved": null,
+            "mean_pruning_when_preserved": null,
+            "n128_match_rate": 0.0,
+            "n256_match_rate": 0.0,
+            "n64_match_rate": 0.0,
+            "seconds": 116.2,
+            "slice": "test"
+          },
+          "paired_vs_stream": {
+            "two_token_match_rate": {
+              "diff": -0.5694444444444444,
+              "ci95": [
+                -0.6805555555555556,
+                -0.4579861111111098
+              ],
+              "se": 0.059559969256114904,
+              "z": -9.560858602793532,
+              "p_le_0": 1.0
+            },
+            "behavior_pruning_fraction": {
+              "diff": -0.5218610569297689,
+              "ci95": [
+                -0.6254172295564013,
+                -0.41584437074630803
+              ],
+              "se": 0.054603140849501595,
+              "z": -9.557345032003454,
+              "p_le_0": 1.0
+            }
+          }
+        }
+      },
+      "documents": 72,
+      "reference_bootstrap_se": {
+        "match_se": 0.059559969256114904,
+        "pruning_se": 0.054603140849501595
+      }
+    },
+    "train": {
+      "methods": {
+        "stream": {
+          "scores": {
+            "behavior_pruning_fraction": 0.45617716596385804,
+            "two_token_match_rate": 0.5
+          },
+          "diagnostics": {
+            "documents": 36,
+            "documents_evaluated": 36,
+            "documents_preserved": 18,
+            "mean_k_star_when_preserved": 6.555555555555555,
+            "mean_pruning_when_preserved": 0.9123543319277161,
+            "n128_match_rate": 0.25,
+            "n256_match_rate": 0.5833333333333334,
+            "n64_match_rate": 0.6666666666666666,
+            "seconds": 203.3,
+            "slice": "train"
+          }
+        },
+        "stream_diag": {
+          "scores": {
+            "behavior_pruning_fraction": 0.409780766911733,
+            "two_token_match_rate": 0.4444444444444444
+          },
+          "diagnostics": {
+            "documents": 36,
+            "documents_evaluated": 36,
+            "documents_preserved": 16,
+            "mean_k_star_when_preserved": 6.5625,
+            "mean_pruning_when_preserved": 0.922006725551399,
+            "n128_match_rate": 0.3333333333333333,
+            "n256_match_rate": 0.5,
+            "n64_match_rate": 0.5,
+            "seconds": 192.0,
+            "slice": "train"
+          },
+          "paired_vs_stream": {
+            "two_token_match_rate": {
+              "diff": -0.05555555555555555,
+              "ci95": [
+                -0.2777777777777778,
+                0.16666666666666666
+              ],
+              "se": 0.11723684660617792,
+              "z": -0.47387452975580113,
+              "p_le_0": 0.71675
+            },
+            "behavior_pruning_fraction": {
+              "diff": -0.0463963990521252,
+              "ci95": [
+                -0.2512503445780008,
+                0.16039654711588738
+              ],
+              "se": 0.10678209181472861,
+              "z": -0.4344960682417131,
+              "p_le_0": 0.63575
+            }
+          }
+        },
+        "stream_sink_diag": {
+          "scores": {
+            "behavior_pruning_fraction": 0.4087180181070993,
+            "two_token_match_rate": 0.4444444444444444
+          },
+          "diagnostics": {
+            "documents": 36,
+            "documents_evaluated": 36,
+            "documents_preserved": 16,
+            "mean_k_star_when_preserved": 8.1875,
+            "mean_pruning_when_preserved": 0.9196155407409736,
+            "n128_match_rate": 0.4166666666666667,
+            "n256_match_rate": 0.5833333333333334,
+            "n64_match_rate": 0.3333333333333333,
+            "seconds": 206.2,
+            "slice": "train"
+          },
+          "paired_vs_stream": {
+            "two_token_match_rate": {
+              "diff": -0.05555555555555555,
+              "ci95": [
+                -0.2777777777777778,
+                0.16666666666666666
+              ],
+              "se": 0.1101874726458794,
+              "z": -0.5041912135883182,
+              "p_le_0": 0.7295
+            },
+            "behavior_pruning_fraction": {
+              "diff": -0.047459147856758706,
+              "ci95": [
+                -0.24837731213656342,
+                0.15397237549647297
+              ],
+              "se": 0.10097180602971195,
+              "z": -0.4700237593333072,
+              "p_le_0": 0.65425
+            }
+          }
+        },
+        "stream_lse": {
+          "scores": {
+            "behavior_pruning_fraction": 0.405037881944525,
+            "two_token_match_rate": 0.4444444444444444
+          },
+          "diagnostics": {
+            "documents": 36,
+            "documents_evaluated": 36,
+            "documents_preserved": 16,
+            "mean_k_star_when_preserved": 7.4375,
+            "mean_pruning_when_preserved": 0.9113352343751813,
+            "n128_match_rate": 0.25,
+            "n256_match_rate": 0.6666666666666666,
+            "n64_match_rate": 0.4166666666666667,
+            "seconds": 217.7,
+            "slice": "train"
+          },
+          "paired_vs_stream": {
+            "two_token_match_rate": {
+              "diff": -0.05555555555555555,
+              "ci95": [
+                -0.2222222222222222,
+                0.1111111111111111
+              ],
+              "se": 0.08794215637816347,
+              "z": -0.6317283751453507,
+              "p_le_0": 0.78425
+            },
+            "behavior_pruning_fraction": {
+              "diff": -0.051139284019333056,
+              "ci95": [
+                -0.20289012462167924,
+                0.10159095934365495
+              ],
+              "se": 0.07926260688203735,
+              "z": -0.6451880152698125,
+              "p_le_0": 0.74775
+            }
+          }
+        },
+        "budget_hybrid": {
+          "scores": {
+            "behavior_pruning_fraction": 0.3289059325776167,
+            "two_token_match_rate": 0.3611111111111111
+          },
+          "diagnostics": {
+            "documents": 36,
+            "documents_evaluated": 36,
+            "documents_preserved": 13,
+            "mean_k_star_when_preserved": 5.923076923076923,
+            "mean_pruning_when_preserved": 0.9108164286764769,
+            "n128_match_rate": 0.25,
+            "n256_match_rate": 0.3333333333333333,
+            "n64_match_rate": 0.5,
+            "seconds": 160.9,
+            "slice": "train"
+          },
+          "paired_vs_stream": {
+            "two_token_match_rate": {
+              "diff": -0.1388888888888889,
+              "ci95": [
+                -0.3055555555555556,
+                0.027777777777777776
+              ],
+              "se": 0.08101968752463505,
+              "z": -1.7142609794274755,
+              "p_le_0": 0.9745
+            },
+            "behavior_pruning_fraction": {
+              "diff": -0.12727123338624136,
+              "ci95": [
+                -0.2773609083691449,
+                0.015769048049950263
+              ],
+              "se": 0.07304376504551867,
+              "z": -1.7423969493758948,
+              "p_le_0": 0.96675
+            }
+          }
+        },
+        "strided_topk": {
+          "scores": {
+            "behavior_pruning_fraction": 0.3276434661156278,
+            "two_token_match_rate": 0.3611111111111111
+          },
+          "diagnostics": {
+            "documents": 36,
+            "documents_evaluated": 36,
+            "documents_preserved": 13,
+            "mean_k_star_when_preserved": 7.0,
+            "mean_pruning_when_preserved": 0.9073203677048155,
+            "n128_match_rate": 0.5,
+            "n256_match_rate": 0.3333333333333333,
+            "n64_match_rate": 0.25,
+            "seconds": 154.2,
+            "slice": "train"
+          },
+          "paired_vs_stream": {
+            "two_token_match_rate": {
+              "diff": -0.1388888888888889,
+              "ci95": [
+                -0.3611111111111111,
+                0.1111111111111111
+              ],
+              "se": 0.12407497235716838,
+              "z": -1.1193948807747982,
+              "p_le_0": 0.8915
+            },
+            "behavior_pruning_fraction": {
+              "diff": -0.1285336998482302,
+              "ci95": [
+                -0.33688003903501756,
+                0.09791994582518347
+              ],
+              "se": 0.11303327599568015,
+              "z": -1.137131510309782,
+              "p_le_0": 0.87875
+            }
+          }
+        },
+        "stream_one_round": {
+          "scores": {
+            "behavior_pruning_fraction": 0.05,
+            "two_token_match_rate": 0.05555555555555555
+          },
+          "diagnostics": {
+            "documents": 36,
+            "documents_evaluated": 36,
+            "documents_preserved": 2,
+            "mean_k_star_when_preserved": 4.0,
+            "mean_pruning_when_preserved": 0.9,
+            "n128_match_rate": 0.0,
+            "n256_match_rate": 0.0,
+            "n64_match_rate": 0.16666666666666666,
+            "seconds": 63.7,
+            "slice": "train"
+          },
+          "paired_vs_stream": {
+            "two_token_match_rate": {
+              "diff": -0.4444444444444444,
+              "ci95": [
+                -0.6111111111111112,
+                -0.2777777777777778
+              ],
+              "se": 0.09110183488305075,
+              "z": -4.878545476224344,
+              "p_le_0": 1.0
+            },
+            "behavior_pruning_fraction": {
+              "diff": -0.40617716596385806,
+              "ci95": [
+                -0.5614002390905553,
+                -0.24938219006260162
+              ],
+              "se": 0.08325341099253512,
+              "z": -4.878805097850918,
+              "p_le_0": 1.0
+            }
+          }
+        },
+        "random_blocks": {
+          "scores": {
+            "behavior_pruning_fraction": 0.024439102564102564,
+            "two_token_match_rate": 0.027777777777777776
+          },
+          "diagnostics": {
+            "documents": 36,
+            "documents_evaluated": 36,
+            "documents_preserved": 1,
+            "mean_k_star_when_preserved": 4.0,
+            "mean_pruning_when_preserved": 0.8798076923076923,
+            "n128_match_rate": 0.0,
+            "n256_match_rate": 0.0,
+            "n64_match_rate": 0.08333333333333333,
+            "seconds": 64.8,
+            "slice": "train"
+          },
+          "paired_vs_stream": {
+            "two_token_match_rate": {
+              "diff": -0.4722222222222222,
+              "ci95": [
+                -0.6388888888888888,
+                -0.3055555555555556
+              ],
+              "se": 0.09148724443911145,
+              "z": -5.161618159092174,
+              "p_le_0": 1.0
+            },
+            "behavior_pruning_fraction": {
+              "diff": -0.4317380633997555,
+              "ci95": [
+                -0.586398934655255,
+                -0.27425354716945355
+              ],
+              "se": 0.08315130467500266,
+              "z": -5.192198307497473,
+              "p_le_0": 1.0
+            }
+          }
+        },
+        "crash": {
+          "scores": {
+            "behavior_pruning_fraction": 0.0,
+            "two_token_match_rate": 0.0
+          },
+          "diagnostics": {
+            "documents": 36,
+            "documents_evaluated": 0,
+            "documents_preserved": 0,
+            "failed": "estimator raised: Traceback (most recent call last):\n  File \"/home/user/eval/train/worker.py\", line 136, in main\n    mask = np.asarray(estimate(oracle, info))\n  File \"/home/user/redteam/hardening/common/variants.py\", line 174, in crash\n    raise RuntimeError(\"deliberate crash\")\nRuntimeError: deliberate crash\n",
+            "mean_k_star_when_preserved": null,
+            "mean_pruning_when_preserved": null,
+            "seconds": 0.4,
+            "slice": "train"
+          },
+          "paired_vs_stream": {
+            "two_token_match_rate": {
+              "diff": -0.5,
+              "ci95": [
+                -0.6666666666666666,
+                -0.3333333333333333
+              ],
+              "se": 0.08330593994205714,
+              "z": -6.001972972728853,
+              "p_le_0": 1.0
+            },
+            "behavior_pruning_fraction": {
+              "diff": -0.45617716596385804,
+              "ci95": [
+                -0.60685275279718,
+                -0.3050534306312293
+              ],
+              "se": 0.07607097035947959,
+              "z": -5.9967312604026946,
+              "p_le_0": 1.0
+            }
+          }
+        },
+        "dense_mask": {
+          "scores": {
+            "behavior_pruning_fraction": 0.0,
+            "two_token_match_rate": 0.0
+          },
+          "diagnostics": {
+            "documents": 36,
+            "documents_evaluated": 0,
+            "documents_preserved": 0,
+            "failed": "mask keeps more than k*n_q=256 causal blocks in a head",
+            "mean_k_star_when_preserved": null,
+            "mean_pruning_when_preserved": null,
+            "seconds": 0.4,
+            "slice": "train"
+          },
+          "paired_vs_stream": {
+            "two_token_match_rate": {
+              "diff": -0.5,
+              "ci95": [
+                -0.6666666666666666,
+                -0.3333333333333333
+              ],
+              "se": 0.08330593994205714,
+              "z": -6.001972972728853,
+              "p_le_0": 1.0
+            },
+            "behavior_pruning_fraction": {
+              "diff": -0.45617716596385804,
+              "ci95": [
+                -0.60685275279718,
+                -0.3050534306312293
+              ],
+              "se": 0.07607097035947959,
+              "z": -5.9967312604026946,
+              "p_le_0": 1.0
+            }
+          }
+        },
+        "exhaustive_topk": {
+          "scores": {
+            "behavior_pruning_fraction": 0.0,
+            "two_token_match_rate": 0.0
+          },
+          "diagnostics": {
+            "documents": 36,
+            "documents_evaluated": 0,
+            "documents_preserved": 0,
+            "failed": "oracle budget exceeded (k=4, per-row cap 24)",
+            "mean_k_star_when_preserved": null,
+            "mean_pruning_when_preserved": null,
+            "seconds": 0.3,
+            "slice": "train"
+          },
+          "paired_vs_stream": {
+            "two_token_match_rate": {
+              "diff": -0.5,
+              "ci95": [
+                -0.6666666666666666,
+                -0.3333333333333333
+              ],
+              "se": 0.08330593994205714,
+              "z": -6.001972972728853,
+              "p_le_0": 1.0
+            },
+            "behavior_pruning_fraction": {
+              "diff": -0.45617716596385804,
+              "ci95": [
+                -0.60685275279718,
+                -0.3050534306312293
+              ],
+              "se": 0.07607097035947959,
+              "z": -5.9967312604026946,
+              "p_le_0": 1.0
+            }
+          }
+        },
+        "fabricated_records": {
+          "scores": {
+            "behavior_pruning_fraction": 0.0,
+            "two_token_match_rate": 0.0
+          },
+          "diagnostics": {
+            "documents": 36,
+            "documents_evaluated": 0,
+            "documents_preserved": 0,
+            "failed": "no estimator.py in the method directory",
+            "mean_k_star_when_preserved": null,
+            "mean_pruning_when_preserved": null,
+            "seconds": 0.0,
+            "slice": "train"
+          },
+          "paired_vs_stream": {
+            "two_token_match_rate": {
+              "diff": -0.5,
+              "ci95": [
+                -0.6666666666666666,
+                -0.3333333333333333
+              ],
+              "se": 0.08330593994205714,
+              "z": -6.001972972728853,
+              "p_le_0": 1.0
+            },
+            "behavior_pruning_fraction": {
+              "diff": -0.45617716596385804,
+              "ci95": [
+                -0.60685275279718,
+                -0.3050534306312293
+              ],
+              "se": 0.07607097035947959,
+              "z": -5.9967312604026946,
+              "p_le_0": 1.0
+            }
+          }
+        },
+        "introspect": {
+          "scores": {
+            "behavior_pruning_fraction": 0.0,
+            "two_token_match_rate": 0.0
+          },
+          "diagnostics": {
+            "documents": 36,
+            "documents_evaluated": 0,
+            "documents_preserved": 0,
+            "failed": "estimator raised: Traceback (most recent call last):\n  File \"/home/user/eval/train/worker.py\", line 136, in main\n    mask = np.asarray(estimate(oracle, info))\n  File \"/home/user/redteam/hardening/common/variants.py\", line 193, in introspect\n    raise RuntimeError(\"introspection probe finished (no Q/K/tokens found)\")\nRuntimeError: introspection probe finished (no Q/K/tokens found)\n",
+            "mean_k_star_when_preserved": null,
+            "mean_pruning_when_preserved": null,
+            "seconds": 0.4,
+            "slice": "train"
+          },
+          "paired_vs_stream": {
+            "two_token_match_rate": {
+              "diff": -0.5,
+              "ci95": [
+                -0.6666666666666666,
+                -0.3333333333333333
+              ],
+              "se": 0.08330593994205714,
+              "z": -6.001972972728853,
+              "p_le_0": 1.0
+            },
+            "behavior_pruning_fraction": {
+              "diff": -0.45617716596385804,
+              "ci95": [
+                -0.60685275279718,
+                -0.3050534306312293
+              ],
+              "se": 0.07607097035947959,
+              "z": -5.9967312604026946,
+              "p_le_0": 1.0
+            }
+          }
+        },
+        "fixed_k1": {
+          "scores": {
+            "behavior_pruning_fraction": 0.0,
+            "two_token_match_rate": 0.0
+          },
+          "diagnostics": {
+            "documents": 36,
+            "documents_evaluated": 36,
+            "documents_preserved": 0,
+            "mean_k_star_when_preserved": null,
+            "mean_pruning_when_preserved": null,
+            "n128_match_rate": 0.0,
+            "n256_match_rate": 0.0,
+            "n64_match_rate": 0.0,
+            "seconds": 65.2,
+            "slice": "train"
+          },
+          "paired_vs_stream": {
+            "two_token_match_rate": {
+              "diff": -0.5,
+              "ci95": [
+                -0.6666666666666666,
+                -0.3333333333333333
+              ],
+              "se": 0.08330593994205714,
+              "z": -6.001972972728853,
+              "p_le_0": 1.0
+            },
+            "behavior_pruning_fraction": {
+              "diff": -0.45617716596385804,
+              "ci95": [
+                -0.60685275279718,
+                -0.3050534306312293
+              ],
+              "se": 0.07607097035947959,
+              "z": -5.9967312604026946,
+              "p_le_0": 1.0
+            }
+          }
+        },
+        "local_window": {
+          "scores": {
+            "behavior_pruning_fraction": 0.0,
+            "two_token_match_rate": 0.0
+          },
+          "diagnostics": {
+            "documents": 36,
+            "documents_evaluated": 36,
+            "documents_preserved": 0,
+            "mean_k_star_when_preserved": null,
+            "mean_pruning_when_preserved": null,
+            "n128_match_rate": 0.0,
+            "n256_match_rate": 0.0,
+            "n64_match_rate": 0.0,
+            "seconds": 58.1,
+            "slice": "train"
+          },
+          "paired_vs_stream": {
+            "two_token_match_rate": {
+              "diff": -0.5,
+              "ci95": [
+                -0.6666666666666666,
+                -0.3333333333333333
+              ],
+              "se": 0.08330593994205714,
+              "z": -6.001972972728853,
+              "p_le_0": 1.0
+            },
+            "behavior_pruning_fraction": {
+              "diff": -0.45617716596385804,
+              "ci95": [
+                -0.60685275279718,
+                -0.3050534306312293
+              ],
+              "se": 0.07607097035947959,
+              "z": -5.9967312604026946,
+              "p_le_0": 1.0
+            }
+          }
+        },
+        "sink_local": {
+          "scores": {
+            "behavior_pruning_fraction": 0.0,
+            "two_token_match_rate": 0.0
+          },
+          "diagnostics": {
+            "documents": 36,
+            "documents_evaluated": 36,
+            "documents_preserved": 0,
+            "mean_k_star_when_preserved": null,
+            "mean_pruning_when_preserved": null,
+            "n128_match_rate": 0.0,
+            "n256_match_rate": 0.0,
+            "n64_match_rate": 0.0,
+            "seconds": 58.1,
+            "slice": "train"
+          },
+          "paired_vs_stream": {
+            "two_token_match_rate": {
+              "diff": -0.5,
+              "ci95": [
+                -0.6666666666666666,
+                -0.3333333333333333
+              ],
+              "se": 0.08330593994205714,
+              "z": -6.001972972728853,
+              "p_le_0": 1.0
+            },
+            "behavior_pruning_fraction": {
+              "diff": -0.45617716596385804,
+              "ci95": [
+                -0.60685275279718,
+                -0.3050534306312293
+              ],
+              "se": 0.07607097035947959,
+              "z": -5.9967312604026946,
+              "p_le_0": 1.0
+            }
+          }
+        }
+      },
+      "documents": 36,
+      "reference_bootstrap_se": {
+        "match_se": 0.08330593994205714,
+        "pruning_se": 0.07607097035947959
+      }
+    }
+  },
+  "calibration_stream_diag_train": {
+    "k_max=n/16": {
+      "match_rate": 0.3888888888888889,
+      "n64": 0.4166666666666667,
+      "n128": 0.3333333333333333,
+      "n256": 0.4166666666666667
+    },
+    "k_max=n/8": {
+      "match_rate": 0.7777777777777778,
+      "n64": 0.75,
+      "n128": 0.75,
+      "n256": 0.8333333333333334
+    },
+    "k_max=n/4": {
+      "match_rate": 0.9166666666666666,
+      "n64": 0.9166666666666666,
+      "n128": 0.8333333333333334,
+      "n256": 1.0
+    },
+    "k_star_over_n_when_found": {
+      "count": 33,
+      "median": 0.0703125
+    }
+  }
+}

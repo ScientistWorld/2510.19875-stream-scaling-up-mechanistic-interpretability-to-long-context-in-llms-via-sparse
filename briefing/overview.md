@@ -3,18 +3,27 @@
 - **Paper ID:** 2510.19875
 - **Title:** Stream: Scaling up Mechanistic Interpretability to Long Context in LLMs via Sparse Attention
 - **Domain:** Mechanistic interpretability / long-context language models
-- **TL;DR:** STREAM estimates sparse attention masks with hierarchical pruning so long-context attention paths can be inspected without storing quadratic attention tensors.
+- **TL;DR:** STREAM estimates sparse attention masks with hierarchical pruning, so that long-context attention paths can be inspected without storing quadratic attention tensors.
 
 ## Short Summary
 
-The paper targets the memory bottleneck of attention-based interpretability for very long contexts. STREAM searches over query/key blocks to retain high-scoring causal attention regions for every head and layer. The paper applies this to reasoning traces and needle-in-a-haystack retrieval, reporting heavy pruning while preserving relevant output behavior and exposing interpretable paths.
+The paper targets the memory bottleneck of attention-based interpretability for very long contexts. STREAM searches over query and key blocks to keep high-scoring causal attention regions for every head and layer, using a sub-quadratic number of score evaluations. The paper applies it to reasoning traces and to needle-in-a-haystack retrieval. It reports heavy pruning while preserving the relevant output behaviour and exposing interpretable paths.
 
-## Key Results
+## Key Results (paper)
 
-- Reasoning traces at thousands of tokens prune about 97-99% of links while preserving two output tokens.
-- Needle-in-a-haystack experiments prune about 90-96% of interactions and retain critical retrieval paths.
-- Complexity measurements support linear memory scaling and approximately `T log T` runtime scaling.
+- Reasoning traces of thousands of tokens: about 97-99% of links pruned while two output tokens are preserved.
+- Needle-in-a-haystack: about 90-96% of interactions pruned while critical retrieval paths are kept.
+- Memory scales linearly and runtime roughly as `T log T`.
 
-## Reproduction Status
+## This Gym
 
-This workspace reproduces the NIAH core claim on Qwen2.5-1.5B-Instruct. The packaged 4096-token run preserves two dense greedy output tokens, prunes 93.8% of behavior-preserving block interactions, and prunes 96.9% of sparse-tracing interactions.
+The gym packages the needle-in-a-haystack behaviour-preservation claim on Qwen2.5-1.5B-Instruct:
+
+- 2k, 4k and 8k-token essay documents with a mid-document question;
+- 32-token blocks, with the first 3 layers dense;
+- the paper's two-token preservation rule;
+- a search over the sparsity constant `k`, capped at `n_blocks / 16`.
+
+A method only sees block scores through an oracle with a logarithmic per-row lookup budget. The evaluator runs the model with the method's masks and recomputes every scored number.
+
+On the held-out test set (72 documents, H200), the reproduced STREAM preserves the needle digits on 55.6% of documents. When it preserves them it does so at about 91% pruning, so `behavior_pruning_fraction` is 0.505. The recency, sink-plus-recency and random baselines score 0 to 0.03. Exact block selection without the lookup budget preserves every document, so there is substantial headroom for better budgeted selection.

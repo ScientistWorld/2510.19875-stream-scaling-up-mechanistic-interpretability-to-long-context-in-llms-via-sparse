@@ -1,0 +1,57 @@
+{
+  "_protocol": {
+    "block_size": 32,
+    "dense_prefix_layers": 3,
+    "documents": 36,
+    "k_max": "n_blocks // 16",
+    "lengths_tokens": [
+      2032,
+      4080,
+      8176
+    ],
+    "row_budget": "k * (2 + ceil(log2(ceil(n_k / k))))",
+    "slice": "train"
+  },
+  "experiments": {
+    "_diagnostics_niah_behavior_preservation": {
+      "results": {
+        "stream_shared": {
+          "documents": 36,
+          "documents_evaluated": 36,
+          "documents_preserved": 31,
+          "mean_k_star_when_preserved": 4.096774193548387,
+          "mean_pruning_when_preserved": 0.9360700039898856,
+          "n128_match_rate": 0.8333333333333334,
+          "n256_match_rate": 0.9166666666666666,
+          "n64_match_rate": 0.8333333333333334,
+          "seconds": 256.5,
+          "slice": "train"
+        },
+        "stream_shared_lse": {
+          "documents": 36,
+          "documents_evaluated": 36,
+          "documents_preserved": 34,
+          "mean_k_star_when_preserved": 4.617647058823529,
+          "mean_pruning_when_preserved": 0.9327008182778447,
+          "n128_match_rate": 1.0,
+          "n256_match_rate": 0.9166666666666666,
+          "n64_match_rate": 0.9166666666666666,
+          "seconds": 296.1,
+          "slice": "train"
+        }
+      }
+    },
+    "niah_behavior_preservation": {
+      "results": {
+        "stream_shared": {
+          "behavior_pruning_fraction": 0.8060602812135126,
+          "two_token_match_rate": 0.8611111111111112
+        },
+        "stream_shared_lse": {
+          "behavior_pruning_fraction": 0.880884106151298,
+          "two_token_match_rate": 0.9444444444444444
+        }
+      }
+    }
+  }
+}

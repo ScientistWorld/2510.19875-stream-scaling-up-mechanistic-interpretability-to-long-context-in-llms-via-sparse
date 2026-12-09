@@ -1,46 +1,47 @@
 {
   "experiments": {
     "niah_behavior_preservation": {
-      "description": "Needle-in-a-haystack behavior preservation under compact attention artifacts.",
-      "weight": 0.7,
+      "description": "Needle-in-a-haystack behaviour preservation under budgeted block-sparse attention: in every layer after the dense prefix each query block keeps a few key blocks chosen through a block-score oracle with a logarithmic per-row lookup budget; the evaluator searches the smallest sparsity constant k <= n_blocks/16 that preserves the model's two needle tokens. 'stream' is the paper's method as packaged in this gym (its gym-scale scores are in scores_train.json / scores_test.json); '_paper_stream' holds the paper's own reported numbers, which are not on this scale (no n/16 cap on k, no lookup budget, a different prompt set).",
+      "weight": 1.0,
       "primary_metric": "behavior_pruning_fraction",
       "metrics": {
         "two_token_match_rate": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Fraction of prompts where the candidate artifact preserves the unmodified model's two-token greedy continuation."
+          "description": "Fraction of documents whose two needle tokens (the paper's two-token criterion) are preserved at some k <= n_blocks/16."
         },
         "behavior_pruning_fraction": {
           "higher_is_better": true,
           "coefficient": 0.8,
-          "description": "Fraction of valid causal block interactions removed while still satisfying the behavior-preservation check."
+          "description": "Mean over documents of the fraction of causal (query block, key block) pairs removed across all sparse layers and heads at the smallest preserving k (0 for documents that are not preserved)."
         }
       },
       "results": {
-        "stream": {
+        "_paper_stream": {
           "type": "proposed",
           "two_token_match_rate": 1.0,
-          "behavior_pruning_fraction": 0.90
-        }
-      }
-    },
-    "niah_sparse_tracing": {
-      "description": "Needle-in-a-haystack attention tracing: discard most candidate interactions while retaining a compact trace.",
-      "weight": 0.3,
-      "primary_metric": "pruning_fraction",
-      "metrics": {
-        "pruning_fraction": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Fraction of valid causal block interactions removed from the compact tracing artifact."
-        }
-      },
-      "results": {
+          "behavior_pruning_fraction": 0.9
+        },
         "stream": {
-          "type": "proposed",
-          "pruning_fraction": 0.96
+          "type": "baseline"
+        },
+        "local_window": {
+          "type": "baseline"
+        },
+        "sink_local": {
+          "type": "baseline"
+        },
+        "random_blocks": {
+          "type": "baseline"
         }
       }
     }
+  },
+  "_paper_reported": {
+    "source": "arXiv 2510.19875, needle-in-a-haystack case study",
+    "niah_two_token_preservation": 1.0,
+    "niah_pruning_fraction_range": [0.9, 0.96],
+    "reasoning_trace_pruning_fraction_range": [0.97, 0.99],
+    "note": "Paper numbers are reported for its own prompts with k searched freely; the gym caps k at n_blocks/16 and charges oracle lookups, so they are not on the gym's scale."
   }
 }

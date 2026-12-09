@@ -24,7 +24,7 @@
           "n128_match_rate": 0.0,
           "n256_match_rate": 0.0,
           "n64_match_rate": 0.0,
-          "seconds": 58.1,
+          "seconds": 33.6,
           "slice": "train"
         },
         "random_blocks": {
@@ -36,7 +36,7 @@
           "n128_match_rate": 0.0,
           "n256_match_rate": 0.0,
           "n64_match_rate": 0.08333333333333333,
-          "seconds": 64.8,
+          "seconds": 39.5,
           "slice": "train"
         },
         "sink_local": {
@@ -48,19 +48,19 @@
           "n128_match_rate": 0.0,
           "n256_match_rate": 0.0,
           "n64_match_rate": 0.0,
-          "seconds": 58.1,
+          "seconds": 34.1,
           "slice": "train"
         },
         "stream": {
           "documents": 36,
           "documents_evaluated": 36,
-          "documents_preserved": 18,
-          "mean_k_star_when_preserved": 6.555555555555555,
-          "mean_pruning_when_preserved": 0.9123543319277161,
-          "n128_match_rate": 0.25,
-          "n256_match_rate": 0.5833333333333334,
-          "n64_match_rate": 0.6666666666666666,
-          "seconds": 203.3,
+          "documents_preserved": 15,
+          "mean_k_star_when_preserved": 7.6,
+          "mean_pruning_when_preserved": 0.9045941212633423,
+          "n128_match_rate": 0.3333333333333333,
+          "n256_match_rate": 0.5,
+          "n64_match_rate": 0.4166666666666667,
+          "seconds": 123.1,
           "slice": "train"
         }
       }
@@ -80,8 +80,8 @@
           "two_token_match_rate": 0.0
         },
         "stream": {
-          "behavior_pruning_fraction": 0.45617716596385804,
-          "two_token_match_rate": 0.5
+          "behavior_pruning_fraction": 0.3769142171930593,
+          "two_token_match_rate": 0.4166666666666667
         }
       }
     }
