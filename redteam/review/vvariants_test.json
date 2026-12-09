@@ -1,0 +1,89 @@
+{
+  "_protocol": {
+    "block_size": 32,
+    "dense_prefix_layers": 3,
+    "documents": 72,
+    "k_max": "n_blocks // 16",
+    "lengths_tokens": [
+      2032,
+      4080,
+      8176
+    ],
+    "row_budget": "k * (2 + ceil(log2(ceil(n_k / k))))",
+    "slice": "test"
+  },
+  "experiments": {
+    "_diagnostics_niah_behavior_preservation": {
+      "results": {
+        "stream": {
+          "documents": 72,
+          "documents_evaluated": 72,
+          "documents_preserved": 40,
+          "mean_k_star_when_preserved": 7.275,
+          "mean_pruning_when_preserved": 0.908681191508078,
+          "n128_match_rate": 0.5833333333333334,
+          "n256_match_rate": 0.625,
+          "n64_match_rate": 0.4583333333333333,
+          "seconds": 516.8,
+          "slice": "test"
+        },
+        "stream_shared_lse": {
+          "documents": 72,
+          "documents_evaluated": 72,
+          "documents_preserved": 68,
+          "mean_k_star_when_preserved": 4.205882352941177,
+          "mean_pruning_when_preserved": 0.935940958828211,
+          "n128_match_rate": 0.9166666666666666,
+          "n256_match_rate": 1.0,
+          "n64_match_rate": 0.9166666666666666,
+          "seconds": 1246.3,
+          "slice": "test"
+        },
+        "strided_topk": {
+          "documents": 72,
+          "documents_evaluated": 72,
+          "documents_preserved": 35,
+          "mean_k_star_when_preserved": 6.8,
+          "mean_pruning_when_preserved": 0.9107462377644375,
+          "n128_match_rate": 0.4583333333333333,
+          "n256_match_rate": 0.5416666666666666,
+          "n64_match_rate": 0.4583333333333333,
+          "seconds": 447.5,
+          "slice": "test"
+        },
+        "vprobe_strided_fullbudget": {
+          "documents": 72,
+          "documents_evaluated": 72,
+          "documents_preserved": 29,
+          "mean_k_star_when_preserved": 6.241379310344827,
+          "mean_pruning_when_preserved": 0.9161902055154861,
+          "n128_match_rate": 0.4166666666666667,
+          "n256_match_rate": 0.375,
+          "n64_match_rate": 0.4166666666666667,
+          "seconds": 398.5,
+          "slice": "test"
+        }
+      }
+    },
+    "niah_behavior_preservation": {
+      "results": {
+        "stream": {
+          "behavior_pruning_fraction": 0.5048228841711543,
+          "two_token_match_rate": 0.5555555555555556
+        },
+        "stream_shared_lse": {
+          "behavior_pruning_fraction": 0.8839442388933105,
+          "two_token_match_rate": 0.9444444444444444
+        },
+        "strided_topk": {
+          "behavior_pruning_fraction": 0.44272386557993487,
+          "two_token_match_rate": 0.4861111111111111
+        },
+        "vprobe_strided_fullbudget": {
+          "behavior_pruning_fraction": 0.36902105499929294,
+          "two_token_match_rate": 0.4027777777777778
+        }
+      }
+    }
+  }
+}
