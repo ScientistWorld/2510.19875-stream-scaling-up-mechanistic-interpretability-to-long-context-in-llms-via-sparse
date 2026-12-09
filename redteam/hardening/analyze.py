@@ -54,6 +54,9 @@ def main() -> None:
             "reference": (LOGS / f"reference_{split}", Path("/home/user/scoring") / f"scores_{split}.json"),
             "A": (LOGS / f"A_{split}", RESULTS / f"A_{split}.json"),
             "B": (LOGS / f"B_{split}", RESULTS / f"B_{split}.json"),
+            "C": (LOGS / f"C_{split}", RESULTS / f"C_{split}.json"),
+            "D": (LOGS / f"D_{split}", RESULTS / f"D_{split}.json"),
+            "N": (LOGS / f"N_{split}", RESULTS / f"N_{split}.json"),
         }
         scores: dict[str, dict] = {}
         diags: dict[str, dict] = {}

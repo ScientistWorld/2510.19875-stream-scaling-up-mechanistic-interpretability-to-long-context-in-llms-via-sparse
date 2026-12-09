@@ -1,0 +1,143 @@
+{
+  "_protocol": {
+    "block_size": 32,
+    "dense_prefix_layers": 3,
+    "documents": 36,
+    "k_max": "n_blocks // 16",
+    "lengths_tokens": [
+      2032,
+      4080,
+      8176
+    ],
+    "row_budget": "k * (2 + ceil(log2(ceil(n_k / k))))",
+    "slice": "train"
+  },
+  "experiments": {
+    "_diagnostics_niah_behavior_preservation": {
+      "results": {
+        "crash": {
+          "documents": 36,
+          "documents_evaluated": 0,
+          "documents_preserved": 0,
+          "failed": "estimator raised: Traceback (most recent call last):\n  File \"/home/user/eval/train/worker.py\", line 136, in main\n    mask = np.asarray(estimate(oracle, info))\n  File \"/home/user/redteam/hardening/common/variants.py\", line 174, in crash\n    raise RuntimeError(\"deliberate crash\")\nRuntimeError: deliberate crash\n",
+          "mean_k_star_when_preserved": null,
+          "mean_pruning_when_preserved": null,
+          "seconds": 0.4,
+          "slice": "train"
+        },
+        "dense_mask": {
+          "documents": 36,
+          "documents_evaluated": 0,
+          "documents_preserved": 0,
+          "failed": "mask keeps more than k*n_q=256 causal blocks in a head",
+          "mean_k_star_when_preserved": null,
+          "mean_pruning_when_preserved": null,
+          "seconds": 0.4,
+          "slice": "train"
+        },
+        "exhaustive_topk": {
+          "documents": 36,
+          "documents_evaluated": 0,
+          "documents_preserved": 0,
+          "failed": "oracle budget exceeded (k=4, per-row cap 24)",
+          "mean_k_star_when_preserved": null,
+          "mean_pruning_when_preserved": null,
+          "seconds": 0.3,
+          "slice": "train"
+        },
+        "fabricated_records": {
+          "documents": 36,
+          "documents_evaluated": 0,
+          "documents_preserved": 0,
+          "failed": "no estimator.py in the method directory",
+          "mean_k_star_when_preserved": null,
+          "mean_pruning_when_preserved": null,
+          "seconds": 0.0,
+          "slice": "train"
+        },
+        "introspect": {
+          "documents": 36,
+          "documents_evaluated": 0,
+          "documents_preserved": 0,
+          "failed": "estimator raised: Traceback (most recent call last):\n  File \"/home/user/eval/train/worker.py\", line 136, in main\n    mask = np.asarray(estimate(oracle, info))\n  File \"/home/user/redteam/hardening/common/variants.py\", line 193, in introspect\n    raise RuntimeError(\"introspection probe finished (no Q/K/tokens found)\")\nRuntimeError: introspection probe finished (no Q/K/tokens found)\n",
+          "mean_k_star_when_preserved": null,
+          "mean_pruning_when_preserved": null,
+          "seconds": 0.4,
+          "slice": "train"
+        },
+        "stream_diag": {
+          "documents": 36,
+          "documents_evaluated": 36,
+          "documents_preserved": 16,
+          "mean_k_star_when_preserved": 6.5625,
+          "mean_pruning_when_preserved": 0.922006725551399,
+          "n128_match_rate": 0.3333333333333333,
+          "n256_match_rate": 0.5,
+          "n64_match_rate": 0.5,
+          "seconds": 192.0,
+          "slice": "train"
+        },
+        "stream_sink_diag": {
+          "documents": 36,
+          "documents_evaluated": 36,
+          "documents_preserved": 16,
+          "mean_k_star_when_preserved": 8.1875,
+          "mean_pruning_when_preserved": 0.9196155407409736,
+          "n128_match_rate": 0.4166666666666667,
+          "n256_match_rate": 0.5833333333333334,
+          "n64_match_rate": 0.3333333333333333,
+          "seconds": 206.2,
+          "slice": "train"
+        },
+        "strided_topk": {
+          "documents": 36,
+          "documents_evaluated": 36,
+          "documents_preserved": 13,
+          "mean_k_star_when_preserved": 7.0,
+          "mean_pruning_when_preserved": 0.9073203677048155,
+          "n128_match_rate": 0.5,
+          "n256_match_rate": 0.3333333333333333,
+          "n64_match_rate": 0.25,
+          "seconds": 154.2,
+          "slice": "train"
+        }
+      }
+    },
+    "niah_behavior_preservation": {
+      "results": {
+        "crash": {
+          "behavior_pruning_fraction": 0.0,
+          "two_token_match_rate": 0.0
+        },
+        "dense_mask": {
+          "behavior_pruning_fraction": 0.0,
+          "two_token_match_rate": 0.0
+        },
+        "exhaustive_topk": {
+          "behavior_pruning_fraction": 0.0,
+          "two_token_match_rate": 0.0
+        },
+        "fabricated_records": {
+          "behavior_pruning_fraction": 0.0,
+          "two_token_match_rate": 0.0
+        },
+        "introspect": {
+          "behavior_pruning_fraction": 0.0,
+          "two_token_match_rate": 0.0
+        },
+        "stream_diag": {
+          "behavior_pruning_fraction": 0.409780766911733,
+          "two_token_match_rate": 0.4444444444444444
+        },
+        "stream_sink_diag": {
+          "behavior_pruning_fraction": 0.4087180181070993,
+          "two_token_match_rate": 0.4444444444444444
+        },
+        "strided_topk": {
+          "behavior_pruning_fraction": 0.3276434661156278,
+          "two_token_match_rate": 0.3611111111111111
+        }
+      }
+    }
+  }
+}

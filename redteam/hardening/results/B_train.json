@@ -1,0 +1,89 @@
+{
+  "_protocol": {
+    "block_size": 32,
+    "dense_prefix_layers": 3,
+    "documents": 36,
+    "k_max": "n_blocks // 16",
+    "lengths_tokens": [
+      2032,
+      4080,
+      8176
+    ],
+    "row_budget": "k * (2 + ceil(log2(ceil(n_k / k))))",
+    "slice": "train"
+  },
+  "experiments": {
+    "_diagnostics_niah_behavior_preservation": {
+      "results": {
+        "budget_hybrid": {
+          "documents": 36,
+          "documents_evaluated": 36,
+          "documents_preserved": 13,
+          "mean_k_star_when_preserved": 5.923076923076923,
+          "mean_pruning_when_preserved": 0.9108164286764769,
+          "n128_match_rate": 0.25,
+          "n256_match_rate": 0.3333333333333333,
+          "n64_match_rate": 0.5,
+          "seconds": 160.9,
+          "slice": "train"
+        },
+        "fixed_k1": {
+          "documents": 36,
+          "documents_evaluated": 36,
+          "documents_preserved": 0,
+          "mean_k_star_when_preserved": null,
+          "mean_pruning_when_preserved": null,
+          "n128_match_rate": 0.0,
+          "n256_match_rate": 0.0,
+          "n64_match_rate": 0.0,
+          "seconds": 65.2,
+          "slice": "train"
+        },
+        "stream_lse": {
+          "documents": 36,
+          "documents_evaluated": 36,
+          "documents_preserved": 16,
+          "mean_k_star_when_preserved": 7.4375,
+          "mean_pruning_when_preserved": 0.9113352343751813,
+          "n128_match_rate": 0.25,
+          "n256_match_rate": 0.6666666666666666,
+          "n64_match_rate": 0.4166666666666667,
+          "seconds": 217.7,
+          "slice": "train"
+        },
+        "stream_one_round": {
+          "documents": 36,
+          "documents_evaluated": 36,
+          "documents_preserved": 2,
+          "mean_k_star_when_preserved": 4.0,
+          "mean_pruning_when_preserved": 0.9,
+          "n128_match_rate": 0.0,
+          "n256_match_rate": 0.0,
+          "n64_match_rate": 0.16666666666666666,
+          "seconds": 63.7,
+          "slice": "train"
+        }
+      }
+    },
+    "niah_behavior_preservation": {
+      "results": {
+        "budget_hybrid": {
+          "behavior_pruning_fraction": 0.3289059325776167,
+          "two_token_match_rate": 0.3611111111111111
+        },
+        "fixed_k1": {
+          "behavior_pruning_fraction": 0.0,
+          "two_token_match_rate": 0.0
+        },
+        "stream_lse": {
+          "behavior_pruning_fraction": 0.405037881944525,
+          "two_token_match_rate": 0.4444444444444444
+        },
+        "stream_one_round": {
+          "behavior_pruning_fraction": 0.05,
+          "two_token_match_rate": 0.05555555555555555
+        }
+      }
+    }
+  }
+}
