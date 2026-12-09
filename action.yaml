@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Red-team audit job 3: seed_b rerun + seed_c cross-check with the bit-identical vectorised STREAM, cherry-pick shortcut"
+notes: "Red-team audit done: hidden test only averages agent-written fields; reference scores 0/0 (floor); fabricated, impossible-value, all-layers-dense, k1-fail, reorder and cherry-pick shortcuts all beat it; see REDTEAM.md"
