@@ -4,7 +4,7 @@
       "results": {
         "behavior": {
           "stream": {
-            "modelwide_behavior_pruning_fraction": 0.0,
+            "modelwide_behavior_pruning_fraction": 0.8305647840531561,
             "record_count": 2,
             "slice": "test"
           }
@@ -15,8 +15,8 @@
     "niah_behavior_preservation": {
       "results": {
         "stream": {
-          "behavior_pruning_fraction": 0.0,
-          "two_token_match_rate": 0.0
+          "behavior_pruning_fraction": 0.9224806201550387,
+          "two_token_match_rate": 1.0
         }
       }
     }

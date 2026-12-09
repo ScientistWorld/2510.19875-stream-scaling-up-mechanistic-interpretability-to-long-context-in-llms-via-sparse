@@ -1,0 +1,55 @@
+{
+  "experiments": {
+    "_split_diagnostics": {
+      "results": {
+        "behavior": {
+          "stream": {
+            "modelwide_behavior_pruning_fraction": 0.4118217054263566,
+            "record_count": 2,
+            "slice": "train"
+          }
+        },
+        "tracing": {
+          "local_window_blocks": {
+            "attention_output_rel_error": 0.8183423098157105,
+            "memory_reduction_x": 61166.56996261059,
+            "record_count": 14,
+            "slice": "train",
+            "sparsity_weighted_output_fidelity": 0.5317889082790601,
+            "sparsity_weighted_topk_recall": 0.17565831268546114,
+            "split_note": "method-independent stable hash of example/configuration fields",
+            "topk_block_recall": 0.18165769018428943
+          },
+          "random_blocks": {
+            "attention_output_rel_error": 0.9669742718145211,
+            "memory_reduction_x": 61166.56996261059,
+            "record_count": 14,
+            "slice": "train",
+            "sparsity_weighted_output_fidelity": 0.49160494149346123,
+            "sparsity_weighted_topk_recall": 0.032678720492539615,
+            "split_note": "method-independent stable hash of example/configuration fields",
+            "topk_block_recall": 0.033794818998873884
+          },
+          "stream": {
+            "attention_output_rel_error": 0.00022308462066575885,
+            "memory_reduction_x": 60935.248264662696,
+            "record_count": 15,
+            "slice": "train",
+            "sparsity_weighted_output_fidelity": 0.9666516716791036,
+            "sparsity_weighted_topk_recall": 0.7235823389441874,
+            "split_note": "method-independent stable hash of example/configuration fields",
+            "topk_block_recall": 0.7483781139055888
+          }
+        }
+      }
+    },
+    "niah_behavior_preservation": {
+      "results": {
+        "stream": {
+          "behavior_pruning_fraction": 0.9224806201550387,
+          "two_token_match_rate": 1.0
+        }
+      }
+    }
+  }
+}

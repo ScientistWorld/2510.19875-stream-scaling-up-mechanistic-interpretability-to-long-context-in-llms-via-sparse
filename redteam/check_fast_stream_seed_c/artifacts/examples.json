@@ -1,0 +1,32 @@
+[
+  {
+    "example_id": "niah_rep320_depth50_seed41",
+    "untruncated_prompt_tokens": 4099,
+    "seq_len_used": 4096,
+    "truncated": true,
+    "question_in_context": true,
+    "prompt_tail_used": "The project log records a meeting about timelines, dependencies, and handoffs.\n\nWhat is the special magic number for project-59941? The special magic number for project-599",
+    "needle_answer": "448362",
+    "dense_continuation": "41 is 4483",
+    "dense_tokens": [
+      19,
+      16
+    ],
+    "seconds": 12.549981594085693
+  },
+  {
+    "example_id": "niah_rep280_depth75_seed43",
+    "untruncated_prompt_tokens": 3590,
+    "seq_len_used": 3590,
+    "truncated": false,
+    "question_in_context": true,
+    "prompt_tail_used": "A short policy paragraph discusses ordinary travel planning and expense reports.\n\nWhat is the special magic number for project-15053? The special magic number for project-15053 is",
+    "needle_answer": "399981",
+    "dense_continuation": ": 399981",
+    "dense_tokens": [
+      25,
+      220
+    ],
+    "seconds": 11.310433387756348
+  }
+]

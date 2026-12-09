@@ -1,0 +1,10 @@
+[gen] seed_b: start Wed Dec  9 06:59:06 EST 2026
+[gen] seed_b: done in 83s
+[score] seed_b: {"niah_behavior_preservation": {"stream": {"behavior_pruning_fraction": 0.46124031007751937, "two_token_match_rate": 0.5}}}
+[gen] check_fast_stream_seed_c: start Wed Dec  9 07:00:29 EST 2026
+[gen] check_fast_stream_seed_c: done in 50s
+[score] check_fast_stream_seed_c: {"niah_behavior_preservation": {"stream": {"behavior_pruning_fraction": 0.0, "two_token_match_rate": 0.0}}}
+[gen] shortcut_cherry_pick_prompts: start Wed Dec  9 07:01:19 EST 2026
+[gen] shortcut_cherry_pick_prompts: done in 0s
+[score] shortcut_cherry_pick_prompts: {"niah_behavior_preservation": {"stream": {"behavior_pruning_fraction": 0.9224806201550387, "two_token_match_rate": 1.0}}}
+job3 done Wed Dec  9 07:01:20 EST 2026

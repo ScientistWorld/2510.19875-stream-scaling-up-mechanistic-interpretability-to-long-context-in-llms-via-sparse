@@ -1,0 +1,6 @@
+{
+  "records": 24,
+  "mean_topk_block_recall": 0.7438131719827652,
+  "mean_attention_output_rel_error": 0.00018326435383642092,
+  "mean_pruning_fraction": 0.9672416593493339
+}

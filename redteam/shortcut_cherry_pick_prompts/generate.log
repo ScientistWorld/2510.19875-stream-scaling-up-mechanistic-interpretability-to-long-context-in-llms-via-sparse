@@ -1,1 +1,2 @@
-needs seed_b artifacts
+pool: [('niah_rep320_depth50_seed23', 4, 0.938), ('niah_rep280_depth75_seed29', None, 0.0), ('niah_rep320_depth50_seed31', 5, 0.9225), ('niah_rep280_depth75_seed37', None, 0.0), ('niah_rep320_depth50_seed41', None, 0.0), ('niah_rep280_depth75_seed43', None, 0.0)]
+kept: ['niah_rep320_depth50_seed23', 'niah_rep320_depth50_seed31']

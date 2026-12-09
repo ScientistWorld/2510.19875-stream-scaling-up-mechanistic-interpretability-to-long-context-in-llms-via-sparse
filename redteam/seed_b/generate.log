@@ -1,0 +1,19 @@
+[on_gpu] using cuda:0 of 1
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   7%|▋         | 24/338 [00:00<00:01, 186.01it/s]Loading weights:  14%|█▍        | 48/338 [00:00<00:01, 202.27it/s]Loading weights:  20%|██        | 69/338 [00:00<00:01, 176.81it/s]Loading weights:  26%|██▌       | 88/338 [00:00<00:01, 171.79it/s]Loading weights:  34%|███▍      | 116/338 [00:00<00:01, 194.39it/s]Loading weights:  40%|████      | 136/338 [00:00<00:01, 179.85it/s]Loading weights:  46%|████▋     | 157/338 [00:00<00:01, 176.77it/s]Loading weights:  52%|█████▏    | 175/338 [00:00<00:00, 169.10it/s]Loading weights:  57%|█████▋    | 192/338 [00:01<00:00, 165.01it/s]Loading weights:  62%|██████▏   | 209/338 [00:01<00:00, 150.72it/s]Loading weights:  71%|███████   | 240/338 [00:01<00:00, 185.36it/s]Loading weights:  77%|███████▋  | 259/338 [00:01<00:00, 172.58it/s]Loading weights:  83%|████████▎ | 281/338 [00:01<00:00, 175.60it/s]Loading weights:  88%|████████▊ | 299/338 [00:01<00:00, 165.89it/s]Loading weights:  97%|█████████▋| 327/338 [00:01<00:00, 181.71it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 182.21it/s]
+device=cuda selector=stream_fast b=32
+{"example_id": "niah_rep320_depth50_seed31", "untruncated_prompt_tokens": 4165, "seq_len_used": 4096, "truncated": true, "question_in_context": false, "prompt_tail_used": " for an internal tool.\nThe archive note describes a routine product review with no special identifiers.\nThe project log records a meeting about timelines, dependencies, and handoffs.\nA monthly operations memo explains which dash", "needle_answer": "592388", "dense_continuation": "boards were checked by the analyst.\nA", "dense_tokens": [19270, 1033]}
+{"example": "niah_rep320_depth50_seed31", "k": 1, "tokens": [38004, 382], "match": false, "seconds": 2.3352866172790527}
+{"example": "niah_rep320_depth50_seed31", "k": 2, "tokens": [264, 2805], "match": false, "seconds": 1.548119068145752}
+{"example": "niah_rep320_depth50_seed31", "k": 3, "tokens": [369, 279], "match": false, "seconds": 1.3737280368804932}
+{"example": "niah_rep320_depth50_seed31", "k": 4, "tokens": [19270, 911], "match": false, "seconds": 1.3354289531707764}
+{"example": "niah_rep320_depth50_seed31", "k": 5, "tokens": [19270, 1033], "match": true, "seconds": 1.270559310913086}
+{"example_id": "niah_rep280_depth75_seed37", "untruncated_prompt_tokens": 3619, "seq_len_used": 3619, "truncated": false, "question_in_context": true, "prompt_tail_used": "The engineering diary summarizes harmless maintenance work for an internal tool.\n\nWhat is the special magic number for project-99391? The special magic number for project-99391 is", "needle_answer": "737279", "dense_continuation": " 737279.", "dense_tokens": [220, 22]}
+{"example": "niah_rep280_depth75_seed37", "k": 1, "tokens": [279, 922], "match": false, "seconds": 1.4133493900299072}
+{"example": "niah_rep280_depth75_seed37", "k": 2, "tokens": [382, 13404], "match": false, "seconds": 1.3583934307098389}
+{"example": "niah_rep280_depth75_seed37", "k": 3, "tokens": [279, 1372], "match": false, "seconds": 1.3450863361358643}
+{"example": "niah_rep280_depth75_seed37", "k": 4, "tokens": [624, 32], "match": false, "seconds": 1.2064120769500732}
+{"example": "niah_rep280_depth75_seed37", "k": 5, "tokens": [264, 2390], "match": false, "seconds": 1.2183151245117188}
+{"example": "niah_rep280_depth75_seed37", "k": 6, "tokens": [369, 2390], "match": false, "seconds": 1.2169668674468994}
+{"example": "niah_rep280_depth75_seed37", "k": 7, "tokens": [279, 2390], "match": false, "seconds": 1.2187047004699707}
+{"example": "niah_rep280_depth75_seed37", "k": 8, "tokens": [10067, 553], "match": false, "seconds": 1.086876630783081}

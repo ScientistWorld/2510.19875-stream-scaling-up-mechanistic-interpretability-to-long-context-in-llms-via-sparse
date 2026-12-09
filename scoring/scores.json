@@ -3,25 +3,25 @@
     "niah_sparse_tracing": {
       "results": {
         "stream": {
-          "pruning_fraction": 0.9670904540949513
+          "pruning_fraction": 0.9691133720930233
         }
       }
     },
     "_diagnostics_niah_sparse_tracing": {
       "results": {
         "stream": {
-          "topk_block_recall": 0.7598474994301796,
-          "attention_output_rel_error": 1.7646847481955774e-05,
-          "pruning_fraction": 0.9670904540949513,
-          "memory_reduction_x": 61536.72418300653
+          "topk_block_recall": 0.7406862899661064,
+          "attention_output_rel_error": 0.00015619170274779512,
+          "pruning_fraction": 0.9691133720930233,
+          "memory_reduction_x": 65793.00392156863
         }
       }
     },
     "niah_behavior_preservation": {
       "results": {
         "stream": {
-          "two_token_match_rate": 0.0,
-          "behavior_pruning_fraction": 0.0
+          "two_token_match_rate": 1.0,
+          "behavior_pruning_fraction": 0.9302325581395349
         }
       }
     }
