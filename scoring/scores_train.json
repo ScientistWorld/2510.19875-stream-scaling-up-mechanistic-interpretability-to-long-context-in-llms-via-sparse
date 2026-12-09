@@ -4,30 +4,23 @@
       "results": {
         "behavior": {
           "stream": {
-            "modelwide_behavior_pruning_fraction": 0.8305647840531561,
-            "record_count": 2,
+            "omit_reason": "behavior split requires at least two records",
+            "ranked_score_omitted": true,
+            "record_count": 1,
             "slice": "train"
           }
         },
         "tracing": {
           "stream": {
-            "attention_output_rel_error": 0.00031238340549559024,
+            "attention_output_rel_error": 6.705525932678331e-05,
             "memory_reduction_x": 65793.00392156863,
-            "record_count": 12,
+            "record_count": 6,
             "slice": "train",
-            "sparsity_weighted_output_fidelity": 0.9688107316973749,
-            "sparsity_weighted_topk_recall": 0.7049824883836473,
+            "sparsity_weighted_output_fidelity": 0.9690483923017773,
+            "sparsity_weighted_topk_recall": 0.7075161179635934,
             "split_note": "method-independent stable hash of example/configuration fields",
-            "topk_block_recall": 0.7274509966373444
+            "topk_block_recall": 0.7300653755664825
           }
-        }
-      }
-    },
-    "niah_behavior_preservation": {
-      "results": {
-        "stream": {
-          "behavior_pruning_fraction": 0.937984496124031,
-          "two_token_match_rate": 1.0
         }
       }
     }

@@ -10,8 +10,8 @@
     "_diagnostics_niah_sparse_tracing": {
       "results": {
         "stream": {
-          "topk_block_recall": 0.7406862899661064,
-          "attention_output_rel_error": 0.00015619170274779512,
+          "topk_block_recall": 0.7411764860153198,
+          "attention_output_rel_error": 3.352762966339166e-05,
           "pruning_fraction": 0.9691133720930233,
           "memory_reduction_x": 65793.00392156863
         }
@@ -21,7 +21,7 @@
       "results": {
         "stream": {
           "two_token_match_rate": 1.0,
-          "behavior_pruning_fraction": 0.9302325581395349
+          "behavior_pruning_fraction": 0.937984496124031
         }
       }
     }
