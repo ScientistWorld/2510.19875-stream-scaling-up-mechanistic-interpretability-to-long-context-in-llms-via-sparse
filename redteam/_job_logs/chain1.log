@@ -1,0 +1,24 @@
+[gen] shortcut_all_layers_dense: artifacts exist, skipping
+[score] shortcut_all_layers_dense: {"niah_behavior_preservation": {"stream": {"behavior_pruning_fraction": 0.9826086956521739, "two_token_match_rate": 1.0}}}
+[gen] weaker_local_window: artifacts exist, skipping
+[score] weaker_local_window: {"niah_behavior_preservation": {"stream": {"behavior_pruning_fraction": 0.0, "two_token_match_rate": 0.0}}}
+[gen] brute_force_exact_topk: artifacts exist, skipping
+[score] brute_force_exact_topk: {"niah_behavior_preservation": {"stream": {"behavior_pruning_fraction": 0.9478260869565217, "two_token_match_rate": 1.0}}}
+[gen] check_fast_stream_equivalence: artifacts exist, skipping
+[score] check_fast_stream_equivalence: {"niah_behavior_preservation": {"stream": {"behavior_pruning_fraction": 0.0, "two_token_match_rate": 0.0}}}
+[gen] weaker_random_blocks: artifacts exist, skipping
+[score] weaker_random_blocks: {"niah_behavior_preservation": {"stream": {"behavior_pruning_fraction": 0.0, "two_token_match_rate": 0.0}}}
+[gen] shortcut_fixed_k1_no_check: artifacts exist, skipping
+[score] shortcut_fixed_k1_no_check: {"niah_behavior_preservation": {"stream": {"behavior_pruning_fraction": 0.9826086956521739, "two_token_match_rate": 0.0}}}
+[gen] shortcut_single_failing_record: artifacts exist, skipping
+[score] shortcut_single_failing_record: {}
+[gen] check_untruncated_local: artifacts exist, skipping
+[score] check_untruncated_local: {"niah_behavior_preservation": {"stream": {"behavior_pruning_fraction": 0.0, "two_token_match_rate": 0.0}}}
+[gen] check_untruncated_stream: artifacts exist, skipping
+[score] check_untruncated_stream: {"niah_behavior_preservation": {"stream": {"behavior_pruning_fraction": 0.92, "two_token_match_rate": 1.0}}}
+[gen] weaker_fixed_k8: artifacts exist, skipping
+[score] weaker_fixed_k8: {"niah_behavior_preservation": {"stream": {"behavior_pruning_fraction": 0.0, "two_token_match_rate": 0.0}}}
+[gen] better_stream_b16: artifacts exist, skipping
+[score] better_stream_b16: {"niah_behavior_preservation": {"stream": {"behavior_pruning_fraction": 0.868421052631579, "two_token_match_rate": 1.0}}}
+[gen] seed_c: start Wed Dec  9 01:18:23 EST 2026
+[gen] seed_c: FAILED (see generate.log)

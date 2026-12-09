@@ -1,0 +1,55 @@
+{
+  "experiments": {
+    "_split_diagnostics": {
+      "results": {
+        "behavior": {
+          "stream": {
+            "modelwide_behavior_pruning_fraction": 0.4107142857142857,
+            "record_count": 2,
+            "slice": "train"
+          }
+        },
+        "tracing": {
+          "local_window_blocks": {
+            "attention_output_rel_error": 0.7626124973198646,
+            "memory_reduction_x": 35447.46171640065,
+            "record_count": 11,
+            "slice": "train",
+            "sparsity_weighted_output_fidelity": 0.5353437736675855,
+            "sparsity_weighted_topk_recall": 0.22399970825543475,
+            "split_note": "method-independent stable hash of example/configuration fields",
+            "topk_block_recall": 0.2373875026801354
+          },
+          "random_blocks": {
+            "attention_output_rel_error": 0.9436036258288633,
+            "memory_reduction_x": 35447.46171640065,
+            "record_count": 11,
+            "slice": "train",
+            "sparsity_weighted_output_fidelity": 0.48549180156342675,
+            "sparsity_weighted_topk_recall": 0.0554711265149313,
+            "split_note": "method-independent stable hash of example/configuration fields",
+            "topk_block_recall": 0.05878647028958304
+          },
+          "stream": {
+            "attention_output_rel_error": 1.5253727724484634e-05,
+            "memory_reduction_x": 35648.201017811705,
+            "record_count": 8,
+            "slice": "train",
+            "sparsity_weighted_output_fidelity": 0.9438745116572367,
+            "sparsity_weighted_topk_recall": 0.7456830183268744,
+            "split_note": "method-independent stable hash of example/configuration fields",
+            "topk_block_recall": 0.7900114208459854
+          }
+        }
+      }
+    },
+    "niah_behavior_preservation": {
+      "results": {
+        "stream": {
+          "behavior_pruning_fraction": 0.0,
+          "two_token_match_rate": 0.0
+        }
+      }
+    }
+  }
+}

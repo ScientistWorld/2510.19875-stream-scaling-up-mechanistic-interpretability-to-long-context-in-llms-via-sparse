@@ -1,0 +1,27 @@
+[on_gpu] using cuda:1 of 2
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 6640.41it/s]
+device=cuda selector=stream_fast b=16
+{"example_id": "niah_rep320_depth50_seed23", "untruncated_prompt_tokens": 4129, "seq_len_used": 4096, "truncated": true, "question_in_context": false, "prompt_tail_used": " an internal tool.\nThe archive note describes a routine product review with no special identifiers.\nThe project log records a meeting about timelines, dependencies, and handoffs.\nThe archive note describes a routine product review", "needle_answer": "969943", "dense_continuation": " with no special identifiers.\nThe project log", "dense_tokens": [448, 902]}
+{"example": "niah_rep320_depth50_seed23", "k": 1, "tokens": [264, 448], "match": false, "seconds": 1.8144831657409668}
+{"example": "niah_rep320_depth50_seed23", "k": 2, "tokens": [21438, 21438], "match": false, "seconds": 1.6065070629119873}
+{"example": "niah_rep320_depth50_seed23", "k": 3, "tokens": [264, 14021], "match": false, "seconds": 1.5319554805755615}
+{"example": "niah_rep320_depth50_seed23", "k": 4, "tokens": [11, 323], "match": false, "seconds": 1.457310438156128}
+{"example": "niah_rep320_depth50_seed23", "k": 5, "tokens": [572, 264], "match": false, "seconds": 1.4013457298278809}
+{"example": "niah_rep320_depth50_seed23", "k": 6, "tokens": [448, 902], "match": true, "seconds": 1.4117364883422852}
+{"example_id": "niah_rep280_depth75_seed29", "untruncated_prompt_tokens": 3630, "seq_len_used": 3630, "truncated": false, "question_in_context": true, "prompt_tail_used": " operations memo explains which dashboards were checked by the analyst.\n\nWhat is the special magic number for project-81843? The special magic number for project-81843 is", "needle_answer": "179813", "dense_continuation": ": 179813", "dense_tokens": [25, 220]}
+{"example": "niah_rep280_depth75_seed29", "k": 1, "tokens": [264, 922], "match": false, "seconds": 1.569361686706543}
+{"example": "niah_rep280_depth75_seed29", "k": 2, "tokens": [279, 45205], "match": false, "seconds": 1.5036406517028809}
+{"example": "niah_rep280_depth75_seed29", "k": 3, "tokens": [279, 922], "match": false, "seconds": 1.5029706954956055}
+{"example": "niah_rep280_depth75_seed29", "k": 4, "tokens": [279, 2390], "match": false, "seconds": 1.3813397884368896}
+{"example": "niah_rep280_depth75_seed29", "k": 5, "tokens": [28285, 4756], "match": false, "seconds": 1.3705096244812012}
+{"example": "niah_rep280_depth75_seed29", "k": 6, "tokens": [264, 10963], "match": false, "seconds": 1.3709158897399902}
+{"example": "niah_rep280_depth75_seed29", "k": 7, "tokens": [264, 3281], "match": false, "seconds": 1.3741331100463867}
+{"example": "niah_rep280_depth75_seed29", "k": 8, "tokens": [264, 2390], "match": false, "seconds": 1.2490577697753906}
+{"example": "niah_rep280_depth75_seed29", "k": 9, "tokens": [13, 576], "match": false, "seconds": 1.2519681453704834}
+{"example": "niah_rep280_depth75_seed29", "k": 10, "tokens": [220, 279], "match": false, "seconds": 1.2371947765350342}
+{"example": "niah_rep280_depth75_seed29", "k": 11, "tokens": [279, 14021], "match": false, "seconds": 1.259972095489502}
+{"example": "niah_rep280_depth75_seed29", "k": 12, "tokens": [28285, 4849], "match": false, "seconds": 1.253751516342163}
+{"example": "niah_rep280_depth75_seed29", "k": 13, "tokens": [12, 23], "match": false, "seconds": 1.2481682300567627}
+{"example": "niah_rep280_depth75_seed29", "k": 14, "tokens": [2390, 12], "match": false, "seconds": 1.239011287689209}
+{"example": "niah_rep280_depth75_seed29", "k": 15, "tokens": [25, 220], "match": true, "seconds": 1.1172175407409668}

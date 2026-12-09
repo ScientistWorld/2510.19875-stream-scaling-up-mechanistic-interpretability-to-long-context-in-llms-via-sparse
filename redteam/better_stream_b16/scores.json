@@ -1,0 +1,29 @@
+{
+  "experiments": {
+    "niah_sparse_tracing": {
+      "results": {
+        "stream": {
+          "pruning_fraction": 0.9834804898557974
+        }
+      }
+    },
+    "_diagnostics_niah_sparse_tracing": {
+      "results": {
+        "stream": {
+          "topk_block_recall": 0.6835084358851115,
+          "attention_output_rel_error": 3.570787824476914e-05,
+          "pruning_fraction": 0.9834804898557974,
+          "memory_reduction_x": 30960.102357408534
+        }
+      }
+    },
+    "niah_behavior_preservation": {
+      "results": {
+        "stream": {
+          "two_token_match_rate": 1.0,
+          "behavior_pruning_fraction": 0.9108642228138439
+        }
+      }
+    }
+  }
+}

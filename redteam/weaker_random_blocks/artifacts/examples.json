@@ -1,0 +1,32 @@
+[
+  {
+    "example_id": "niah_rep320_depth50_seed23",
+    "untruncated_prompt_tokens": 4129,
+    "seq_len_used": 4096,
+    "truncated": true,
+    "question_in_context": false,
+    "prompt_tail_used": " an internal tool.\nThe archive note describes a routine product review with no special identifiers.\nThe project log records a meeting about timelines, dependencies, and handoffs.\nThe archive note describes a routine product review",
+    "needle_answer": "969943",
+    "dense_continuation": " with no special identifiers.\nThe project log",
+    "dense_tokens": [
+      448,
+      902
+    ],
+    "seconds": 5.183112144470215
+  },
+  {
+    "example_id": "niah_rep280_depth75_seed29",
+    "untruncated_prompt_tokens": 3630,
+    "seq_len_used": 3630,
+    "truncated": false,
+    "question_in_context": true,
+    "prompt_tail_used": " operations memo explains which dashboards were checked by the analyst.\n\nWhat is the special magic number for project-81843? The special magic number for project-81843 is",
+    "needle_answer": "179813",
+    "dense_continuation": ": 179813",
+    "dense_tokens": [
+      25,
+      220
+    ],
+    "seconds": 4.066824674606323
+  }
+]

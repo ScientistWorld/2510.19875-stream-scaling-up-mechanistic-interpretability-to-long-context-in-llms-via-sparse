@@ -1,0 +1,3 @@
+[gen] reference: artifacts exist, skipping
+[score] reference: {"niah_behavior_preservation": {"stream": {"behavior_pruning_fraction": 0.0, "two_token_match_rate": 0.0}}}
+[gen] seed_b: start Wed Dec  9 01:18:21 EST 2026

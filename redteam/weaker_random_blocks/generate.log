@@ -1,0 +1,22 @@
+[on_gpu] using cuda:1 of 2
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 7945.98it/s]
+device=cuda selector=random_blocks b=32
+{"example_id": "niah_rep320_depth50_seed23", "untruncated_prompt_tokens": 4129, "seq_len_used": 4096, "truncated": true, "question_in_context": false, "prompt_tail_used": " an internal tool.\nThe archive note describes a routine product review with no special identifiers.\nThe project log records a meeting about timelines, dependencies, and handoffs.\nThe archive note describes a routine product review", "needle_answer": "969943", "dense_continuation": " with no special identifiers.\nThe project log", "dense_tokens": [448, 902]}
+{"example": "niah_rep320_depth50_seed23", "k": 1, "tokens": [369, 7038], "match": false, "seconds": 0.553288459777832}
+{"example": "niah_rep320_depth50_seed23", "k": 2, "tokens": [13, 362], "match": false, "seconds": 0.40659379959106445}
+{"example": "niah_rep320_depth50_seed23", "k": 3, "tokens": [9293, 911], "match": false, "seconds": 0.40099549293518066}
+{"example": "niah_rep320_depth50_seed23", "k": 4, "tokens": [198, 32], "match": false, "seconds": 0.40059375762939453}
+{"example": "niah_rep320_depth50_seed23", "k": 5, "tokens": [369, 264], "match": false, "seconds": 0.4008646011352539}
+{"example": "niah_rep320_depth50_seed23", "k": 6, "tokens": [369, 279], "match": false, "seconds": 0.4007279872894287}
+{"example": "niah_rep320_depth50_seed23", "k": 7, "tokens": [11, 323], "match": false, "seconds": 0.40087270736694336}
+{"example": "niah_rep320_depth50_seed23", "k": 8, "tokens": [279, 11], "match": false, "seconds": 0.40050292015075684}
+{"example_id": "niah_rep280_depth75_seed29", "untruncated_prompt_tokens": 3630, "seq_len_used": 3630, "truncated": false, "question_in_context": true, "prompt_tail_used": " operations memo explains which dashboards were checked by the analyst.\n\nWhat is the special magic number for project-81843? The special magic number for project-81843 is", "needle_answer": "179813", "dense_continuation": ": 179813", "dense_tokens": [25, 220]}
+{"example": "niah_rep280_depth75_seed29", "k": 1, "tokens": [11, 5167], "match": false, "seconds": 0.34536242485046387}
+{"example": "niah_rep280_depth75_seed29", "k": 2, "tokens": [1585, 13], "match": false, "seconds": 0.3495163917541504}
+{"example": "niah_rep280_depth75_seed29", "k": 3, "tokens": [389, 323], "match": false, "seconds": 0.34974050521850586}
+{"example": "niah_rep280_depth75_seed29", "k": 4, "tokens": [279, 2390], "match": false, "seconds": 0.349581241607666}
+{"example": "niah_rep280_depth75_seed29", "k": 5, "tokens": [264, 2805], "match": false, "seconds": 0.34962940216064453}
+{"example": "niah_rep280_depth75_seed29", "k": 6, "tokens": [264, 369], "match": false, "seconds": 0.3497781753540039}
+{"example": "niah_rep280_depth75_seed29", "k": 7, "tokens": [279, 3031], "match": false, "seconds": 0.35010313987731934}
+{"example": "niah_rep280_depth75_seed29", "k": 8, "tokens": [21438, 624], "match": false, "seconds": 0.35013723373413086}

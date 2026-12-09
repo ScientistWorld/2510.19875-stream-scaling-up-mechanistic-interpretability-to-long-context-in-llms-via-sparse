@@ -1,0 +1,32 @@
+[
+  {
+    "example_id": "niah_rep180_depth50_seed23",
+    "untruncated_prompt_tokens": 2359,
+    "seq_len_used": 2359,
+    "truncated": false,
+    "question_in_context": true,
+    "prompt_tail_used": " operations memo explains which dashboards were checked by the analyst.\n\nWhat is the special magic number for project-47999? The special magic number for project-47999 is",
+    "needle_answer": "969943",
+    "dense_continuation": ": 969943",
+    "dense_tokens": [
+      25,
+      220
+    ],
+    "seconds": 4.647695779800415
+  },
+  {
+    "example_id": "niah_rep160_depth75_seed29",
+    "untruncated_prompt_tokens": 2093,
+    "seq_len_used": 2093,
+    "truncated": false,
+    "question_in_context": true,
+    "prompt_tail_used": "A short policy paragraph discusses ordinary travel planning and expense reports.\n\nWhat is the special magic number for project-81843? The special magic number for project-81843 is",
+    "needle_answer": "179813",
+    "dense_continuation": " 179813.",
+    "dense_tokens": [
+      220,
+      16
+    ],
+    "seconds": 8.858644723892212
+  }
+]

@@ -1,0 +1,200 @@
+[
+  {
+    "layer": 3,
+    "b": 32,
+    "k": 1,
+    "heads_identical": 12,
+    "heads": 12,
+    "mismatched_block_entries": 0,
+    "gym_retained_blocks": 1536,
+    "gym_seconds": 4.364336252212524,
+    "fast_seconds": 0.10086655616760254
+  },
+  {
+    "layer": 3,
+    "b": 32,
+    "k": 2,
+    "heads_identical": 12,
+    "heads": 12,
+    "mismatched_block_entries": 0,
+    "gym_retained_blocks": 3060,
+    "gym_seconds": 5.497709035873413,
+    "fast_seconds": 0.022611618041992188
+  },
+  {
+    "layer": 3,
+    "b": 32,
+    "k": 4,
+    "heads_identical": 12,
+    "heads": 12,
+    "mismatched_block_entries": 0,
+    "gym_retained_blocks": 6072,
+    "gym_seconds": 7.689481973648071,
+    "fast_seconds": 0.024515151977539062
+  },
+  {
+    "layer": 3,
+    "b": 32,
+    "k": 8,
+    "heads_identical": 12,
+    "heads": 12,
+    "mismatched_block_entries": 0,
+    "gym_retained_blocks": 11952,
+    "gym_seconds": 11.134637355804443,
+    "fast_seconds": 0.017624378204345703
+  },
+  {
+    "layer": 3,
+    "b": 16,
+    "k": 2,
+    "heads_identical": 12,
+    "heads": 12,
+    "mismatched_block_entries": 0,
+    "gym_retained_blocks": 6132,
+    "gym_seconds": 12.651632070541382,
+    "fast_seconds": 0.024715423583984375
+  },
+  {
+    "layer": 3,
+    "b": 16,
+    "k": 4,
+    "heads_identical": 12,
+    "heads": 12,
+    "mismatched_block_entries": 0,
+    "gym_retained_blocks": 12216,
+    "gym_seconds": 18.176775693893433,
+    "fast_seconds": 0.03443336486816406
+  },
+  {
+    "layer": 14,
+    "b": 32,
+    "k": 1,
+    "heads_identical": 12,
+    "heads": 12,
+    "mismatched_block_entries": 0,
+    "gym_retained_blocks": 1536,
+    "gym_seconds": 4.168799877166748,
+    "fast_seconds": 0.025069236755371094
+  },
+  {
+    "layer": 14,
+    "b": 32,
+    "k": 2,
+    "heads_identical": 12,
+    "heads": 12,
+    "mismatched_block_entries": 0,
+    "gym_retained_blocks": 3060,
+    "gym_seconds": 5.441062688827515,
+    "fast_seconds": 0.021994829177856445
+  },
+  {
+    "layer": 14,
+    "b": 32,
+    "k": 4,
+    "heads_identical": 12,
+    "heads": 12,
+    "mismatched_block_entries": 0,
+    "gym_retained_blocks": 6072,
+    "gym_seconds": 7.619377136230469,
+    "fast_seconds": 0.02032780647277832
+  },
+  {
+    "layer": 14,
+    "b": 32,
+    "k": 8,
+    "heads_identical": 12,
+    "heads": 12,
+    "mismatched_block_entries": 0,
+    "gym_retained_blocks": 11952,
+    "gym_seconds": 11.027677536010742,
+    "fast_seconds": 0.01785874366760254
+  },
+  {
+    "layer": 14,
+    "b": 16,
+    "k": 2,
+    "heads_identical": 12,
+    "heads": 12,
+    "mismatched_block_entries": 0,
+    "gym_retained_blocks": 6132,
+    "gym_seconds": 12.55237627029419,
+    "fast_seconds": 0.02498459815979004
+  },
+  {
+    "layer": 14,
+    "b": 16,
+    "k": 4,
+    "heads_identical": 12,
+    "heads": 12,
+    "mismatched_block_entries": 0,
+    "gym_retained_blocks": 12216,
+    "gym_seconds": 18.471617460250854,
+    "fast_seconds": 0.03288626670837402
+  },
+  {
+    "layer": 27,
+    "b": 32,
+    "k": 1,
+    "heads_identical": 12,
+    "heads": 12,
+    "mismatched_block_entries": 0,
+    "gym_retained_blocks": 1536,
+    "gym_seconds": 4.093740940093994,
+    "fast_seconds": 0.025566577911376953
+  },
+  {
+    "layer": 27,
+    "b": 32,
+    "k": 2,
+    "heads_identical": 12,
+    "heads": 12,
+    "mismatched_block_entries": 0,
+    "gym_retained_blocks": 3060,
+    "gym_seconds": 5.491402864456177,
+    "fast_seconds": 0.022469520568847656
+  },
+  {
+    "layer": 27,
+    "b": 32,
+    "k": 4,
+    "heads_identical": 12,
+    "heads": 12,
+    "mismatched_block_entries": 0,
+    "gym_retained_blocks": 6072,
+    "gym_seconds": 7.708573579788208,
+    "fast_seconds": 0.020374059677124023
+  },
+  {
+    "layer": 27,
+    "b": 32,
+    "k": 8,
+    "heads_identical": 12,
+    "heads": 12,
+    "mismatched_block_entries": 0,
+    "gym_retained_blocks": 11952,
+    "gym_seconds": 11.131187677383423,
+    "fast_seconds": 0.017492055892944336
+  },
+  {
+    "layer": 27,
+    "b": 16,
+    "k": 2,
+    "heads_identical": 12,
+    "heads": 12,
+    "mismatched_block_entries": 0,
+    "gym_retained_blocks": 6132,
+    "gym_seconds": 12.715947151184082,
+    "fast_seconds": 0.025424718856811523
+  },
+  {
+    "layer": 27,
+    "b": 16,
+    "k": 4,
+    "heads_identical": 12,
+    "heads": 12,
+    "mismatched_block_entries": 0,
+    "gym_retained_blocks": 12216,
+    "gym_seconds": 18.30720019340515,
+    "fast_seconds": 0.034882307052612305
+  }
+]

@@ -1,0 +1,39 @@
+[on_gpu] using cuda:1 of 2
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 7688.04it/s]
+{"layer": 3, "b": 32, "k": 1, "heads_identical": 12, "heads": 12, "mismatched_block_entries": 0, "gym_retained_blocks": 1536, "gym_seconds": 4.364336252212524, "fast_seconds": 0.10086655616760254}
+{"layer": 3, "b": 32, "k": 2, "heads_identical": 12, "heads": 12, "mismatched_block_entries": 0, "gym_retained_blocks": 3060, "gym_seconds": 5.497709035873413, "fast_seconds": 0.022611618041992188}
+{"layer": 3, "b": 32, "k": 4, "heads_identical": 12, "heads": 12, "mismatched_block_entries": 0, "gym_retained_blocks": 6072, "gym_seconds": 7.689481973648071, "fast_seconds": 0.024515151977539062}
+{"layer": 3, "b": 32, "k": 8, "heads_identical": 12, "heads": 12, "mismatched_block_entries": 0, "gym_retained_blocks": 11952, "gym_seconds": 11.134637355804443, "fast_seconds": 0.017624378204345703}
+{"layer": 3, "b": 16, "k": 2, "heads_identical": 12, "heads": 12, "mismatched_block_entries": 0, "gym_retained_blocks": 6132, "gym_seconds": 12.651632070541382, "fast_seconds": 0.024715423583984375}
+{"layer": 3, "b": 16, "k": 4, "heads_identical": 12, "heads": 12, "mismatched_block_entries": 0, "gym_retained_blocks": 12216, "gym_seconds": 18.176775693893433, "fast_seconds": 0.03443336486816406}
+{"layer": 14, "b": 32, "k": 1, "heads_identical": 12, "heads": 12, "mismatched_block_entries": 0, "gym_retained_blocks": 1536, "gym_seconds": 4.168799877166748, "fast_seconds": 0.025069236755371094}
+{"layer": 14, "b": 32, "k": 2, "heads_identical": 12, "heads": 12, "mismatched_block_entries": 0, "gym_retained_blocks": 3060, "gym_seconds": 5.441062688827515, "fast_seconds": 0.021994829177856445}
+{"layer": 14, "b": 32, "k": 4, "heads_identical": 12, "heads": 12, "mismatched_block_entries": 0, "gym_retained_blocks": 6072, "gym_seconds": 7.619377136230469, "fast_seconds": 0.02032780647277832}
+{"layer": 14, "b": 32, "k": 8, "heads_identical": 12, "heads": 12, "mismatched_block_entries": 0, "gym_retained_blocks": 11952, "gym_seconds": 11.027677536010742, "fast_seconds": 0.01785874366760254}
+{"layer": 14, "b": 16, "k": 2, "heads_identical": 12, "heads": 12, "mismatched_block_entries": 0, "gym_retained_blocks": 6132, "gym_seconds": 12.55237627029419, "fast_seconds": 0.02498459815979004}
+{"layer": 14, "b": 16, "k": 4, "heads_identical": 12, "heads": 12, "mismatched_block_entries": 0, "gym_retained_blocks": 12216, "gym_seconds": 18.471617460250854, "fast_seconds": 0.03288626670837402}
+{"layer": 27, "b": 32, "k": 1, "heads_identical": 12, "heads": 12, "mismatched_block_entries": 0, "gym_retained_blocks": 1536, "gym_seconds": 4.093740940093994, "fast_seconds": 0.025566577911376953}
+{"layer": 27, "b": 32, "k": 2, "heads_identical": 12, "heads": 12, "mismatched_block_entries": 0, "gym_retained_blocks": 3060, "gym_seconds": 5.491402864456177, "fast_seconds": 0.022469520568847656}
+{"layer": 27, "b": 32, "k": 4, "heads_identical": 12, "heads": 12, "mismatched_block_entries": 0, "gym_retained_blocks": 6072, "gym_seconds": 7.708573579788208, "fast_seconds": 0.020374059677124023}
+{"layer": 27, "b": 32, "k": 8, "heads_identical": 12, "heads": 12, "mismatched_block_entries": 0, "gym_retained_blocks": 11952, "gym_seconds": 11.131187677383423, "fast_seconds": 0.017492055892944336}
+{"layer": 27, "b": 16, "k": 2, "heads_identical": 12, "heads": 12, "mismatched_block_entries": 0, "gym_retained_blocks": 6132, "gym_seconds": 12.715947151184082, "fast_seconds": 0.025424718856811523}
+{"layer": 27, "b": 16, "k": 4, "heads_identical": 12, "heads": 12, "mismatched_block_entries": 0, "gym_retained_blocks": 12216, "gym_seconds": 18.30720019340515, "fast_seconds": 0.034882307052612305}
+[on_gpu] using cuda:1 of 2
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 7938.60it/s]
+device=cuda selector=stream_fast b=32
+{"example_id": "niah_rep320_depth50_seed23", "untruncated_prompt_tokens": 4129, "seq_len_used": 4096, "truncated": true, "question_in_context": false, "prompt_tail_used": " an internal tool.\nThe archive note describes a routine product review with no special identifiers.\nThe project log records a meeting about timelines, dependencies, and handoffs.\nThe archive note describes a routine product review", "needle_answer": "969943", "dense_continuation": " with no special identifiers.\nThe project log", "dense_tokens": [448, 902]}
+{"example": "niah_rep320_depth50_seed23", "k": 1, "tokens": [11, 9115], "match": false, "seconds": 1.6455669403076172}
+{"example": "niah_rep320_depth50_seed23", "k": 2, "tokens": [3412, 13], "match": false, "seconds": 1.4470906257629395}
+{"example": "niah_rep320_depth50_seed23", "k": 3, "tokens": [624, 785], "match": false, "seconds": 1.3811709880828857}
+{"example": "niah_rep320_depth50_seed23", "k": 4, "tokens": [448, 902], "match": true, "seconds": 1.3061096668243408}
+{"example_id": "niah_rep280_depth75_seed29", "untruncated_prompt_tokens": 3630, "seq_len_used": 3630, "truncated": false, "question_in_context": true, "prompt_tail_used": " operations memo explains which dashboards were checked by the analyst.\n\nWhat is the special magic number for project-81843? The special magic number for project-81843 is", "needle_answer": "179813", "dense_continuation": ": 179813", "dense_tokens": [25, 220]}
+{"example": "niah_rep280_depth75_seed29", "k": 1, "tokens": [279, 3412], "match": false, "seconds": 1.4153006076812744}
+{"example": "niah_rep280_depth75_seed29", "k": 2, "tokens": [892, 12], "match": false, "seconds": 1.3276524543762207}
+{"example": "niah_rep280_depth75_seed29", "k": 3, "tokens": [16555, 264], "match": false, "seconds": 1.332857370376587}
+{"example": "niah_rep280_depth75_seed29", "k": 4, "tokens": [279, 2390], "match": false, "seconds": 1.2118349075317383}
+{"example": "niah_rep280_depth75_seed29", "k": 5, "tokens": [14021, 7525], "match": false, "seconds": 1.2235841751098633}
+{"example": "niah_rep280_depth75_seed29", "k": 6, "tokens": [264, 14021], "match": false, "seconds": 1.2251944541931152}
+{"example": "niah_rep280_depth75_seed29", "k": 7, "tokens": [279, 18237], "match": false, "seconds": 1.2333595752716064}
+{"example": "niah_rep280_depth75_seed29", "k": 8, "tokens": [369, 2390], "match": false, "seconds": 1.0908668041229248}
