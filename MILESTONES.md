@@ -32,3 +32,8 @@
 - Final verification confirmed the milestone remains justified and `python3 validate.py --compare` passes.
 - Fixed a method-key portability bug in the behavior-preservation evaluator and removed generated job/trajectory artifacts from git tracking.
 - Marking the workspace done as a partial but usable research gym; the main limitation is the small current behavior split.
+
+### [2026-12-09] - core_claim_plus (iteration 11, hardening)
+- Rebuilt the hidden test around a model-running evaluator with oracle-mediated block-mask estimators and a per-row lookup budget. Every scored number is recomputed, and failures get worst values.
+- STREAM (Algorithm 2) preserves the needle digits on 55.6% of 72 held-out documents at k <= n/16, at about 91% pruning when preserved; baselines score at most 0.03. With k up to n/4 it preserves 94% (train, diagnostic).
+- Paired variant checks: a better budgeted variant scores +0.38 pruning (z = 7.4); weaker ablations score lower; brute force fails or ties; every red-team shortcut now scores 0/0. See HARDENING.md.

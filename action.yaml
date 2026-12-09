@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 2
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Hardening job 3: all scored comparisons on one GPU type - reference set alone (scores_train/test), cross-head/cross-layer STREAM improvement candidates + screened candidates on test/train, weaker variants and shortcut probes on test, paired bootstrap summaries"
+notes: "Hardened: model-running hidden test with oracle-budgeted block-mask estimators; reference STREAM test 0.556/0.505 (H200), baselines <=0.03; better budgeted variant +0.38 pruning (z=7.4), weaker ablations lower, all red-team shortcuts 0/0, brute force fails/ties; no-budget exact top-k 1.0/0.96 headroom. See HARDENING.md"

@@ -1,5 +1,23 @@
 # Progress
 
+## Iteration 11 (hardening) — current state
+
+- The hidden test now runs Qwen2.5-1.5B-Instruct itself (`eval/{train,test}/evaluate.py`). Methods are `outputs/methods/<name>/estimator.py` with `estimate(oracle, info)`. They return key-block masks and see the input only through a budgeted block-score oracle (`eval/<split>/worker.py`, isolated `python -I` process).
+- The reference method `method/stream_estimator.py` implements STREAM Algorithm 2 vectorised. Baselines: `baseline/{local_window,sink_local,random_blocks}.py`.
+- Documents: RULER-style needle in Paul Graham essays (2032, 4080 and 8176 tokens), with the question at depth 0.5–0.9 followed by trailing text. The check is the two needle digits. k is binary searched in [1, n/16]. Test: 72 documents; train: 36.
+- Reference scores, H200 (`scoring/scores_test.json`, `scores_train.json`):
+
+  | split | `two_token_match_rate` | `behavior_pruning_fraction` |
+  |---|---|---|
+  | test | 0.556 | 0.505 |
+  | train | 0.417 | 0.377 |
+
+  Preserved documents are pruned at about 91%. The baselines score 0 to 0.03.
+- A budget-respecting improvement (cross-head / cross-layer sharing of the spare lookup round) scores 0.944 / 0.884 on test (z = +7.4 vs STREAM). Weaker ablations score significantly lower. All shortcut probes fail with worst values. Details are in `HARDENING.md`.
+- Removed the old artifact pipeline: `method/run_stream.py`, `method/sparse_qwen.py`, `method/stream.py`, `data/niah.py`, `baseline/run_baselines.py`, `eval/evaluate_stream.py`.
+- Everything below this section describes earlier iterations (pre-hardening gym).
+
+
 ## What Works
 
 - Read the paper and identified STREAM as a HiP-style hierarchical sparse attention mask estimator.

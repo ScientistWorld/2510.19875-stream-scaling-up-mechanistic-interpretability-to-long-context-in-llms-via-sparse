@@ -1,5 +1,7 @@
 # Verification Report
 
+> **Superseded (iteration 11 hardening).** This file describes the pre-hardening gym (artifact-reading evaluator, `data/niah.py`, `niah_sparse_tracing`). The current gym runs the model inside `eval/{train,test}/evaluate.py` with oracle-mediated mask estimators; see `HARDENING.md`, `briefing/evaluation.md` and `scoring/TARGETS.md`.
+
 ## Initial Assessment
 
 The workspace started at `core_claim_plus`. The claimed milestone is justified: the implemented method is a faithful STREAM-style hierarchical sparse attention tracing implementation, the reproduced NIAH setting preserves the dense model's first two greedy tokens, and `scoring/scores.json` reports both the benefit metric (`pruning_fraction`) and the behavioral constraint (`two_token_match_rate` plus behavior-preserving pruning).

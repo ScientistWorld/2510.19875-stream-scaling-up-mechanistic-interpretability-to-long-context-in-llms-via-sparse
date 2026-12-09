@@ -1,5 +1,7 @@
 # Train/Test Evaluation Design Notes
 
+> **Superseded (iteration 11 hardening).** This file describes the pre-hardening gym (artifact-reading evaluator, `data/niah.py`, `niah_sparse_tracing`). The current gym runs the model inside `eval/{train,test}/evaluate.py` with oracle-mediated mask estimators; see `HARDENING.md`, `briefing/evaluation.md` and `scoring/TARGETS.md`.
+
 ## Checks performed
 
 - Read `eval/train/evaluate.py` and `eval/test/evaluate.py` side by side for copy-paste errors, output paths, method discovery, and method-code imports.

@@ -10,12 +10,12 @@ The paper's claim is that a dynamically selected, sub-quadratically searched sub
 
 ## Approach Scope
 
-Within the scope are changes to how block interactions are chosen under the same budget, for example:
+Within the scope is any change to how block interactions are chosen under the same budget and retention cap. That covers:
 
 - how candidate blocks are explored and ranked;
-- which oracle statistic is used, and how;
-- how inspection budget or retained blocks are allocated across rows, heads and layers;
-- how information is reused across heads, neighbouring query blocks or earlier layers of the same forward pass.
+- which oracle statistics are used;
+- how the inspection budget and the retained blocks are spent;
+- how information obtained from the oracle during a forward pass is used.
 
 There is clear headroom. Exact selection without the budget preserves every test document, while the reference method preserves a little over half of them.
 
